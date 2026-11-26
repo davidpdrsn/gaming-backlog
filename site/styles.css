@@ -942,6 +942,21 @@ h1 {
   border: 0;
 }
 
+/* The dialog takes focus when it opens, so the close button doesn't start
+   with a focus ring. */
+.modal:focus {
+  outline: none;
+}
+
+.modal-game .modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: -12px -12px 0;
+  padding: 12px;
+  background: var(--bg-raised);
+}
+
 @media (max-width: 640px) {
   .hero {
     padding-top: 32px;
@@ -1004,6 +1019,17 @@ h1 {
     border-radius: 0;
     border-left: 0;
     border-right: 0;
+  }
+
+  /* On a phone the game dialog is a full screen sheet rather than a box
+     floating over the page. */
+  .modal-game {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    padding-top: env(safe-area-inset-top);
   }
 
   .shot-nav {

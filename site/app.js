@@ -4,6 +4,7 @@ import {
   bindDialogs,
   byline,
   el,
+  openDialog,
   renderCard,
   renderPlatforms,
   scoreText,
@@ -174,7 +175,7 @@ let detailsSlug = null;
 function openDetails(g) {
   detailsSlug = g.slug;
   refreshDetails();
-  $("#game-modal").showModal();
+  openDialog($("#game-modal"));
 }
 
 function refreshDetails() {

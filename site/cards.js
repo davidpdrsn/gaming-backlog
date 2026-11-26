@@ -134,6 +134,12 @@ function renderLinks(g) {
 
 // Dialogs. The page needs the #trailer-modal and #shot-modal markup.
 
+// Focuses the dialog itself, so the close button doesn't open with a focus ring.
+export function openDialog(dialog) {
+  dialog.showModal();
+  dialog.focus();
+}
+
 export function bindDialogs() {
   for (const dialog of document.querySelectorAll("dialog")) {
     dialog.addEventListener("click", (e) => {
@@ -168,7 +174,7 @@ export function openTrailer(g) {
     allowfullscreen: "",
   });
   $("#trailer-frame").replaceChildren(iframe);
-  $("#trailer-modal").showModal();
+  openDialog($("#trailer-modal"));
 }
 
 let shotGame = null;
@@ -178,7 +184,7 @@ function openShot(g, i) {
   shotGame = g;
   shotIndex = i;
   showShot();
-  $("#shot-modal").showModal();
+  openDialog($("#shot-modal"));
 }
 
 function stepShot(delta) {
