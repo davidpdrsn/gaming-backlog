@@ -1,1 +1,4 @@
 data/cache/
+data/games.db*
+site/img/
+__pycache__/

@@ -1,6 +1,6 @@
 {
-  "name": "Best indie games of 2026",
-  "short_name": "Indie 2026",
+  "name": "Games to play",
+  "short_name": "Games",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

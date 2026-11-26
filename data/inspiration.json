@@ -1,0 +1,758 @@
+{
+  "asOf": "2026-11-26",
+  "sections": [
+    {
+      "id": "consensus",
+      "title": "The consensus picks",
+      "intro": "Well reviewed by many critics. Every Best Independent Game nominee at The Game Awards 2026 is in this group.",
+      "games": [
+        {
+          "name": "Mina the Hollower",
+          "team": "Yacht Club Games",
+          "publisher": "Yacht Club Games",
+          "teamNote": "The Shovel Knight studio",
+          "mc": 90,
+          "mcReviews": 71,
+          "oc": 91,
+          "released": "2026-05-29",
+          "blurb": "Gothic action-adventure in an 8-bit style. You burrow under hazards, whip monsters and explore a cursed island.",
+          "tga": [
+            "Best Independent Game"
+          ],
+          "mcSlug": "mina-the-hollower",
+          "ocPath": "19213/mina-the-hollower",
+          "pick": true,
+          "steamAppId": 1875580,
+          "trailer": {
+            "id": "KCggdKGyg9M",
+            "title": "Mina the Hollower - Launch Trailer",
+            "channel": "PlayStation"
+          }
+        },
+        {
+          "name": "Big Walk",
+          "team": "House House",
+          "publisher": "Panic",
+          "teamNote": "The Untitled Goose Game studio",
+          "mc": 91,
+          "mcReviews": 26,
+          "oc": 89,
+          "ocReviews": 51,
+          "ocRecommend": 94,
+          "released": "2026-08-04",
+          "blurb": "Co-op adventure about walking and talking with friends. When voice chat cuts out, you find other ways to communicate.",
+          "tga": [
+            "Best Independent Game",
+            "Games for Impact"
+          ],
+          "mcSlug": "big-walk",
+          "ocPath": "20855/big-walk",
+          "pick": true,
+          "steamAppId": 1478500,
+          "trailer": {
+            "id": "D-IR3CNzEfs",
+            "title": "Big Walk - Launch Trailer",
+            "channel": "PlayStation"
+          }
+        },
+        {
+          "name": "Mewgenics",
+          "team": "Edmund McMillen & Tyler Glaiel",
+          "publisher": "Self-published",
+          "teamNote": "Two-person core team (The Binding of Isaac, The End Is Nigh)",
+          "mc": 88,
+          "mcReviews": 54,
+          "oc": 89,
+          "released": "2026-02-10",
+          "blurb": "Turn-based tactics roguelike where you breed cats and send them on runs.",
+          "tga": [
+            "Best Independent Game"
+          ],
+          "mcSlug": "mewgenics",
+          "ocPath": "20055/mewgenics",
+          "pick": true,
+          "steamAppId": 686060,
+          "trailer": {
+            "id": "kNKoHJKs20A",
+            "title": "Mewgenics - Official Launch Trailer",
+            "channel": "IGN"
+          }
+        },
+        {
+          "name": "Denshattack!",
+          "team": "Undercoders",
+          "publisher": "Fireshine Games",
+          "mc": 88,
+          "mcReviews": 45,
+          "oc": 87,
+          "ocReviews": 143,
+          "ocRecommend": 96,
+          "released": "2026-07-15",
+          "blurb": "3D platformer where you ride and do tricks with a train.",
+          "tga": [
+            "Best Independent Game"
+          ],
+          "mcSlug": "denshattack",
+          "ocPath": "20193/denshattack-",
+          "steamAppId": 2524850,
+          "trailer": {
+            "id": "fGwCOW0czNw",
+            "title": "Denshattack! - Official Launch Trailer",
+            "channel": "IGN"
+          }
+        },
+        {
+          "name": "Cairn",
+          "team": "The Game Bakers",
+          "publisher": "Self-published",
+          "teamNote": "Makers of Furi and Haven",
+          "mc": 86,
+          "mcReviews": 39,
+          "oc": 86,
+          "ocReviews": 108,
+          "ocRecommend": 94,
+          "released": "2026-01-29",
+          "blurb": "Climbing survival game. You can climb any surface, so you read the rock face and plan a route up an unclimbed peak.",
+          "tga": [
+            "Best Independent Game",
+            "Games for Impact"
+          ],
+          "mcSlug": "cairn",
+          "ocPath": "19998/cairn",
+          "pick": true,
+          "steamAppId": 1588550,
+          "trailer": {
+            "id": "6Ejphz8fY0A",
+            "title": "Cairn - Launch Trailer",
+            "channel": "The Game Bakers"
+          }
+        },
+        {
+          "name": "Esoteric Ebb",
+          "team": "Christoffer Bodegård",
+          "publisher": "Raw Fury",
+          "teamNote": "Debut game",
+          "mc": 85,
+          "mcReviews": 40,
+          "oc": 88,
+          "ocReviews": 53,
+          "ocRecommend": 96,
+          "released": "2026-03-03",
+          "blurb": "Single-player CRPG inspired by tabletop play. You roll dice and unravel a political conspiracy with a goblin sidekick.",
+          "tga": [
+            "Best Debut Indie Game"
+          ],
+          "mcSlug": "esoteric-ebb",
+          "ocPath": "20180/esoteric-ebb",
+          "steamAppId": 2057760,
+          "trailer": {
+            "id": "xayOde6o8J0",
+            "title": "Esoteric Ebb | Launch Trailer",
+            "channel": "Raw Fury"
+          }
+        },
+        {
+          "name": "Well Dweller",
+          "team": "Kyle Thompson",
+          "publisher": "Top Hat Studios",
+          "teamNote": "Solo developer",
+          "mc": 89,
+          "mcReviews": 12,
+          "oc": 87,
+          "ocReviews": 56,
+          "ocRecommend": 93,
+          "released": "2026-09-22",
+          "blurb": "Metroidvania.",
+          "mcSlug": "well-dweller",
+          "ocPath": "21304/well-dweller",
+          "steamAppId": 3699590,
+          "trailer": {
+            "id": "utNkX47o6GM",
+            "title": "Well Dweller - Launch Trailer",
+            "channel": "Top Hat Studios"
+          }
+        },
+        {
+          "name": "Queen's Domain",
+          "team": "Freshly Baked Games",
+          "publisher": "Future Friends Games",
+          "mc": 91,
+          "mcReviews": 18,
+          "oc": 89,
+          "released": "2026-10-30",
+          "blurb": "Retro-fantasy action RPG. You fly between platforms on a holy sword across an interconnected island.",
+          "mcSlug": "queens-domain",
+          "ocPath": "21581/queens-domain",
+          "steamAppId": 1799840,
+          "trailer": {
+            "id": "FdQySmFfZlU",
+            "title": "Queen's Domain | PC & Console Launch Trailer",
+            "channel": "Biogenesis"
+          }
+        },
+        {
+          "name": "Schrödinger's Call",
+          "team": "Acrobatic Chirimenjako",
+          "publisher": "Shueisha Games",
+          "mc": 89,
+          "mcReviews": 21,
+          "oc": 90,
+          "released": "2026-05-27",
+          "blurb": "Visual novel styled like a picture book, about who you would call one last time before the world ends.",
+          "mcSlug": "schrodingers-call",
+          "ocPath": "20596/schr-dingers-call",
+          "steamAppId": 2090390,
+          "trailer": {
+            "id": "tnzgI7fZRu8",
+            "title": "Schrödinger's Call - Launch Trailer",
+            "channel": "SHUEISHA GAMES"
+          }
+        },
+        {
+          "name": "Mixtape",
+          "team": "Beethoven & Dinosaur",
+          "publisher": "Annapurna Interactive",
+          "mc": 86,
+          "mcReviews": 39,
+          "oc": 85,
+          "ocReviews": 126,
+          "ocRecommend": 85,
+          "released": "2026-05-07",
+          "blurb": "Coming-of-age adventure about three friends' last night together, built around its licensed soundtrack.",
+          "tga": [
+            "Best Score and Music",
+            "Games for Impact"
+          ],
+          "mcSlug": "mixtape",
+          "ocPath": "20188/mixtape",
+          "steamAppId": 2582320,
+          "trailer": {
+            "id": "aQoEd5rnxiQ",
+            "title": "MIXTAPE | Launch Trailer",
+            "channel": "Annapurna Interactive"
+          }
+        },
+        {
+          "name": "The Mermaid Mask",
+          "team": "SFB Games",
+          "publisher": "Self-published",
+          "teamNote": "Makers of Detective Grimoire and Snipperclips",
+          "mc": 85,
+          "mcReviews": 11,
+          "oc": 87,
+          "ocReviews": 28,
+          "ocRecommend": 96,
+          "released": "2026-07-16",
+          "blurb": "Point-and-click murder mystery aboard a strange submarine, starring Detective Grimoire.",
+          "mcSlug": "the-mermaid-mask",
+          "ocPath": "20973/the-mermaid-mask",
+          "steamAppId": 1696770,
+          "trailer": {
+            "id": "lGzSjY6AwIw",
+            "title": "The Mermaid Mask | Official Launch Trailer",
+            "channel": "SFB Games"
+          }
+        },
+        {
+          "name": "OPUS: Prism Peak",
+          "team": "Sigono",
+          "publisher": "Shueisha Games",
+          "teamNote": "Makers of the OPUS series",
+          "mc": 86,
+          "mcReviews": 32,
+          "oc": 87,
+          "ocReviews": 48,
+          "ocRecommend": 92,
+          "released": "2026-04-16",
+          "blurb": "Third-person narrative adventure from the Taiwanese OPUS team.",
+          "mcSlug": "opus-prism-peak",
+          "ocPath": "20251/opus-prism-peak",
+          "steamAppId": 1947910,
+          "trailer": {
+            "id": "vkQH9rJutOU",
+            "title": "OPUS: Prism Peak - Official Launch Trailer",
+            "channel": "GameTrailers"
+          }
+        },
+        {
+          "name": "Order of the Sinking Star",
+          "team": "Thekla",
+          "publisher": "Arc Games",
+          "teamNote": "Jonathan Blow's studio (Braid, The Witness)",
+          "mc": 84,
+          "mcReviews": 19,
+          "oc": 85,
+          "ocReviews": 53,
+          "ocRecommend": 90,
+          "released": "2026-10-08",
+          "blurb": "Puzzle adventure with over 1,000 hand-made puzzles across four worlds that merge.",
+          "mcSlug": "order-of-the-sinking-star",
+          "ocPath": "21501/order-of-the-sinking-star",
+          "steamAppId": 499170,
+          "trailer": {
+            "id": "uPTPvYq8XWs",
+            "title": "Order of the Sinking Star | Launch Trailer",
+            "channel": "Order of the Sinking Star"
+          }
+        },
+        {
+          "name": "Demon Tides",
+          "team": "Fabraz",
+          "publisher": "Self-published",
+          "teamNote": "Makers of Demon Turf",
+          "mc": 84,
+          "mcReviews": 24,
+          "oc": 86,
+          "ocReviews": 41,
+          "ocRecommend": 93,
+          "released": "2026-02-19",
+          "blurb": "Fast 3D platformer across open oceans, with gear and moves you upgrade as you go.",
+          "mcSlug": "demon-tides",
+          "ocPath": "20127/demon-tides",
+          "steamAppId": 2585890,
+          "trailer": {
+            "id": "Oxn2JlP-MUI",
+            "title": "Demon Tides: Launch Trailer",
+            "channel": "Fabraz"
+          }
+        },
+        {
+          "name": "Phonopolis",
+          "team": "Amanita Design",
+          "publisher": "Self-published",
+          "teamNote": "Makers of Machinarium and Creaks",
+          "mc": 84,
+          "mcReviews": 14,
+          "released": "2026-05-20",
+          "blurb": "Story-driven puzzle adventure in a hand-painted cardboard city run by an oppressive Leader.",
+          "mcSlug": "phonopolis",
+          "ocPath": null,
+          "steamAppId": 1206070,
+          "trailer": {
+            "id": "OvKVXY4qTL4",
+            "title": "Phonopolis | Launch Trailer",
+            "channel": "Amanita Design"
+          }
+        },
+        {
+          "name": "Titanium Court",
+          "team": "AP Thomson",
+          "publisher": "Fellow Traveller",
+          "mc": 85,
+          "mcReviews": 13,
+          "oc": 86,
+          "ocReviews": 15,
+          "ocRecommend": 86,
+          "released": "2026-04-23",
+          "blurb": "Puzzle strategy game set at a faerie court at war, with a narrative you uncover yourself.",
+          "mcSlug": "titanium-court",
+          "ocPath": "20441/titanium-court",
+          "steamAppId": 2364580,
+          "trailer": {
+            "id": "1wEQGSvTonM",
+            "title": "Titanium Court Launch Trailer",
+            "channel": "Fellow Traveller"
+          }
+        },
+        {
+          "name": "TOEM 2",
+          "team": "Something We Made",
+          "publisher": "Self-published",
+          "oc": 84,
+          "ocReviews": 46,
+          "ocRecommend": 89,
+          "mc": 81,
+          "mcReviews": 17,
+          "released": "2026-09-29",
+          "blurb": "Sequel to the hand-drawn photography adventure.",
+          "mcSlug": "toem-2",
+          "ocPath": "21441/toem-2",
+          "steamAppId": 2900640,
+          "trailer": {
+            "id": "Uw0kezBH1KQ",
+            "title": "TOEM 2 - Launch Trailer",
+            "channel": "Something We Made"
+          }
+        },
+        {
+          "name": "Dressmaker",
+          "team": "Cozy Lives",
+          "publisher": "Free Lives",
+          "teamNote": "Debut game",
+          "mc": 86,
+          "mcReviews": 8,
+          "released": "2026-09-21",
+          "blurb": "Career sim about running a dressmaking business.",
+          "tga": [
+            "Best Debut Indie Game"
+          ],
+          "mcSlug": "dressmaker",
+          "ocPath": "21405/dressmaker",
+          "steamAppId": 4019220,
+          "trailer": {
+            "id": "YZKhzajdu58",
+            "title": "Dressmaker - Launch Trailer",
+            "channel": "Cozy Lives"
+          }
+        },
+        {
+          "name": "Orbitals",
+          "team": "Shapefarm",
+          "publisher": "Kepler Interactive",
+          "teamNote": "Debut game",
+          "mc": 81,
+          "mcReviews": 86,
+          "released": "2026-09-03",
+          "blurb": "Nominated for Best Debut Indie Game.",
+          "tga": [
+            "Best Debut Indie Game"
+          ],
+          "mcSlug": "orbitals",
+          "ocPath": "21141/orbitals",
+          "steamAppId": null,
+          "trailer": {
+            "id": "MfroZg5Xg4k",
+            "title": "Orbitals - Launch Trailer [English dub]",
+            "channel": "Shapefarm and Kepler Interactive"
+          },
+          "summary": "Two-player co-op adventure set in a retro anime universe. As explorers Maki and Omura, you brave a supernatural cosmic storm to save your home. Nintendo Switch 2 only.",
+          "images": {
+            "header": "https://i.ytimg.com/vi/MfroZg5Xg4k/maxresdefault.jpg",
+            "screenshots": [
+              "https://i.ytimg.com/vi/M0tO8Nml-do/hqdefault.jpg",
+              "https://i.ytimg.com/vi/q2RU7o2S9Aw/hqdefault.jpg",
+              "https://i.ytimg.com/vi/jWCmgUNVQqg/hqdefault.jpg",
+              "https://i.ytimg.com/vi/cGWsWOrN-g4/hqdefault.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "small-sample",
+      "title": "High scores from fewer reviewers",
+      "intro": "These scored high, but each has only about 3 to 13 critic reviews, so the numbers are less reliable.",
+      "games": [
+        {
+          "name": "Mythmatch",
+          "team": "Team Artichoke",
+          "publisher": "Self-published",
+          "oc": 93,
+          "ocReviews": 6,
+          "ocRecommend": 100,
+          "mc": 89,
+          "mcReviews": 4,
+          "released": "2026-03-13",
+          "blurb": "Story-driven merge game. As outcast Artemis, you repair a community's buildings and relationships.",
+          "mcSlug": "mythmatch",
+          "ocPath": "20349/mythmatch",
+          "steamAppId": 1778050,
+          "trailer": {
+            "id": "5LUccIhMJOs",
+            "title": "Mythmatch - Official Release Date Trailer",
+            "channel": "GameTrailers"
+          }
+        },
+        {
+          "name": "Lost and Found Co.",
+          "team": "Bit Egg",
+          "publisher": "Self-published",
+          "mc": 90,
+          "mcReviews": 7,
+          "oc": 90,
+          "released": "2026-03-05",
+          "blurb": "Hidden object game with thousands of interactive characters and objects to search through.",
+          "mcSlug": "lost-and-found-co",
+          "ocPath": "19984/lost-and-found-co-",
+          "steamAppId": 2101390,
+          "trailer": {
+            "id": "I6fk7ZJqnp4",
+            "title": "Lost and Found Co. - Launch Trailer",
+            "channel": "Bit Egg Inc"
+          }
+        },
+        {
+          "name": "Desktop Explorer",
+          "team": "Recurring Dream",
+          "publisher": "Outersloth",
+          "mc": 89,
+          "mcReviews": 7,
+          "oc": 89,
+          "ocReviews": 7,
+          "ocRecommend": 83,
+          "released": "2026-07-17",
+          "blurb": "Mystery set inside your uncle's old 90s PC, with a puzzle program and a missing person's case.",
+          "mcSlug": "desktop-explorer",
+          "ocPath": "21039/desktop-explorer",
+          "steamAppId": 2527160,
+          "trailer": {
+            "id": "ELl4YzKVQdg",
+            "title": "Desktop Explorer - Launch Trailer",
+            "channel": "Desktop Explorer"
+          }
+        },
+        {
+          "name": "Hermit and Pig",
+          "team": "Heavy Lunch Studio",
+          "publisher": "Self-published",
+          "mc": 87,
+          "mcReviews": 7,
+          "oc": 89,
+          "ocReviews": 8,
+          "ocRecommend": 100,
+          "released": "2026-02-05",
+          "blurb": "RPG.",
+          "mcSlug": "hermit-and-pig",
+          "ocPath": "20039/hermit-and-pig",
+          "steamAppId": 2408350,
+          "trailer": {
+            "id": "m9tu_rdSJCI",
+            "title": "Hermit and Pig - Official Launch Trailer",
+            "channel": "Heavy Lunch Studio"
+          }
+        },
+        {
+          "name": "Welcome to Elderfield",
+          "team": "Chris Cote",
+          "publisher": "Kwalee",
+          "mc": 87,
+          "mcReviews": 12,
+          "released": "2026-09-10",
+          "blurb": "RPG.",
+          "mcSlug": "welcome-to-elderfield",
+          "ocPath": null,
+          "steamAppId": 3195440,
+          "trailer": {
+            "id": "wa-r1JMHpBE",
+            "title": "Welcome to Elderfield - Official Launch Trailer",
+            "channel": "Indie Games Hub"
+          }
+        },
+        {
+          "name": "Sovereign Tower",
+          "team": "Wild Wits",
+          "publisher": "Curve Games",
+          "mc": 84,
+          "mcReviews": 13,
+          "oc": 89,
+          "released": "2026-08-06",
+          "blurb": "Visual novel.",
+          "mcSlug": "sovereign-tower",
+          "ocPath": "21096/sovereign-tower",
+          "steamAppId": 4113940,
+          "trailer": {
+            "id": "aAz_CooIugY",
+            "title": "Sovereign Tower - Out Now on Steam!",
+            "channel": "Curve Games"
+          }
+        },
+        {
+          "name": "Tombwater",
+          "team": "Moth Atlas",
+          "publisher": "Midwest Games",
+          "mc": 87,
+          "mcReviews": 5,
+          "oc": 86,
+          "ocReviews": 11,
+          "ocRecommend": 100,
+          "released": "2026-03-31",
+          "blurb": "All 11 critics on OpenCritic recommend it.",
+          "mcSlug": "tombwater",
+          "ocPath": "20326/tombwater",
+          "steamAppId": 3308200,
+          "trailer": {
+            "id": "T0ZzHAaU5Dg",
+            "title": "Tombwater | Official Launch Trailer",
+            "channel": "Midwest Games"
+          }
+        },
+        {
+          "name": "Wax Heads",
+          "team": "Patattie Games",
+          "publisher": "Curve Games",
+          "mc": 85,
+          "mcReviews": 10,
+          "oc": 85,
+          "released": "2026-05-05",
+          "blurb": "Narrative sim about working in a struggling record store.",
+          "mcSlug": "wax-heads",
+          "ocPath": "20529/wax-heads",
+          "steamAppId": 2769240,
+          "trailer": {
+            "id": "AuAmDJONDPY",
+            "title": "Wax Heads - Launch Trailer",
+            "channel": "Curve Games"
+          }
+        },
+        {
+          "name": "Shards of Order",
+          "team": "Fardust",
+          "publisher": "Awaken Realms",
+          "mc": 85,
+          "mcReviews": 13,
+          "oc": 85,
+          "released": "2026-07-28",
+          "blurb": "Grim RPG with card-based combat where nothing stays dead.",
+          "mcSlug": "shards-of-order",
+          "ocPath": "21131/shards-of-order",
+          "steamAppId": 3432480,
+          "trailer": {
+            "id": "YKcxXKlJmYs",
+            "title": "Shards of Order - Official Release Trailer",
+            "channel": "Awaken Realms"
+          }
+        },
+        {
+          "name": "The Incident at Galley House",
+          "team": "William Rous",
+          "publisher": "Evil Trout",
+          "mc": 84,
+          "mcReviews": 11,
+          "oc": 84,
+          "released": "2026-07-14",
+          "blurb": "Adventure game.",
+          "mcSlug": "the-incident-at-galley-house",
+          "ocPath": "20951/the-incident-at-galley-house",
+          "steamAppId": 3641000,
+          "trailer": {
+            "id": "UTDcP5s5gGQ",
+            "title": "The Incident at Galley House Release Date Trailer",
+            "channel": "eviltrout"
+          }
+        },
+        {
+          "name": "Schrödinger's Cat Burglar",
+          "team": "Abandoned Sheep",
+          "publisher": "Self-published",
+          "mc": 84,
+          "mcReviews": 9,
+          "oc": 87,
+          "ocReviews": 7,
+          "ocRecommend": 86,
+          "released": "2026-05-21",
+          "blurb": "Action adventure.",
+          "mcSlug": "schrodingers-cat-burglar",
+          "ocPath": "20651/schr-dingers-cat-burglar",
+          "steamAppId": 2111550,
+          "trailer": {
+            "id": "wcfVQ0n9Xjo",
+            "title": "Schrodinger's Cat Burglar - Release Date Trailer",
+            "channel": "Abandoned Sheep"
+          }
+        },
+        {
+          "name": "The Killing Stone",
+          "team": "Question",
+          "publisher": "Self-published",
+          "oc": 91,
+          "ocReviews": 3,
+          "released": "2026-10-21",
+          "blurb": "Occult horror deckbuilder where you bargain with demons and outwit the Devil. Only 3 reviews so far.",
+          "mcSlug": null,
+          "ocPath": "21584/the-killing-stone",
+          "steamAppId": 2781470,
+          "trailer": {
+            "id": "sgReLTbcFxY",
+            "title": "The Killing Stone - Available NOW!",
+            "channel": "Question"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caveats",
+      "title": "Left out of the list, and why",
+      "intro": "These show up near the top of the 2026 charts, but they didn't first come out as full games this year.",
+      "games": [
+        {
+          "name": "Sektori",
+          "team": "Kimmo Lahtinen",
+          "publisher": "Self-published",
+          "mc": 92,
+          "mcReviews": 11,
+          "released": "2025-11-18",
+          "blurb": "Twin-stick shooter with a techno soundtrack.",
+          "caveat": "Came out on Steam in November 2025. The 2026 entry on Metacritic is the console release.",
+          "mcSlug": "sektori",
+          "ocPath": null,
+          "steamAppId": 2105620,
+          "trailer": {
+            "id": "yGWsLyZ0KPU",
+            "title": "Sektori - Launch Trailer",
+            "channel": "Kimmo Lahtinen"
+          }
+        },
+        {
+          "name": "and Roger",
+          "team": "TearyHand Studio",
+          "publisher": "Kodansha",
+          "mc": 90,
+          "mcReviews": 10,
+          "released": "2025-07-23",
+          "blurb": "Short narrative game about a girl whose dad has been replaced by a stranger.",
+          "caveat": "Came out on Steam in July 2025.",
+          "mcSlug": "and-roger",
+          "ocPath": null,
+          "steamAppId": 3308870,
+          "trailer": {
+            "id": "R5Ink1cIvpo",
+            "title": "and Roger - Official Launch Trailer",
+            "channel": "GameTrailers"
+          }
+        },
+        {
+          "name": "Fields of Mistria",
+          "team": "NPC Studio",
+          "publisher": "Self-published",
+          "mc": 88,
+          "mcReviews": 6,
+          "released": "2026-08-05",
+          "blurb": "Farming and life sim.",
+          "caveat": "Reached 1.0 this year after years in early access.",
+          "mcSlug": "fields-of-mistria",
+          "ocPath": null,
+          "steamAppId": 2142790,
+          "trailer": {
+            "id": "utHOieev6Pk",
+            "title": "Fields of Mistria 1.0 Official Trailer",
+            "channel": "Fields of Mistria"
+          }
+        },
+        {
+          "name": "Timberborn",
+          "team": "Mechanistry",
+          "publisher": "Self-published",
+          "mc": 85,
+          "mcReviews": 12,
+          "released": "2026-03-12",
+          "blurb": "City builder with beavers, vertical building, river control and droughts.",
+          "caveat": "Reached 1.0 this year after years in early access.",
+          "mcSlug": "timberborn",
+          "ocPath": null,
+          "steamAppId": 1062090,
+          "trailer": {
+            "id": "uGusQjkmlRg",
+            "title": "Timberborn 1.0 Release Date & Lore Trailer",
+            "channel": "Mechanistry"
+          }
+        },
+        {
+          "name": "Slay the Spire 2",
+          "team": "Mega Crit",
+          "publisher": "Self-published",
+          "released": "2026-03-05",
+          "blurb": "Sequel to the deckbuilding roguelike.",
+          "caveat": "In early access since March 5, so it has no critic score yet. It has over 80,000 Steam reviews rated Very Positive.",
+          "mcSlug": null,
+          "ocPath": null,
+          "steamAppId": 2868840,
+          "trailer": {
+            "id": "PW22jwFNxU8",
+            "title": "Slay the Spire 2 - Early Access Trailer",
+            "channel": "Mega Crit"
+          }
+        }
+      ]
+    }
+  ]
+}

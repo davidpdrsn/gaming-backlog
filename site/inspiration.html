@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14110f" />
+    <title>Inspiration: best indie games of 2026</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Games" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="inspiration">
+    <nav class="topnav">
+      <div class="wrap topnav-inner">
+        <span class="brand">Games to play</span>
+        <a class="tab" href="./">My games</a>
+        <a class="tab" href="inspiration.html" aria-current="page">Inspiration</a>
+      </div>
+    </nav>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Small teams, released in 2026</p>
+        <h1>The best indie games of the year</h1>
+        <p class="lede">
+          Games from small studios and solo developers, ranked by critics on Metacritic and OpenCritic and cross-checked
+          against The Game Awards 2026 nominees. Publishers like Annapurna and Panic count, as long as the team is small.
+        </p>
+        <p class="asof">Last updated 26 Nov 2026</p>
+      </div>
+    </header>
+
+    <section class="picks wrap" aria-labelledby="picks-title">
+      <h2 id="picks-title">If you only play four</h2>
+      <p class="section-intro">
+        These have the most reviews behind their scores, and all four are nominated for Best Independent Game.
+      </p>
+      <div class="pick-row" id="picks"></div>
+    </section>
+
+    <div class="toolbar" id="toolbar">
+      <div class="wrap toolbar-inner">
+        <label class="search">
+          <span class="visually-hidden">Search</span>
+          <input id="search" type="search" placeholder="Search" autocomplete="off" />
+        </label>
+        <div class="chips" role="group" aria-label="Show">
+          <button class="chip" data-section="all" aria-pressed="true">All</button>
+          <button class="chip" data-section="consensus" aria-pressed="false">Consensus</button>
+          <button class="chip" data-section="small-sample" aria-pressed="false">Fewer reviews</button>
+          <button class="chip" data-section="caveats" aria-pressed="false">Left out</button>
+          <button class="chip chip-toggle" id="tga-only" aria-pressed="false">TGA nominees</button>
+        </div>
+        <label class="sort">
+          <span>Sort</span>
+          <select id="sort">
+            <option value="curated">Curated order</option>
+            <option value="score">Best score</option>
+            <option value="reviews">Most reviews</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <main class="wrap" id="sections"></main>
+
+    <footer class="wrap footer">
+      <h2>How this list was made</h2>
+      <p>
+        Scores come from the Metacritic and OpenCritic 2026 charts, read on 26 November 2026. "MC" is the Metascore and
+        "OC" is the OpenCritic top critic average. Review counts are shown where they were available, because a 90 from 5
+        critics says less than an 86 from 100.
+      </p>
+      <p>
+        I left out remasters, DLC and games from big studios, plus ports of games that first came out before 2026. Nominee
+        badges are from The Game Awards 2026 nominations, announced 17 November.
+      </p>
+      <p>
+        Screenshots, descriptions and store links come from Steam, except Orbitals, which is only on Nintendo Switch 2.
+        Trailers link to YouTube.
+      </p>
+    </footer>
+
+    <dialog class="modal" id="trailer-modal" aria-label="Trailer">
+      <div class="modal-body">
+        <div class="modal-head">
+          <p class="modal-title" id="trailer-title"></p>
+          <button class="icon-btn" data-close aria-label="Close">✕</button>
+        </div>
+        <div class="video-frame" id="trailer-frame"></div>
+        <a class="modal-link" id="trailer-link" target="_blank" rel="noopener">Open on YouTube</a>
+      </div>
+    </dialog>
+
+    <dialog class="modal modal-shot" id="shot-modal" aria-label="Screenshot">
+      <div class="modal-body">
+        <div class="modal-head">
+          <p class="modal-title" id="shot-title"></p>
+          <button class="icon-btn" data-close aria-label="Close">✕</button>
+        </div>
+        <div class="shot-stage">
+          <button class="icon-btn shot-nav" id="shot-prev" aria-label="Previous screenshot">‹</button>
+          <img id="shot-img" alt="" />
+          <button class="icon-btn shot-nav" id="shot-next" aria-label="Next screenshot">›</button>
+        </div>
+        <p class="shot-count" id="shot-count"></p>
+      </div>
+    </dialog>
+
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

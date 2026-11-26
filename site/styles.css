@@ -688,6 +688,260 @@ h1 {
   text-align: center;
 }
 
+/* Top navigation between My games and Inspiration */
+
+.topnav {
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+}
+
+.topnav-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 10px;
+}
+
+.brand {
+  margin-right: auto;
+  font-weight: 800;
+}
+
+.tab {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tab[aria-current] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* Platforms */
+
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platform {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #2c2520;
+  color: #d8cdc0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* List state buttons */
+
+.list-actions,
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.list-actions {
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.state-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: #d8cdc0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.state-btn:hover {
+  border-color: var(--muted);
+}
+
+.state-btn[aria-pressed="true"],
+.state-add {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.state-remove {
+  margin-left: auto;
+  border-color: transparent;
+  color: #ff8a84;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 50;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+/* My games */
+
+.mine {
+  padding-bottom: 48px;
+}
+
+.mine .section-head {
+  margin-top: 24px;
+}
+
+.section-head-next h2 {
+  color: var(--accent);
+}
+
+.heroes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 14px;
+}
+
+.hero-card,
+.row {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  cursor: pointer;
+}
+
+.hero-card {
+  overflow: hidden;
+  border-color: rgba(255, 180, 84, 0.55);
+}
+
+.hero-body {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+
+.hero-body h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.hero-body .by,
+.row .by {
+  margin: 0;
+}
+
+.hero-actions {
+  margin-top: 4px;
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 8px;
+}
+
+.row img,
+.row-noimg {
+  width: 112px;
+  aspect-ratio: 460 / 215;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #000;
+}
+
+.row-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.row h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.row .by {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.row-score {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.row .platform {
+  padding: 1px 5px;
+  font-size: 10px;
+}
+
+.row-more {
+  padding: 0 6px;
+  color: var(--faint);
+  font-weight: 800;
+}
+
+.row-played,
+.row-dropped {
+  opacity: 0.6;
+}
+
+.modal-game {
+  width: min(560px, 100vw - 24px);
+}
+
+.modal-game .card {
+  border: 0;
+}
+
 @media (max-width: 640px) {
   .hero {
     padding-top: 32px;

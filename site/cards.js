@@ -1,0 +1,213 @@
+// Game cards, the trailer and screenshot dialogs, and small DOM helpers,
+// shared by the pages.
+
+export const $ = (sel, root = document) => root.querySelector(sel);
+
+export const STATES = {
+  backlog: "Backlog",
+  next: "Next",
+  playing: "Playing",
+  played: "Played",
+  dropped: "Dropped",
+};
+
+const PLATFORM_LABELS = { pc: "PC", mac: "Mac", ps5: "PS5", switch2: "Switch 2" };
+
+export async function api(method, path, body) {
+  const res = await fetch(`api/${path}`, {
+    method,
+    headers: body ? { "Content-Type": "application/json" } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error ?? `status ${res.status}`);
+  return data;
+}
+
+// `actions` goes at the bottom of the card, such as list state buttons.
+export function renderCard(g, actions) {
+  const insp = g.inspiration;
+  const card = el("article", { class: `card${insp?.caveat ? " card-caveat" : ""}`, id: g.slug });
+
+  const media = el("div", { class: "card-media" });
+  if (g.images.header) media.append(el("img", { src: g.images.header, alt: `${g.name} key art`, loading: "lazy" }));
+  if (g.trailer) media.append(trailerButton(g));
+  card.append(media);
+
+  const body = el("div", { class: "card-body" });
+  const title = el("div", { class: "card-title" });
+  const names = el("div");
+  names.append(el("h3", {}, g.name), el("p", { class: "by" }, byline(g)));
+  if (g.teamNote) names.append(el("p", { class: "note" }, g.teamNote));
+  title.append(names, renderScores(g));
+  body.append(title);
+
+  const meta = el("p", { class: "meta" });
+  if (g.released) meta.append(el("span", {}, formatDate(g.released, { year: "numeric" })));
+  const genres = g.genres.filter((x) => x !== "Indie" && x !== "Early Access").slice(0, 3);
+  if (genres.length) meta.append(el("span", {}, genres.join(", ")));
+  body.append(meta);
+  body.append(renderPlatforms(g));
+
+  if (insp?.tga.length) {
+    const badges = el("ul", { class: "badges", "aria-label": "The Game Awards 2026 nominations" });
+    badges.append(...insp.tga.map((t) => el("li", {}, `TGA: ${t}`)));
+    body.append(badges);
+  }
+  if (insp?.caveat) body.append(el("p", { class: "caveat" }, insp.caveat));
+  if (g.summary) body.append(el("p", { class: "summary" }, g.summary));
+  if (g.images.screenshots.length) body.append(renderShots(g));
+  body.append(renderLinks(g));
+  if (actions) body.append(actions);
+  card.append(body);
+  return card;
+}
+
+export function trailerButton(g) {
+  const play = el("button", { class: "play", "aria-label": `Play trailer for ${g.name}` });
+  play.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Trailer</span>`;
+  play.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openTrailer(g);
+  });
+  return play;
+}
+
+export function byline(g) {
+  return [g.team, g.publisher].filter(Boolean).join(" · ");
+}
+
+export function renderPlatforms(g) {
+  const list = el("ul", { class: "platforms", "aria-label": "Platforms" });
+  list.append(...g.platforms.map((p) => el("li", { class: `platform platform-${p}` }, PLATFORM_LABELS[p])));
+  return list;
+}
+
+export function renderShots(g) {
+  const strip = el("div", { class: "shots" });
+  g.images.screenshots.forEach((shot, i) => {
+    const b = el("button", { class: "shot", "aria-label": `Screenshot ${i + 1} of ${g.name}` });
+    b.append(el("img", { src: shot.thumb, alt: "", loading: "lazy" }));
+    b.addEventListener("click", () => openShot(g, i));
+    strip.append(b);
+  });
+  return strip;
+}
+
+export function renderScores(g) {
+  const wrap = el("div", { class: "scores" });
+  if (g.mc != null) wrap.append(scoreBox("MC", g.mc, g.mcReviews ? `${g.mcReviews} reviews` : null));
+  if (g.oc != null) {
+    const detail = [g.ocReviews && `${g.ocReviews} reviews`, g.ocRecommend && `${g.ocRecommend}% rec.`]
+      .filter(Boolean)
+      .join(", ");
+    wrap.append(scoreBox("OC", g.oc, detail || null));
+  }
+  if (g.mc == null && g.oc == null) wrap.append(scoreBox("MC", "–", "no score"));
+  return wrap;
+}
+
+function scoreBox(label, value, detail) {
+  const tier = typeof value === "number" ? (value >= 90 ? "great" : value >= 85 ? "good" : "ok") : "none";
+  const box = el("div", { class: `score score-${tier}`, title: detail ? `${label} ${value}, ${detail}` : `${label} ${value}` });
+  box.append(el("span", { class: "score-label" }, label), el("span", { class: "score-value" }, String(value)));
+  if (detail) box.append(el("span", { class: "score-detail" }, detail));
+  return box;
+}
+
+export function scoreText(g) {
+  return [g.mc != null && `MC ${g.mc}`, g.oc != null && `OC ${g.oc}`].filter(Boolean).join(" · ");
+}
+
+function renderLinks(g) {
+  const links = el("div", { class: "links" });
+  const add = (href, text, cls = "") => {
+    if (href) links.append(el("a", { class: `link ${cls}`, href, target: "_blank", rel: "noopener" }, text));
+  };
+  if (g.trailer) add(`https://www.youtube.com/watch?v=${g.trailer.id}`, "YouTube", "link-yt");
+  if (g.steamAppId) add(`https://store.steampowered.com/app/${g.steamAppId}/`, "Steam", "link-steam");
+  if (g.mcSlug) add(`https://www.metacritic.com/game/${g.mcSlug}/`, "Metacritic");
+  if (g.ocPath) add(`https://opencritic.com/game/${g.ocPath}`, "OpenCritic");
+  add(g.website, "Website");
+  return links;
+}
+
+// Dialogs. The page needs the #trailer-modal and #shot-modal markup.
+
+export function bindDialogs() {
+  for (const dialog of document.querySelectorAll("dialog")) {
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog || e.target.closest("[data-close]")) dialog.close();
+    });
+  }
+  $("#trailer-modal").addEventListener("close", () => $("#trailer-frame").replaceChildren());
+  $("#shot-prev").addEventListener("click", () => stepShot(-1));
+  $("#shot-next").addEventListener("click", () => stepShot(1));
+  document.addEventListener("keydown", (e) => {
+    if (!$("#shot-modal").open) return;
+    if (e.key === "ArrowLeft") stepShot(-1);
+    if (e.key === "ArrowRight") stepShot(1);
+  });
+  let touchX = null;
+  $("#shot-modal").addEventListener("touchstart", (e) => (touchX = e.touches[0].clientX), { passive: true });
+  $("#shot-modal").addEventListener("touchend", (e) => {
+    if (touchX == null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) stepShot(dx < 0 ? 1 : -1);
+    touchX = null;
+  });
+}
+
+export function openTrailer(g) {
+  $("#trailer-title").textContent = `${g.trailer.title} (${g.trailer.channel})`;
+  $("#trailer-link").href = `https://www.youtube.com/watch?v=${g.trailer.id}`;
+  const iframe = el("iframe", {
+    src: `https://www.youtube-nocookie.com/embed/${g.trailer.id}?autoplay=1&rel=0&playsinline=1`,
+    title: g.trailer.title,
+    allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
+    allowfullscreen: "",
+  });
+  $("#trailer-frame").replaceChildren(iframe);
+  $("#trailer-modal").showModal();
+}
+
+let shotGame = null;
+let shotIndex = 0;
+
+function openShot(g, i) {
+  shotGame = g;
+  shotIndex = i;
+  showShot();
+  $("#shot-modal").showModal();
+}
+
+function stepShot(delta) {
+  const n = shotGame.images.screenshots.length;
+  shotIndex = (shotIndex + delta + n) % n;
+  showShot();
+}
+
+function showShot() {
+  const shot = shotGame.images.screenshots[shotIndex];
+  const img = $("#shot-img");
+  img.src = shot.thumb;
+  img.alt = `${shotGame.name} screenshot ${shotIndex + 1}`;
+  const full = new Image();
+  full.onload = () => {
+    if (img.alt.endsWith(` ${shotIndex + 1}`)) img.src = shot.full;
+  };
+  full.src = shot.full;
+  $("#shot-title").textContent = shotGame.name;
+  $("#shot-count").textContent = `${shotIndex + 1} / ${shotGame.images.screenshots.length}`;
+}
+
+export function formatDate(iso, extra = {}) {
+  return new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", ...extra });
+}
+
+export function el(tag, attrs = {}, text) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text != null) node.textContent = text;
+  return node;
+}
