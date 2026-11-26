@@ -918,6 +918,82 @@ h1 {
   font-weight: 700;
 }
 
+.sale-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sale-tag {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(74, 222, 128, 0.14);
+  color: var(--great);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.row .sale-tag {
+  padding: 1px 5px;
+  font-size: 10px;
+}
+
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.price-sale {
+  border-color: rgba(74, 222, 128, 0.45);
+}
+
+.price-store {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.price-now {
+  font-weight: 700;
+}
+
+.price-was {
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.price-off {
+  color: var(--great);
+  font-weight: 700;
+}
+
+.price-ends {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .row .platform {
   padding: 1px 5px;
   font-size: 10px;

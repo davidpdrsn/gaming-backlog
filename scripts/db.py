@@ -3,6 +3,9 @@
 `games` holds what we know about a game. A game is on my list when it has a
 row in `list_entries`, and in the inspiration set when it has a row in
 `inspiration`. A game in neither is deleted, together with its images.
+
+`prices` holds the newest Steam and PlayStation Store price of the games in
+PRICED_STATES, which `games.py prices` checks.
 """
 
 import datetime
@@ -17,6 +20,8 @@ IMG_DIR = ROOT / "site/img"
 
 STATES = ("backlog", "next", "playing", "played", "dropped")
 PLATFORMS = ("pc", "mac", "ps5", "switch2")
+PRICED_STATES = ("backlog", "next")
+STORES = ("steam", "ps")
 JSON_COLUMNS = {"genres", "platforms", "trailer", "images", "tga"}
 
 SCHEMA = f"""
@@ -39,6 +44,7 @@ CREATE TABLE IF NOT EXISTS games (
   oc_recommend INTEGER,
   oc_path TEXT,
   steam_app_id INTEGER,
+  ps_product TEXT,
   website TEXT,
   trailer TEXT,
   images TEXT NOT NULL DEFAULT '{{"header": null, "screenshots": []}}'
@@ -64,7 +70,21 @@ CREATE TABLE IF NOT EXISTS inspiration (
   pick INTEGER NOT NULL DEFAULT 0,
   tga TEXT NOT NULL DEFAULT '[]'
 );
+-- Amounts are in cents or øre. A game is on sale when price < base.
+CREATE TABLE IF NOT EXISTS prices (
+  game_id INTEGER NOT NULL REFERENCES games(id) ON DELETE CASCADE,
+  store TEXT NOT NULL CHECK (store IN ({", ".join(f"'{s}'" for s in STORES)})),
+  currency TEXT NOT NULL,
+  base INTEGER NOT NULL,
+  price INTEGER NOT NULL,
+  sale_ends TEXT,
+  checked_at TEXT NOT NULL,
+  PRIMARY KEY (game_id, store)
+);
 """
+
+# Columns added to `games` after the first databases were made.
+ADDED_COLUMNS = {"ps_product": "TEXT"}
 
 
 class NotFound(Exception):
@@ -77,6 +97,10 @@ def connect():
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA journal_mode = WAL")
     conn.executescript(SCHEMA)
+    have = {r["name"] for r in conn.execute("PRAGMA table_info(games)")}
+    for name, kind in ADDED_COLUMNS.items():
+        if name not in have:
+            conn.execute(f"ALTER TABLE games ADD COLUMN {name} {kind}")
     return conn
 
 
@@ -150,11 +174,19 @@ def snapshot(conn):
            LEFT JOIN inspiration i ON i.game_id = g.id
            ORDER BY g.name COLLATE NOCASE"""
     )
+    prices = {}
+    for p in conn.execute(
+        f"""SELECT p.* FROM prices p JOIN list_entries l ON l.game_id = p.game_id
+            WHERE l.state IN ({", ".join("?" for _ in PRICED_STATES)}) ORDER BY p.store""",
+        PRICED_STATES,
+    ):
+        prices.setdefault(p["game_id"], []).append({k: v for k, v in _row(p).items() if k != "gameId"})
     games = []
     for r in rows:
         game = {_camel(k): (json.loads(r[k]) if k in JSON_COLUMNS and r[k] else r[k])
                 for k in r.keys() if not k.startswith(("l_", "i_"))}
         game["list"] = _row(r, "l_") if r["l_state"] else None
+        game["prices"] = prices.get(r["id"], [])
         if r["i_section"]:
             game["inspiration"] = _row(r, "i_")
             game["inspiration"]["pick"] = bool(game["inspiration"]["pick"])

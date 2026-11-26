@@ -35,16 +35,35 @@ When David names a game he wants to play or was recommended:
    - The platforms are pc, mac, ps5 and switch2. Those are the only ones David
      cares about. PS4 games count as ps5 and Switch games as switch2, because
      those consoles run them.
+   - For a PS5 game, `add` looks for the PlayStation Store product with the
+     exact same name and stores it as `ps_product`. If `psProduct` is null or
+     wrong, find the product on https://store.playstation.com/en-dk and run
+     `python3 scripts/games.py set SLUG ps_product=UP1980-PPSA33741_00-...`,
+     the id from the product URL.
 3. Add the OpenCritic score if the game has one. The API needs a key, so use
    the browser: search https://opencritic.com, then run `python3
    scripts/games.py set SLUG oc=88 oc_reviews=53 oc_recommend=96
    oc_path=20180/esoteric-ebb`.
 4. Optionally set `team_note`, a short line about the studio such as "Makers
    of Furi and Haven" or "Solo developer".
-5. Tell David what you added: name, studio, scores, platforms and trailer.
+5. Tell David what you added: name, studio, scores, platforms and trailer,
+   and the price if it's on sale.
 
 A game that isn't on Steam gets YouTube thumbnails for images. You can set
 `images` by hand, as `data/inspiration.json` does for Orbitals.
+
+## Sales
+
+`python3 scripts/games.py prices` checks the Steam (in euros) and PlayStation
+Store (in Danish kroner) prices of the games in backlog and next, stores them
+in the `prices` table and prints the sales that started since the last check.
+PS Plus prices are left out. The site shows sale tags on the list and the
+prices in a game's dialog.
+
+Two watches in the agent app run it. Watch 147 runs `prices --notify` every 3
+days at 10:00. `--notify` fires the agent app's `games-on-sale` event when
+there are new sales, and watch 145 turns that into a message to the chat
+"Best indie games of 2026" (405707), which tells David.
 
 `python3 scripts/games.py --help` lists every command. `show SLUG` prints a
 game, and `set` changes any field.

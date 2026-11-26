@@ -13,12 +13,20 @@
   games.py show SLUG
   games.py seed
       Load data/inspiration.json into the database. Leaves my list alone.
+  games.py prices [--notify]
+      Check the Steam and PlayStation Store prices of the games in backlog and
+      next, and print the sales that started since the last check. --notify
+      also fires the agent app's games-on-sale event when there are any.
 """
 
 import argparse
+import datetime
 import html
 import json
+import os
+import pathlib
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -257,6 +265,154 @@ def upsert_game(conn, fields):
     return db.game_id(conn, fields["slug"])
 
 
+# Prices. Steam has no Danish kroner, so its prices are in euros. The
+# PlayStation Store's are in kroner.
+
+PS_STORE = "https://store.playstation.com/en-dk"
+PS_HEADERS = {**BROWSER_HEADERS, "Content-Type": "application/json", "x-psn-store-locale-override": "en-DK"}
+# The persisted query behind the store's own search page. If the store changes
+# it, the search fails and ps_product has to be set by hand.
+PS_SEARCH_HASH = "4df6284f982e57bec70f23c77e2c219dc792eb19af7fb3d3a81767aa3f1958aa"
+# The agent app's watch CLI. A watch on SALE_EVENT messages the chat about sales.
+WATCH_CLI = pathlib.Path.home() / "code/agent/scripts/watch"
+SALE_EVENT = "games-on-sale"
+
+
+def of_type(value, typename):
+    """Every dict in a GraphQL response with the given __typename."""
+    if isinstance(value, dict):
+        if value.get("__typename") == typename:
+            yield value
+        for v in value.values():
+            yield from of_type(v, typename)
+    elif isinstance(value, list):
+        for v in value:
+            yield from of_type(v, typename)
+
+
+def ps_search(name):
+    """The PlayStation Store product of the game called exactly `name`, or None.
+
+    It takes only exact names, since `prices` runs it without anyone checking."""
+    variables = {"countryCode": "DK", "languageCode": "en", "nextCursor": "", "pageOffset": 0,
+                 "pageSize": 24, "searchTerm": name}
+    query = urllib.parse.urlencode({
+        "operationName": "getSearchResults",
+        "variables": json.dumps(variables),
+        "extensions": json.dumps({"persistedQuery": {"version": 1, "sha256Hash": PS_SEARCH_HASH}}),
+    })
+    data = fetch_json(f"https://web.np.playstation.com/api/graphql/v1/op?{query}", PS_HEADERS)
+    games = [p for p in of_type(data, "Product") if p.get("storeDisplayClassification") == "FULL_GAME"]
+    log(f"playstation candidates for {name}:", ", ".join(f"{p['name']} ({p['id']})" for p in games[:5]) or "none")
+    exact = [p for p in games if norm(p["name"]) == norm(name)]
+    exact.sort(key=lambda p: "PS5" not in p.get("platforms", []))
+    return exact[0]["id"] if exact else None
+
+
+def ps_price(product_id):
+    """The price anyone pays for the product, leaving out PS Plus offers."""
+    page = fetch(f"{PS_STORE}/product/{product_id}").decode()
+    cache = {}
+    for m in re.finditer(r'<script id="env:[^"]+" type="application/json">(.*?)</script>', page, re.S):
+        for key, value in (json.loads(m.group(1)).get("cache") or {}).items():
+            cache.setdefault(key, {}).update(value)
+    if f"Product:{product_id}" not in cache:
+        raise RuntimeError(f"the PlayStation Store page of {product_id} has no product data")
+    # The product's buy buttons, keyed by their SKU, which is the product id
+    # with a suffix. Other editions on the page have other product ids.
+    offers = [v.get("price") for k, v in cache.items() if k.startswith("GameCTA:") and f":{product_id}-" in k]
+    offers = [
+        o for o in offers
+        if o and o["applicability"] == "APPLICABLE" and o["serviceBranding"] == ["NONE"]
+        and not o["isTiedToSubscription"] and o["basePriceValue"] > 0
+    ]
+    if not offers:
+        return None
+    o = min(offers, key=lambda o: o["discountedValue"])
+    on_sale = o["discountedValue"] < o["basePriceValue"]
+    ends = None
+    if on_sale and o.get("endTime"):
+        ends = datetime.datetime.fromtimestamp(int(o["endTime"]) / 1000, datetime.timezone.utc).isoformat(timespec="seconds")
+    return {"currency": o["currencyCode"], "base": o["basePriceValue"], "price": o["discountedValue"], "sale_ends": ends}
+
+
+def steam_prices(app_ids):
+    """Prices by app id. A game with no price, such as an unreleased one, maps to None."""
+    if not app_ids:
+        return {}
+    ids = ",".join(str(i) for i in app_ids)
+    data = fetch_json(f"https://store.steampowered.com/api/appdetails?appids={ids}&cc=dk&filters=price_overview", STEAM_HEADERS)
+    prices = {}
+    for app_id in app_ids:
+        entry = data.get(str(app_id)) or {}
+        po = (entry.get("data") or {}).get("price_overview") if entry.get("success") else None
+        prices[app_id] = po and {"currency": po["currency"], "base": po["initial"], "price": po["final"], "sale_ends": None}
+    return prices
+
+
+def check_prices(conn, slug=None):
+    """Store the newest prices of the games in PRICED_STATES, or only of `slug`.
+
+    Returns the sales that are new: on sale now, and cheaper than at the last check."""
+    rows = conn.execute(
+        f"""SELECT g.id, g.slug, g.name, g.platforms, g.steam_app_id, g.ps_product
+            FROM games g JOIN list_entries l ON l.game_id = g.id
+            WHERE l.state IN ({", ".join("?" for _ in db.PRICED_STATES)}) AND (? IS NULL OR g.slug = ?)""",
+        (*db.PRICED_STATES, slug, slug),
+    ).fetchall()
+    try:
+        steam = steam_prices([r["steam_app_id"] for r in rows if r["steam_app_id"]])
+    except RuntimeError as e:
+        log(f"skipping Steam: {e}")
+        steam = None
+
+    sales = []
+    for r in rows:
+        ps_product = r["ps_product"]
+        if not ps_product and "ps5" in json.loads(r["platforms"]):
+            try:
+                ps_product = ps_search(r["name"])
+            except RuntimeError as e:
+                log(f"{r['name']}: PlayStation Store search failed: {e}")
+            if ps_product:
+                conn.execute("UPDATE games SET ps_product = ? WHERE id = ?", (ps_product, r["id"]))
+
+        checks = []
+        if r["steam_app_id"] and steam is not None:
+            checks.append(("steam", lambda: steam[r["steam_app_id"]], f"https://store.steampowered.com/app/{r['steam_app_id']}/"))
+        if ps_product:
+            checks.append(("ps", lambda: ps_price(ps_product), f"{PS_STORE}/product/{ps_product}"))
+        for store, get, url in checks:
+            try:
+                price = get()
+            except RuntimeError as e:
+                log(f"{r['name']}: {store} price check failed: {e}")
+                continue
+            old = conn.execute("SELECT price FROM prices WHERE game_id = ? AND store = ?", (r["id"], store)).fetchone()
+            if price is None:
+                conn.execute("DELETE FROM prices WHERE game_id = ? AND store = ?", (r["id"], store))
+                continue
+            conn.execute(
+                """INSERT OR REPLACE INTO prices (game_id, store, currency, base, price, sale_ends, checked_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                (r["id"], store, price["currency"], price["base"], price["price"], price["sale_ends"], db.now()),
+            )
+            if price["price"] < price["base"] and (old is None or price["price"] < old["price"]):
+                sales.append({"name": r["name"], "slug": r["slug"], "store": store, "url": url,
+                              "discount": round(100 * (price["base"] - price["price"]) / price["base"]), **price})
+        conn.commit()
+    return sales
+
+
+def cmd_prices(args):
+    conn = db.connect()
+    sales = check_prices(conn)
+    print(json.dumps(sales, indent=2, ensure_ascii=False))
+    if sales and args.notify:
+        instance = os.environ.get("APPCTL_INSTANCE") or "main"
+        subprocess.run([WATCH_CLI, "fire", "--instance", instance, SALE_EVENT, json.dumps({"sales": sales})], check=True)
+
+
 def cmd_add(args):
     conn = db.connect()
 
@@ -311,6 +467,7 @@ def cmd_add(args):
     }
     upsert_game(conn, fields)
     db.set_state(conn, slug, args.state)
+    check_prices(conn, slug)
     print(json.dumps(show(conn, slug), indent=2, ensure_ascii=False))
 
 
@@ -433,6 +590,10 @@ def main():
         p.set_defaults(fn=fn)
 
     sub.add_parser("seed").set_defaults(fn=cmd_seed)
+
+    prices = sub.add_parser("prices")
+    prices.add_argument("--notify", action="store_true", help=f"fire the {SALE_EVENT} event when there are new sales")
+    prices.set_defaults(fn=cmd_prices)
 
     args = parser.parse_args()
     try:

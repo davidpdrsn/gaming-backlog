@@ -12,6 +12,7 @@ export const STATES = {
 };
 
 const PLATFORM_LABELS = { pc: "PC", mac: "Mac", ps5: "PS5", switch2: "Switch 2" };
+const STORE_LABELS = { steam: "Steam", ps: "PS Store" };
 
 export async function api(method, path, body) {
   const res = await fetch(`api/${path}`, {
@@ -48,6 +49,7 @@ export function renderCard(g, actions) {
   if (genres.length) meta.append(el("span", {}, genres.join(", ")));
   body.append(meta);
   body.append(renderPlatforms(g));
+  if (g.prices.length) body.append(renderPrices(g));
 
   if (insp?.tga.length) {
     const badges = el("ul", { class: "badges", "aria-label": "The Game Awards 2026 nominations" });
@@ -80,6 +82,46 @@ export function byline(g) {
 export function renderPlatforms(g) {
   const list = el("ul", { class: "platforms", "aria-label": "Platforms" });
   list.append(...g.platforms.map((p) => el("li", { class: `platform platform-${p}` }, PLATFORM_LABELS[p])));
+  return list;
+}
+
+// Prices
+
+const onSale = (p) => p.price < p.base;
+const discount = (p) => Math.round((100 * (p.base - p.price)) / p.base);
+
+function formatPrice(amount, currency) {
+  return new Intl.NumberFormat("da-DK", { style: "currency", currency }).format(amount / 100);
+}
+
+function storeUrl(g, store) {
+  return store === "steam"
+    ? `https://store.steampowered.com/app/${g.steamAppId}/`
+    : `https://store.playstation.com/en-dk/product/${g.psProduct}`;
+}
+
+// A tag for each store where the game is on sale, or null when it isn't.
+export function renderSaleTags(g) {
+  const sales = g.prices.filter(onSale);
+  if (!sales.length) return null;
+  const tags = el("ul", { class: "sale-tags", "aria-label": "On sale" });
+  tags.append(...sales.map((p) => el("li", { class: "sale-tag" }, `−${discount(p)}% ${STORE_LABELS[p.store]}`)));
+  return tags;
+}
+
+function renderPrices(g) {
+  const list = el("ul", { class: "prices", "aria-label": "Prices" });
+  for (const p of g.prices) {
+    const a = el("a", { class: `price${onSale(p) ? " price-sale" : ""}`, href: storeUrl(g, p.store), target: "_blank", rel: "noopener" });
+    a.append(el("span", { class: "price-store" }, STORE_LABELS[p.store]), el("span", { class: "price-now" }, formatPrice(p.price, p.currency)));
+    if (onSale(p)) {
+      a.append(el("s", { class: "price-was" }, formatPrice(p.base, p.currency)), el("span", { class: "price-off" }, `−${discount(p)}%`));
+      if (p.saleEnds) a.append(el("span", { class: "price-ends" }, `until ${formatDate(p.saleEnds)}`));
+    }
+    const item = el("li");
+    item.append(a);
+    list.append(item);
+  }
   return list;
 }
 
@@ -125,7 +167,8 @@ function renderLinks(g) {
     if (href) links.append(el("a", { class: `link ${cls}`, href, target: "_blank", rel: "noopener" }, text));
   };
   if (g.trailer) add(`https://www.youtube.com/watch?v=${g.trailer.id}`, "YouTube", "link-yt");
-  if (g.steamAppId) add(`https://store.steampowered.com/app/${g.steamAppId}/`, "Steam", "link-steam");
+  if (g.steamAppId) add(storeUrl(g, "steam"), "Steam", "link-steam");
+  if (g.psProduct) add(storeUrl(g, "ps"), "PS Store");
   if (g.mcSlug) add(`https://www.metacritic.com/game/${g.mcSlug}/`, "Metacritic");
   if (g.ocPath) add(`https://opencritic.com/game/${g.ocPath}`, "OpenCritic");
   add(g.website, "Website");

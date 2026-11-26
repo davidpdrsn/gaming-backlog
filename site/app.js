@@ -7,6 +7,7 @@ import {
   openDialog,
   renderCard,
   renderPlatforms,
+  renderSaleTags,
   scoreText,
   STATES,
   trailerButton,
@@ -131,6 +132,8 @@ function heroCard(g) {
     el("p", { class: "by" }, [byline(g), scoreText(g)].filter(Boolean).join(" · ")),
     renderPlatforms(g),
   );
+  const tags = renderSaleTags(g);
+  if (tags) body.append(tags);
   const actions = el("div", { class: "hero-actions" });
   for (const [label, state] of [["Start playing", "playing"], ["Not next", "backlog"]]) {
     const b = el("button", { class: "state-btn" }, label);
@@ -152,6 +155,8 @@ function row(g) {
   const meta = el("div", { class: "row-meta" });
   if (scoreText(g)) meta.append(el("span", { class: "row-score" }, scoreText(g)));
   meta.append(renderPlatforms(g));
+  const tags = renderSaleTags(g);
+  if (tags) meta.append(tags);
   text.append(el("h3", {}, g.name), el("p", { class: "by" }, g.team ?? ""), meta);
   const img = g.images.header ? el("img", { src: g.images.header, alt: "", loading: "lazy" }) : el("div", { class: "row-noimg" });
   r.append(img, text);
