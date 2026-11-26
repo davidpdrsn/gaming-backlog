@@ -1,0 +1,2026 @@
+{
+  "asOf": "2026-11-26",
+  "sections": [
+    {
+      "id": "consensus",
+      "title": "The consensus picks",
+      "intro": "Well reviewed by many critics. Every Best Independent Game nominee at The Game Awards 2026 is in this group.",
+      "games": [
+        {
+          "name": "Mina the Hollower",
+          "steam": "Mina the Hollower",
+          "team": "Yacht Club Games",
+          "publisher": "Yacht Club Games",
+          "teamNote": "The Shovel Knight studio",
+          "mc": 90,
+          "mcReviews": 71,
+          "oc": 91,
+          "released": "2026-05-29",
+          "blurb": "Gothic action-adventure in an 8-bit style. You burrow under hazards, whip monsters and explore a cursed island.",
+          "tga": [
+            "Best Independent Game"
+          ],
+          "mcSlug": "mina-the-hollower",
+          "ocPath": "19213/mina-the-hollower",
+          "pick": true,
+          "slug": "mina-the-hollower",
+          "summary": "Take control of Mina, a renowned Hollower hurtled into a desperate mission to rescue a cursed island. Whip foes, burrow through the ground, and explore a pixel-perfect world in Mina the Hollower, a brand new game from the developers who brought you Shovel Knight!",
+          "steamAppId": 1875580,
+          "steamUrl": "https://store.steampowered.com/app/1875580/",
+          "website": "https://www.yachtclubgames.com/games/mina-the-hollower",
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": true
+          },
+          "genres": [
+            "Action",
+            "Adventure"
+          ],
+          "images": {
+            "header": "img/mina-the-hollower/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/mina-the-hollower/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1875580/636e604435af8a62f88589f15c8ef24f38000e51/ss_636e604435af8a62f88589f15c8ef24f38000e51.1920x1080.jpg?t=1793298887"
+              },
+              {
+                "thumb": "img/mina-the-hollower/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1875580/2eb987d2d3d02f525c51d03493664ca77d90fd45/ss_2eb987d2d3d02f525c51d03493664ca77d90fd45.1920x1080.jpg?t=1793298887"
+              },
+              {
+                "thumb": "img/mina-the-hollower/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1875580/b6545db6c83bf061a4b5bcb11ebb5188b1378321/ss_b6545db6c83bf061a4b5bcb11ebb5188b1378321.1920x1080.jpg?t=1793298887"
+              },
+              {
+                "thumb": "img/mina-the-hollower/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1875580/be908f3334a85c7f7d05611f12f7bc489ca4746e/ss_be908f3334a85c7f7d05611f12f7bc489ca4746e.1920x1080.jpg?t=1793298887"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "KCggdKGyg9M",
+            "title": "Mina the Hollower - Launch Trailer",
+            "channel": "PlayStation"
+          }
+        },
+        {
+          "name": "Big Walk",
+          "steam": "Big Walk",
+          "team": "House House",
+          "publisher": "Panic",
+          "teamNote": "The Untitled Goose Game studio",
+          "mc": 91,
+          "mcReviews": 26,
+          "oc": 89,
+          "ocReviews": 51,
+          "ocRecommend": 94,
+          "released": "2026-08-04",
+          "blurb": "Co-op adventure about walking and talking with friends. When voice chat cuts out, you find other ways to communicate.",
+          "tga": [
+            "Best Independent Game",
+            "Games for Impact"
+          ],
+          "mcSlug": "big-walk",
+          "ocPath": "20855/big-walk",
+          "pick": true,
+          "slug": "big-walk",
+          "summary": "Hang out and get lost with close friends in a big world. A cooperative online walker-talker from the creators of Untitled Goose Game.",
+          "steamAppId": 1478500,
+          "steamUrl": "https://store.steampowered.com/app/1478500/",
+          "website": "https://bigwalk.game",
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": false
+          },
+          "genres": [
+            "Adventure"
+          ],
+          "images": {
+            "header": "img/big-walk/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/big-walk/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/69e83f754bbdb7bba0587b61d45cdcdf18ab956a/ss_69e83f754bbdb7bba0587b61d45cdcdf18ab956a.1920x1080.jpg?t=1785911674"
+              },
+              {
+                "thumb": "img/big-walk/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/fb03f4d478bfa9f90e655854c0b0b60fb81d7c7b/ss_fb03f4d478bfa9f90e655854c0b0b60fb81d7c7b.1920x1080.jpg?t=1785911674"
+              },
+              {
+                "thumb": "img/big-walk/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/1ecbbe2f694f94fd25767a347b8e0c3076ff78f6/ss_1ecbbe2f694f94fd25767a347b8e0c3076ff78f6.1920x1080.jpg?t=1785911674"
+              },
+              {
+                "thumb": "img/big-walk/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1478500/303352b4f2d93de55e332b2d5df0f30d1d256129/ss_303352b4f2d93de55e332b2d5df0f30d1d256129.1920x1080.jpg?t=1785911674"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "D-IR3CNzEfs",
+            "title": "Big Walk - Launch Trailer",
+            "channel": "PlayStation"
+          }
+        },
+        {
+          "name": "Mewgenics",
+          "steam": "Mewgenics",
+          "team": "Edmund McMillen & Tyler Glaiel",
+          "publisher": "Self-published",
+          "teamNote": "Two-person core team (The Binding of Isaac, The End Is Nigh)",
+          "mc": 88,
+          "mcReviews": 54,
+          "oc": 89,
+          "released": "2026-02-10",
+          "blurb": "Turn-based tactics roguelike where you breed cats and send them on runs.",
+          "tga": [
+            "Best Independent Game"
+          ],
+          "mcSlug": "mewgenics",
+          "ocPath": "20055/mewgenics",
+          "pick": true,
+          "slug": "mewgenics",
+          "summary": "Build the ultimate cat army through tactical breeding and send them into deep, challenging turn-based adventures. Draft abilities, collect items, and manipulate genetics across generations in this roguelike tactics game from the creators of The Binding of Isaac and The End is Nigh.",
+          "steamAppId": 686060,
+          "steamUrl": "https://store.steampowered.com/app/686060/",
+          "website": "http://mewgenics.com/",
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Adventure",
+            "Indie",
+            "RPG",
+            "Simulation",
+            "Strategy"
+          ],
+          "images": {
+            "header": "img/mewgenics/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/mewgenics/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686060/b76bf94de0b466797f9455a6da347507020a9966/ss_b76bf94de0b466797f9455a6da347507020a9966.1920x1080.jpg?t=1788661023"
+              },
+              {
+                "thumb": "img/mewgenics/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686060/a49301637adf55a2fad26305272829a0f47b478d/ss_a49301637adf55a2fad26305272829a0f47b478d.1920x1080.jpg?t=1788661023"
+              },
+              {
+                "thumb": "img/mewgenics/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686060/129c23d40964c3f0a7e766182179333a19f422b9/ss_129c23d40964c3f0a7e766182179333a19f422b9.1920x1080.jpg?t=1788661023"
+              },
+              {
+                "thumb": "img/mewgenics/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686060/54d33c8cd2e23c2a278367b487449077d5f0bc49/ss_54d33c8cd2e23c2a278367b487449077d5f0bc49.1920x1080.jpg?t=1788661023"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "kNKoHJKs20A",
+            "title": "Mewgenics - Official Launch Trailer",
+            "channel": "IGN"
+          }
+        },
+        {
+          "name": "Denshattack!",
+          "steam": "Denshattack",
+          "team": "Undercoders",
+          "publisher": "Fireshine Games",
+          "mc": 88,
+          "mcReviews": 45,
+          "oc": 87,
+          "ocReviews": 143,
+          "ocRecommend": 96,
+          "released": "2026-07-15",
+          "blurb": "3D platformer where you ride and do tricks with a train.",
+          "tga": [
+            "Best Independent Game"
+          ],
+          "mcSlug": "denshattack",
+          "ocPath": "20193/denshattack-",
+          "slug": "denshattack",
+          "summary": "Flip, trick and grind your train in a fast-paced, off-the-rails ride through a colourful Japanese dystopia. Outmatch rival gangs, wreck a shady megacorp, and take back the tracks with nothing but skill, speed, and style.",
+          "steamAppId": 2524850,
+          "steamUrl": "https://store.steampowered.com/app/2524850/",
+          "website": null,
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Action",
+            "Adventure"
+          ],
+          "images": {
+            "header": "img/denshattack/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/denshattack/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2524850/6b1b99a0b8d64dcb24c61bc4ccea9233935ae1fc/ss_6b1b99a0b8d64dcb24c61bc4ccea9233935ae1fc.1920x1080.jpg?t=1790601329"
+              },
+              {
+                "thumb": "img/denshattack/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2524850/5d74ba514a0567a98318ee91bbc6ee33ccb1d73b/ss_5d74ba514a0567a98318ee91bbc6ee33ccb1d73b.1920x1080.jpg?t=1790601329"
+              },
+              {
+                "thumb": "img/denshattack/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2524850/ada4c0d5ce7810374676359cf2aa8ad11fffa325/ss_ada4c0d5ce7810374676359cf2aa8ad11fffa325.1920x1080.jpg?t=1790601329"
+              },
+              {
+                "thumb": "img/denshattack/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2524850/56b28590ccf24a6df13b19e637d71552db31cb45/ss_56b28590ccf24a6df13b19e637d71552db31cb45.1920x1080.jpg?t=1790601329"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "fGwCOW0czNw",
+            "title": "Denshattack! - Official Launch Trailer",
+            "channel": "IGN"
+          }
+        },
+        {
+          "name": "Cairn",
+          "steam": "Cairn",
+          "team": "The Game Bakers",
+          "publisher": "Self-published",
+          "teamNote": "Makers of Furi and Haven",
+          "mc": 86,
+          "mcReviews": 39,
+          "oc": 86,
+          "ocReviews": 108,
+          "ocRecommend": 94,
+          "released": "2026-01-29",
+          "blurb": "Climbing survival game. You can climb any surface, so you read the rock face and plan a route up an unclimbed peak.",
+          "tga": [
+            "Best Independent Game",
+            "Games for Impact"
+          ],
+          "mcSlug": "cairn",
+          "ocPath": "19998/cairn",
+          "pick": true,
+          "slug": "cairn",
+          "summary": "Reach a summit never climbed before in this survival-climber from the creators of Furi and Haven. Climb anywhere and plan your route carefully, managing pitons and resources to survive unforgiving Mount Kami. Discover what Aava is willing to sacrifice to achieve the ascent of a lifetime.",
+          "steamAppId": 1588550,
+          "steamUrl": "https://store.steampowered.com/app/1588550/",
+          "website": "https://thegamebakers.com/cairn",
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Action",
+            "Adventure",
+            "Indie",
+            "Simulation",
+            "Sports"
+          ],
+          "images": {
+            "header": "img/cairn/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/cairn/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1588550/bf1a0195af2a834226b5747bb0c304f36b55072c/ss_bf1a0195af2a834226b5747bb0c304f36b55072c.1920x1080.jpg?t=1794939154"
+              },
+              {
+                "thumb": "img/cairn/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1588550/827a05c5af0d469f5e27bbd4e5b298be244f7fb4/ss_827a05c5af0d469f5e27bbd4e5b298be244f7fb4.1920x1080.jpg?t=1794939154"
+              },
+              {
+                "thumb": "img/cairn/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1588550/bae00fc0710749179c1f87d41aa4c1733f5fa9a0/ss_bae00fc0710749179c1f87d41aa4c1733f5fa9a0.1920x1080.jpg?t=1794939154"
+              },
+              {
+                "thumb": "img/cairn/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1588550/c5bcd1ca562b791b8191771af3917cc852634639/ss_c5bcd1ca562b791b8191771af3917cc852634639.1920x1080.jpg?t=1794939154"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "6Ejphz8fY0A",
+            "title": "Cairn - Launch Trailer",
+            "channel": "The Game Bakers"
+          }
+        },
+        {
+          "name": "Esoteric Ebb",
+          "steam": "Esoteric Ebb",
+          "team": "Christoffer Bodegård",
+          "publisher": "Raw Fury",
+          "teamNote": "Debut game",
+          "mc": 85,
+          "mcReviews": 40,
+          "oc": 88,
+          "ocReviews": 53,
+          "ocRecommend": 96,
+          "released": "2026-03-03",
+          "blurb": "Single-player CRPG inspired by tabletop play. You roll dice and unravel a political conspiracy with a goblin sidekick.",
+          "tga": [
+            "Best Debut Indie Game"
+          ],
+          "mcSlug": "esoteric-ebb",
+          "ocPath": "20180/esoteric-ebb",
+          "slug": "esoteric-ebb",
+          "summary": "Esoteric Ebb is a single-player CRPG inspired by the freedom of tabletop adventures. Unravel a political conspiracy with your goblin sidekick. Roll dice in tense encounters. Become a cleric of legends or completely ruin the campaign.",
+          "steamAppId": 2057760,
+          "steamUrl": "https://store.steampowered.com/app/2057760/",
+          "website": "https://esotericebb.com/",
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Indie",
+            "RPG"
+          ],
+          "images": {
+            "header": "img/esoteric-ebb/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/esoteric-ebb/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2057760/e7cf33cdd748fb8a3aa81e4c25b5c4acd25fb001/ss_e7cf33cdd748fb8a3aa81e4c25b5c4acd25fb001.1920x1080.jpg?t=1793963426"
+              },
+              {
+                "thumb": "img/esoteric-ebb/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2057760/2c8972f5b441c17686a87bc5bdcf35027bb32df3/ss_2c8972f5b441c17686a87bc5bdcf35027bb32df3.1920x1080.jpg?t=1793963426"
+              },
+              {
+                "thumb": "img/esoteric-ebb/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2057760/9697b9aa1a281b3c6f9dee2f64a461240df9eebd/ss_9697b9aa1a281b3c6f9dee2f64a461240df9eebd.1920x1080.jpg?t=1793963426"
+              },
+              {
+                "thumb": "img/esoteric-ebb/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2057760/770828968429ab3c55286da73df33c06afa83f66/ss_770828968429ab3c55286da73df33c06afa83f66.1920x1080.jpg?t=1793963426"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "xayOde6o8J0",
+            "title": "Esoteric Ebb | Launch Trailer",
+            "channel": "Raw Fury"
+          }
+        },
+        {
+          "name": "Well Dweller",
+          "steam": "Well Dweller",
+          "team": "Kyle Thompson",
+          "publisher": "Top Hat Studios",
+          "teamNote": "Solo developer",
+          "mc": 89,
+          "mcReviews": 12,
+          "oc": 87,
+          "ocReviews": 56,
+          "ocRecommend": 93,
+          "released": "2026-09-22",
+          "blurb": "Metroidvania.",
+          "mcSlug": "well-dweller",
+          "ocPath": "21304/well-dweller",
+          "slug": "well-dweller",
+          "summary": "Well Dweller is a dark fairy-tale metroidvania, full of charming characters living in a wretched kingdom. Play as Glimmer - a tiny bird armed with a matchstick - who must burn the wicked queen to save his family.",
+          "steamAppId": 3699590,
+          "steamUrl": "https://store.steampowered.com/app/3699590/",
+          "website": null,
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Action",
+            "Adventure",
+            "Indie",
+            "RPG"
+          ],
+          "images": {
+            "header": "img/well-dweller/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/well-dweller/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3699590/2c675d65378a8e5c88cba0e9e46c8655d87c1f8d/ss_2c675d65378a8e5c88cba0e9e46c8655d87c1f8d.1920x1080.jpg?t=1790314621"
+              },
+              {
+                "thumb": "img/well-dweller/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3699590/db0c09b10c244e508640a40cfee2442471e2928e/ss_db0c09b10c244e508640a40cfee2442471e2928e.1920x1080.jpg?t=1790314621"
+              },
+              {
+                "thumb": "img/well-dweller/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3699590/aed9afbfa49cc3d171b59566bcc2861e545f9631/ss_aed9afbfa49cc3d171b59566bcc2861e545f9631.1920x1080.jpg?t=1790314621"
+              },
+              {
+                "thumb": "img/well-dweller/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3699590/37b970a9822b1b3acc293c093c33eaadc45c49d3/ss_37b970a9822b1b3acc293c093c33eaadc45c49d3.1920x1080.jpg?t=1790314621"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "utNkX47o6GM",
+            "title": "Well Dweller - Launch Trailer",
+            "channel": "Top Hat Studios"
+          }
+        },
+        {
+          "name": "Queen's Domain",
+          "steam": "Queen's Domain",
+          "team": "Freshly Baked Games",
+          "publisher": "Future Friends Games",
+          "mc": 91,
+          "mcReviews": 18,
+          "oc": 89,
+          "released": "2026-10-30",
+          "blurb": "Retro-fantasy action RPG. You fly between platforms on a holy sword across an interconnected island.",
+          "mcSlug": "queens-domain",
+          "ocPath": "21581/queens-domain",
+          "slug": "queen-s-domain",
+          "summary": "A retro-fantasy action RPG with brutal combat and traversal-focused exploration. Embark on a quest to find your father who disappeared on the mysterious Isle of Neasied, where sinister forces gather, secrets hide everywhere, and the sleeping Queen has begun to stir…",
+          "steamAppId": 1799840,
+          "steamUrl": "https://store.steampowered.com/app/1799840/",
+          "website": null,
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Action",
+            "Adventure",
+            "Indie",
+            "RPG"
+          ],
+          "images": {
+            "header": "img/queen-s-domain/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/queen-s-domain/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/d5d3eed2239ee8c3b218ee19e93d185d21ad17f0/ss_d5d3eed2239ee8c3b218ee19e93d185d21ad17f0.1920x1080.jpg?t=1795428375"
+              },
+              {
+                "thumb": "img/queen-s-domain/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/80fc7a0150f0e223c15771c170e1785e177fdce0/ss_80fc7a0150f0e223c15771c170e1785e177fdce0.1920x1080.jpg?t=1795428375"
+              },
+              {
+                "thumb": "img/queen-s-domain/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/d5a66c6f6124771268e892b624d81ba8d80e8d20/ss_d5a66c6f6124771268e892b624d81ba8d80e8d20.1920x1080.jpg?t=1795428375"
+              },
+              {
+                "thumb": "img/queen-s-domain/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/cebd8ec0eead3f1f81591c1eae7d9b49169a6a07/ss_cebd8ec0eead3f1f81591c1eae7d9b49169a6a07.1920x1080.jpg?t=1795428375"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "FdQySmFfZlU",
+            "title": "Queen's Domain | PC & Console Launch Trailer",
+            "channel": "Biogenesis"
+          }
+        },
+        {
+          "name": "Schrödinger's Call",
+          "steam": "Schrodinger's Call",
+          "team": "Acrobatic Chirimenjako",
+          "publisher": "Shueisha Games",
+          "mc": 89,
+          "mcReviews": 21,
+          "oc": 90,
+          "released": "2026-05-27",
+          "blurb": "Visual novel styled like a picture book, about who you would call one last time before the world ends.",
+          "mcSlug": "schrodingers-call",
+          "ocPath": "20596/schr-dingers-call",
+          "slug": "schrodinger-s-call",
+          "summary": "THE CRITICALLY ACCLAIMED, IMMERSIVE VISUAL NOVEL of text, music, animation, and art. In a world between life and death after the moon falls, uncover the truth behind final calls from souls unable to accept their deaths—just 21 nanoseconds before humanity is lost.",
+          "steamAppId": 2090390,
+          "steamUrl": "https://store.steampowered.com/app/2090390/",
+          "website": "https://shueisha-games.com/en/games/schrodingers-call/",
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Adventure",
+            "Indie"
+          ],
+          "images": {
+            "header": "img/schrodinger-s-call/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/schrodinger-s-call/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2090390/80b7bc7732bf0370a012eb1a872bf563abc28849/ss_80b7bc7732bf0370a012eb1a872bf563abc28849.1920x1080.jpg?t=1795433086"
+              },
+              {
+                "thumb": "img/schrodinger-s-call/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2090390/84cf56c132e57d65d50582b0f038e8e6b69d639a/ss_84cf56c132e57d65d50582b0f038e8e6b69d639a.1920x1080.jpg?t=1795433086"
+              },
+              {
+                "thumb": "img/schrodinger-s-call/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2090390/3ed23f919ef9e4178613b5f7031804fb333bb654/ss_3ed23f919ef9e4178613b5f7031804fb333bb654.1920x1080.jpg?t=1795433086"
+              },
+              {
+                "thumb": "img/schrodinger-s-call/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2090390/858a8455062c94b862b898279ff48d7f58c7292d/ss_858a8455062c94b862b898279ff48d7f58c7292d.1920x1080.jpg?t=1795433086"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "tnzgI7fZRu8",
+            "title": "Schrödinger's Call - Launch Trailer",
+            "channel": "SHUEISHA GAMES"
+          }
+        },
+        {
+          "name": "Mixtape",
+          "steam": "Mixtape",
+          "team": "Beethoven & Dinosaur",
+          "publisher": "Annapurna Interactive",
+          "mc": 86,
+          "mcReviews": 39,
+          "oc": 85,
+          "ocReviews": 126,
+          "ocRecommend": 85,
+          "released": "2026-05-07",
+          "blurb": "Coming-of-age adventure about three friends' last night together, built around its licensed soundtrack.",
+          "tga": [
+            "Best Score and Music",
+            "Games for Impact"
+          ],
+          "mcSlug": "mixtape",
+          "ocPath": "20188/mixtape",
+          "slug": "mixtape",
+          "summary": "On their last night together, three friends embark on one final adventure. Play through a mixtape of memories, set to the soundtrack of a generation.",
+          "steamAppId": 2582320,
+          "steamUrl": "https://store.steampowered.com/app/2582320/",
+          "website": "https://mixtape.game/",
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Adventure",
+            "Indie"
+          ],
+          "images": {
+            "header": "img/mixtape/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/mixtape/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2582320/24acc55682b75be77cb5f4bfef6502fbafd66f10/ss_24acc55682b75be77cb5f4bfef6502fbafd66f10.1920x1080.jpg?t=1795123278"
+              },
+              {
+                "thumb": "img/mixtape/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2582320/a86ec3a65b9697f6011bcc576066bd5d6e5642f2/ss_a86ec3a65b9697f6011bcc576066bd5d6e5642f2.1920x1080.jpg?t=1795123278"
+              },
+              {
+                "thumb": "img/mixtape/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2582320/08f1c5e644a5dcd172a892e2bd41bae6e47d1fe1/ss_08f1c5e644a5dcd172a892e2bd41bae6e47d1fe1.1920x1080.jpg?t=1795123278"
+              },
+              {
+                "thumb": "img/mixtape/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2582320/ad1ca02ddc791e937ca6ad03b02bef893dd2da20/ss_ad1ca02ddc791e937ca6ad03b02bef893dd2da20.1920x1080.jpg?t=1795123278"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "aQoEd5rnxiQ",
+            "title": "MIXTAPE | Launch Trailer",
+            "channel": "Annapurna Interactive"
+          }
+        },
+        {
+          "name": "The Mermaid Mask",
+          "steam": "The Mermaid Mask",
+          "team": "SFB Games",
+          "publisher": "Self-published",
+          "teamNote": "Makers of Detective Grimoire and Snipperclips",
+          "mc": 85,
+          "mcReviews": 11,
+          "oc": 87,
+          "ocReviews": 28,
+          "ocRecommend": 96,
+          "released": "2026-07-16",
+          "blurb": "Point-and-click murder mystery aboard a strange submarine, starring Detective Grimoire.",
+          "mcSlug": "the-mermaid-mask",
+          "ocPath": "20973/the-mermaid-mask",
+          "slug": "the-mermaid-mask",
+          "summary": "An impossible locked-room murder: Captain Mortuga lies dead beside an ancient cauldron aboard the world’s strangest submarine, crewed by sketchy suspects. A handcrafted point-and-click with sharp humour and tricky puzzles. Dive into the next mystery from the creators of Tangle Tower & Crow Country.",
+          "steamAppId": 1696770,
+          "steamUrl": "https://store.steampowered.com/app/1696770/",
+          "website": null,
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": false
+          },
+          "genres": [
+            "Adventure",
+            "Casual",
+            "Indie"
+          ],
+          "images": {
+            "header": "img/the-mermaid-mask/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/the-mermaid-mask/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1696770/7aae8bac3b85ab76a13c24b85843808afc3794c0/ss_7aae8bac3b85ab76a13c24b85843808afc3794c0.1920x1080.jpg?t=1795632736"
+              },
+              {
+                "thumb": "img/the-mermaid-mask/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1696770/925c7d125468bef67680c158745ce0d7e4801587/ss_925c7d125468bef67680c158745ce0d7e4801587.1920x1080.jpg?t=1795632736"
+              },
+              {
+                "thumb": "img/the-mermaid-mask/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1696770/e6a87f61718f2b1c8b8f473f8e7d9d3ce4982fee/ss_e6a87f61718f2b1c8b8f473f8e7d9d3ce4982fee.1920x1080.jpg?t=1795632736"
+              },
+              {
+                "thumb": "img/the-mermaid-mask/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1696770/881d912fc1e4390a1072a21ac3202ca9a14a0882/ss_881d912fc1e4390a1072a21ac3202ca9a14a0882.1920x1080.jpg?t=1795632736"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "lGzSjY6AwIw",
+            "title": "The Mermaid Mask | Official Launch Trailer",
+            "channel": "SFB Games"
+          }
+        },
+        {
+          "name": "OPUS: Prism Peak",
+          "steam": "OPUS: Prism Peak",
+          "team": "Sigono",
+          "publisher": "Shueisha Games",
+          "teamNote": "Makers of the OPUS series",
+          "mc": 86,
+          "mcReviews": 32,
+          "oc": 87,
+          "ocReviews": 48,
+          "ocRecommend": 92,
+          "released": "2026-04-16",
+          "blurb": "Third-person narrative adventure from the Taiwanese OPUS team.",
+          "mcSlug": "opus-prism-peak",
+          "ocPath": "20251/opus-prism-peak",
+          "slug": "opus-prism-peak",
+          "summary": "OPUS: Prism Peak is a narrative adventure where you play as a weary photographer stranded in the Dusklands, traveling with a girl who's lost her memories. Together, you'll uncover the mysteries of this land through your camera and find your way home.",
+          "steamAppId": 1947910,
+          "steamUrl": "https://store.steampowered.com/app/1947910/",
+          "website": null,
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": false
+          },
+          "genres": [
+            "Adventure",
+            "Indie"
+          ],
+          "images": {
+            "header": "img/opus-prism-peak/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/opus-prism-peak/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1947910/4e27eb586a2b261fd507618b3833d115eda29d78/ss_4e27eb586a2b261fd507618b3833d115eda29d78.1920x1080.jpg?t=1793946245"
+              },
+              {
+                "thumb": "img/opus-prism-peak/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1947910/9b6940a1888467f30ca6585e1e7ae33b0f39992e/ss_9b6940a1888467f30ca6585e1e7ae33b0f39992e.1920x1080.jpg?t=1793946245"
+              },
+              {
+                "thumb": "img/opus-prism-peak/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1947910/dbc50794e5cdf17490fe0a119e324bd261f98fb4/ss_dbc50794e5cdf17490fe0a119e324bd261f98fb4.1920x1080.jpg?t=1793946245"
+              },
+              {
+                "thumb": "img/opus-prism-peak/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1947910/74e07b4a0bf8e5d9d6622db196cded0d1585de98/ss_74e07b4a0bf8e5d9d6622db196cded0d1585de98.1920x1080.jpg?t=1793946245"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "vkQH9rJutOU",
+            "title": "OPUS: Prism Peak - Official Launch Trailer",
+            "channel": "GameTrailers"
+          }
+        },
+        {
+          "name": "Order of the Sinking Star",
+          "steam": "Order of the Sinking Star",
+          "team": "Thekla",
+          "publisher": "Arc Games",
+          "teamNote": "Jonathan Blow's studio (Braid, The Witness)",
+          "mc": 84,
+          "mcReviews": 19,
+          "oc": 85,
+          "ocReviews": 53,
+          "ocRecommend": 90,
+          "released": "2026-10-08",
+          "blurb": "Puzzle adventure with over 1,000 hand-made puzzles across four worlds that merge.",
+          "mcSlug": "order-of-the-sinking-star",
+          "ocPath": "21501/order-of-the-sinking-star",
+          "slug": "order-of-the-sinking-star",
+          "summary": "From director Jonathan Blow (Braid, The Witness), Order of the Sinking Star is a massive puzzle adventure set in a realm of magic and enigma. Solve over 1000 interconnected, hand-crafted puzzles, discover unique playable heroes, master evolving gameplay mechanics, and decipher a grand mystery.",
+          "steamAppId": 499170,
+          "steamUrl": "https://store.steampowered.com/app/499170/",
+          "website": "https://www.orderofthesinkingstar.com/",
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Adventure",
+            "Indie",
+            "Strategy"
+          ],
+          "images": {
+            "header": "img/order-of-the-sinking-star/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/order-of-the-sinking-star/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/499170/dc3546310ba9c215b31c6e6fe3b8f15c71eebbe2/ss_dc3546310ba9c215b31c6e6fe3b8f15c71eebbe2.1920x1080.jpg?t=1795478005"
+              },
+              {
+                "thumb": "img/order-of-the-sinking-star/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/499170/83564b7964dad6bc5eee3ca901b0c889c4b913b9/ss_83564b7964dad6bc5eee3ca901b0c889c4b913b9.1920x1080.jpg?t=1795478005"
+              },
+              {
+                "thumb": "img/order-of-the-sinking-star/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/499170/07b772f825cfd8df8b635b0b6e637ba8143f09b0/ss_07b772f825cfd8df8b635b0b6e637ba8143f09b0.1920x1080.jpg?t=1795478005"
+              },
+              {
+                "thumb": "img/order-of-the-sinking-star/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/499170/e0c8008d0251366e381da02bbbbcdcec04bbc9de/ss_e0c8008d0251366e381da02bbbbcdcec04bbc9de.1920x1080.jpg?t=1795478005"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "uPTPvYq8XWs",
+            "title": "Order of the Sinking Star | Launch Trailer",
+            "channel": "Order of the Sinking Star"
+          }
+        },
+        {
+          "name": "Demon Tides",
+          "steam": "Demon Tides",
+          "team": "Fabraz",
+          "publisher": "Self-published",
+          "teamNote": "Makers of Demon Turf",
+          "mc": 84,
+          "mcReviews": 24,
+          "oc": 86,
+          "ocReviews": 41,
+          "ocRecommend": 93,
+          "released": "2026-02-19",
+          "blurb": "Fast 3D platformer across open oceans, with gear and moves you upgrade as you go.",
+          "mcSlug": "demon-tides",
+          "ocPath": "20127/demon-tides",
+          "slug": "demon-tides",
+          "summary": "Race across open oceans and uncover a kingdom’s dark secrets. Expressively platform your way across dozens of locales, upgrading your gear and modifying your move-set every step of the way!",
+          "steamAppId": 2585890,
+          "steamUrl": "https://store.steampowered.com/app/2585890/",
+          "website": "https://www.fabraz.com/",
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Action",
+            "Adventure"
+          ],
+          "images": {
+            "header": "img/demon-tides/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/demon-tides/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2585890/ss_f64e5b360422d5beb1c525a078b36a5cb2c8ee83.1920x1080.jpg?t=1778259906"
+              },
+              {
+                "thumb": "img/demon-tides/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2585890/ss_27746a84e41bf81788604bfeafca8a2e88ae62be.1920x1080.jpg?t=1778259906"
+              },
+              {
+                "thumb": "img/demon-tides/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2585890/ss_2099fb5d3c2f6ce88688abb74ca70fa7a2329989.1920x1080.jpg?t=1778259906"
+              },
+              {
+                "thumb": "img/demon-tides/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2585890/ss_5d600e2334b6c4d017aee3d06d775db9b7aeb514.1920x1080.jpg?t=1778259906"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "Oxn2JlP-MUI",
+            "title": "Demon Tides: Launch Trailer",
+            "channel": "Fabraz"
+          }
+        },
+        {
+          "name": "Phonopolis",
+          "steam": "Phonopolis",
+          "team": "Amanita Design",
+          "publisher": "Self-published",
+          "teamNote": "Makers of Machinarium and Creaks",
+          "mc": 84,
+          "mcReviews": 14,
+          "released": "2026-05-20",
+          "blurb": "Story-driven puzzle adventure in a hand-painted cardboard city run by an oppressive Leader.",
+          "mcSlug": "phonopolis",
+          "ocPath": null,
+          "slug": "phonopolis",
+          "summary": "Phonopolis is a story-driven puzzle adventure set in a hand-painted 3D world made of cardboard. Solve a wide variety of playful puzzles and help Felix end the Leader's oppressive influence in a resonant dystopian city inspired by avant-garde art.",
+          "steamAppId": 1206070,
+          "steamUrl": "https://store.steampowered.com/app/1206070/",
+          "website": "https://amanita-design.net/games/phonopolis.html",
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": false
+          },
+          "genres": [
+            "Adventure",
+            "Casual",
+            "Indie"
+          ],
+          "images": {
+            "header": "img/phonopolis/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/phonopolis/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1206070/c2da5bcbd5a5b038c0103dc58a5209acdaaaad74/ss_c2da5bcbd5a5b038c0103dc58a5209acdaaaad74.1920x1080.jpg?t=1794680023"
+              },
+              {
+                "thumb": "img/phonopolis/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1206070/17e7f68c098ae59e3abfa70724fc8cb083594156/ss_17e7f68c098ae59e3abfa70724fc8cb083594156.1920x1080.jpg?t=1794680023"
+              },
+              {
+                "thumb": "img/phonopolis/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1206070/20f486adbfcaf6b6415ab0e9d06349b042a7c20d/ss_20f486adbfcaf6b6415ab0e9d06349b042a7c20d.1920x1080.jpg?t=1794680023"
+              },
+              {
+                "thumb": "img/phonopolis/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1206070/0681c6d0009644675a0da6000ef808db8f300c94/ss_0681c6d0009644675a0da6000ef808db8f300c94.1920x1080.jpg?t=1794680023"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "OvKVXY4qTL4",
+            "title": "Phonopolis | Launch Trailer",
+            "channel": "Amanita Design"
+          }
+        },
+        {
+          "name": "Titanium Court",
+          "steam": "Titanium Court",
+          "team": "AP Thomson",
+          "publisher": "Fellow Traveller",
+          "mc": 85,
+          "mcReviews": 13,
+          "oc": 86,
+          "ocReviews": 15,
+          "ocRecommend": 86,
+          "released": "2026-04-23",
+          "blurb": "Puzzle strategy game set at a faerie court at war, with a narrative you uncover yourself.",
+          "mcSlug": "titanium-court",
+          "ocPath": "20441/titanium-court",
+          "slug": "titanium-court",
+          "summary": "A critically-acclaimed surreal masterpiece. This is how AP Thomson would describe Titanium Court if not for the curse he bears as punishment for his hubris. Instead he can only use the crudest of terms and so he describes Titanium Court as \"a clever ploy to trick gamers into reading my book.\" Yuck!",
+          "steamAppId": 2364580,
+          "steamUrl": "https://store.steampowered.com/app/2364580/",
+          "website": null,
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": false
+          },
+          "genres": [
+            "Strategy"
+          ],
+          "images": {
+            "header": "img/titanium-court/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/titanium-court/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2364580/ad3558c4f85c4194872e4599f3b6d6a4bd91e44e/ss_ad3558c4f85c4194872e4599f3b6d6a4bd91e44e.1920x1080.jpg?t=1794981767"
+              },
+              {
+                "thumb": "img/titanium-court/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2364580/fa77a8dca7ed867975f47ca01bd4379c182f0e1e/ss_fa77a8dca7ed867975f47ca01bd4379c182f0e1e.1920x1080.jpg?t=1794981767"
+              },
+              {
+                "thumb": "img/titanium-court/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2364580/f1a0f5053ce6f0d40712b42416ba32d3cfabb614/ss_f1a0f5053ce6f0d40712b42416ba32d3cfabb614.1920x1080.jpg?t=1794981767"
+              },
+              {
+                "thumb": "img/titanium-court/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2364580/814dd532c08f971d6f16fdb537f3971ae9897428/ss_814dd532c08f971d6f16fdb537f3971ae9897428.1920x1080.jpg?t=1794981767"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "1wEQGSvTonM",
+            "title": "Titanium Court Launch Trailer",
+            "channel": "Fellow Traveller"
+          }
+        },
+        {
+          "name": "TOEM 2",
+          "steam": "TOEM 2",
+          "team": "Something We Made",
+          "publisher": "Self-published",
+          "oc": 84,
+          "ocReviews": 46,
+          "ocRecommend": 89,
+          "mc": 81,
+          "mcReviews": 17,
+          "released": "2026-09-29",
+          "blurb": "Sequel to the hand-drawn photography adventure.",
+          "mcSlug": "toem-2",
+          "ocPath": "21441/toem-2",
+          "slug": "toem-2",
+          "summary": "Step back into the shoes of a curious photographer and set off on a brand new adventure all about uncovering hidden details, helping friends along the way, and documenting the world’s little wonders in TOEM 2, the sequel to the acclaimed TOEM.",
+          "steamAppId": 2900640,
+          "steamUrl": "https://store.steampowered.com/app/2900640/",
+          "website": "https://www.somethingwemade.se/toem2",
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": true
+          },
+          "genres": [
+            "Adventure",
+            "Casual",
+            "Indie"
+          ],
+          "images": {
+            "header": "img/toem-2/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/toem-2/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900640/3ca2aae60b48796a57582034ff98c2e0ac0ca0b4/ss_3ca2aae60b48796a57582034ff98c2e0ac0ca0b4.1920x1080.jpg?t=1790697404"
+              },
+              {
+                "thumb": "img/toem-2/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900640/6ea3527e3f77cde38a83a9fd53f395a81becd19b/ss_6ea3527e3f77cde38a83a9fd53f395a81becd19b.1920x1080.jpg?t=1790697404"
+              },
+              {
+                "thumb": "img/toem-2/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900640/6d848c5cbb3e1baff851664ccb6544eff324a80b/ss_6d848c5cbb3e1baff851664ccb6544eff324a80b.1920x1080.jpg?t=1790697404"
+              },
+              {
+                "thumb": "img/toem-2/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900640/01080816861660fc98a9f76aa4b7f2deff292a7d/ss_01080816861660fc98a9f76aa4b7f2deff292a7d.1920x1080.jpg?t=1790697404"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "Uw0kezBH1KQ",
+            "title": "TOEM 2 - Launch Trailer",
+            "channel": "Something We Made"
+          }
+        },
+        {
+          "name": "Dressmaker",
+          "steam": "Dressmaker",
+          "team": "Cozy Lives",
+          "publisher": "Free Lives",
+          "teamNote": "Debut game",
+          "mc": 86,
+          "mcReviews": 8,
+          "released": "2026-09-21",
+          "blurb": "Career sim about running a dressmaking business.",
+          "tga": [
+            "Best Debut Indie Game"
+          ],
+          "mcSlug": "dressmaker",
+          "ocPath": "21405/dressmaker",
+          "slug": "dressmaker",
+          "summary": "Become a dressmaker! Choose fabric, cut out pattern pieces and sew them all together to make the dresses of your dreams - in this cozy crafting game, inspired by real dressmaking.",
+          "steamAppId": 4019220,
+          "steamUrl": "https://store.steampowered.com/app/4019220/",
+          "website": "https://www.freelives.net",
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": false
+          },
+          "genres": [
+            "Casual",
+            "Simulation"
+          ],
+          "images": {
+            "header": "img/dressmaker/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/dressmaker/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4019220/6b964f0ee4ad9041718877ec563b0079c3353ce1/ss_6b964f0ee4ad9041718877ec563b0079c3353ce1.1920x1080.jpg?t=1794041965"
+              },
+              {
+                "thumb": "img/dressmaker/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4019220/9324e5f5fcaec804ef925bc5e79e8f3f15dfe329/ss_9324e5f5fcaec804ef925bc5e79e8f3f15dfe329.1920x1080.jpg?t=1794041965"
+              },
+              {
+                "thumb": "img/dressmaker/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4019220/5a0c735e4ad61e32550704fc22a9864c3af9b16f/ss_5a0c735e4ad61e32550704fc22a9864c3af9b16f.1920x1080.jpg?t=1794041965"
+              },
+              {
+                "thumb": "img/dressmaker/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4019220/e7426269a07832be128e05f6a62f5c9bc0654569/ss_e7426269a07832be128e05f6a62f5c9bc0654569.1920x1080.jpg?t=1794041965"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "YZKhzajdu58",
+            "title": "Dressmaker - Launch Trailer",
+            "channel": "Cozy Lives"
+          }
+        },
+        {
+          "name": "Orbitals",
+          "steam": "Orbitals Shapefarm",
+          "team": "Shapefarm",
+          "publisher": "Kepler Interactive",
+          "teamNote": "Debut game",
+          "mc": 81,
+          "mcReviews": 86,
+          "released": "2026-09-03",
+          "blurb": "Nominated for Best Debut Indie Game.",
+          "tga": [
+            "Best Debut Indie Game"
+          ],
+          "mcSlug": "orbitals",
+          "ocPath": "21141/orbitals",
+          "slug": "orbitals",
+          "summary": "Two-player co-op adventure set in a retro anime universe. As explorers Maki and Omura, you brave a supernatural cosmic storm to save your home. Nintendo Switch 2 only.",
+          "steamAppId": null,
+          "steamUrl": null,
+          "website": null,
+          "genres": [],
+          "images": {
+            "header": "img/orbitals/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/orbitals/shot-1.jpg",
+                "full": "https://i.ytimg.com/vi/M0tO8Nml-do/hqdefault.jpg"
+              },
+              {
+                "thumb": "img/orbitals/shot-2.jpg",
+                "full": "https://i.ytimg.com/vi/q2RU7o2S9Aw/hqdefault.jpg"
+              },
+              {
+                "thumb": "img/orbitals/shot-3.jpg",
+                "full": "https://i.ytimg.com/vi/jWCmgUNVQqg/hqdefault.jpg"
+              },
+              {
+                "thumb": "img/orbitals/shot-4.jpg",
+                "full": "https://i.ytimg.com/vi/cGWsWOrN-g4/hqdefault.jpg"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "MfroZg5Xg4k",
+            "title": "Orbitals - Launch Trailer [English dub]",
+            "channel": "Shapefarm and Kepler Interactive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "small-sample",
+      "title": "High scores from fewer reviewers",
+      "intro": "These scored high, but each has only about 3 to 13 critic reviews, so the numbers are less reliable.",
+      "games": [
+        {
+          "name": "Mythmatch",
+          "steam": "Mythmatch",
+          "team": "Team Artichoke",
+          "publisher": "Self-published",
+          "oc": 93,
+          "ocReviews": 6,
+          "ocRecommend": 100,
+          "mc": 89,
+          "mcReviews": 4,
+          "released": "2026-03-13",
+          "blurb": "Story-driven merge game. As outcast Artemis, you repair a community's buildings and relationships.",
+          "mcSlug": "mythmatch",
+          "ocPath": "20349/mythmatch",
+          "slug": "mythmatch",
+          "summary": "Build a community to challenge the gods in this narrative-rich anti-capitalist merge game. Play as outcast Artemis and work alongside the mortals to repair their broken buildings and relationships. Merge the items, unite the people, make a home.",
+          "steamAppId": 1778050,
+          "steamUrl": "https://store.steampowered.com/app/1778050/",
+          "website": "https://www.teamartichoke.com/",
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": false
+          },
+          "genres": [
+            "Simulation"
+          ],
+          "images": {
+            "header": "img/mythmatch/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/mythmatch/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778050/ss_6d8115832f148193b65e73840058b70fc752fd9e.1920x1080.jpg?t=1773775224"
+              },
+              {
+                "thumb": "img/mythmatch/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778050/ss_6bc48772da579af6d0334cde893f17bd1289f477.1920x1080.jpg?t=1773775224"
+              },
+              {
+                "thumb": "img/mythmatch/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778050/ss_237d82626e950965ec40001821b6d606e4dadab1.1920x1080.jpg?t=1773775224"
+              },
+              {
+                "thumb": "img/mythmatch/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778050/ss_fb790f3d5855060a43e833f4e91f07e9f9d31240.1920x1080.jpg?t=1773775224"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "5LUccIhMJOs",
+            "title": "Mythmatch - Official Release Date Trailer",
+            "channel": "GameTrailers"
+          }
+        },
+        {
+          "name": "Lost and Found Co.",
+          "steam": "Lost and Found Co.",
+          "team": "Bit Egg",
+          "publisher": "Self-published",
+          "mc": 90,
+          "mcReviews": 7,
+          "oc": 90,
+          "released": "2026-03-05",
+          "blurb": "Hidden object game with thousands of interactive characters and objects to search through.",
+          "mcSlug": "lost-and-found-co",
+          "ocPath": "19984/lost-and-found-co-",
+          "slug": "lost-and-found-co",
+          "summary": "Lost and Found Co. is a hidden object adventure in a cozy and immersive world. Join a cast of lively characters on their epic journey across countless magical locations. Find lost items, solve puzzles, and help a tiny dragon regain her power!",
+          "steamAppId": 2101390,
+          "steamUrl": "https://store.steampowered.com/app/2101390/",
+          "website": "https://lostandfoundcogame.com/",
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": false
+          },
+          "genres": [
+            "Casual",
+            "Indie"
+          ],
+          "images": {
+            "header": "img/lost-and-found-co/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/lost-and-found-co/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2101390/14a7addd31033bfe9721f674f2ce1ed4149648d7/ss_14a7addd31033bfe9721f674f2ce1ed4149648d7.1920x1080.jpg?t=1795404539"
+              },
+              {
+                "thumb": "img/lost-and-found-co/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2101390/ss_7b1bed18ea0ea8baa876acec79e0743964e2c8c2.1920x1080.jpg?t=1795404539"
+              },
+              {
+                "thumb": "img/lost-and-found-co/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2101390/ss_6bee5a772a4c48517709b835c143fd096ddb781e.1920x1080.jpg?t=1795404539"
+              },
+              {
+                "thumb": "img/lost-and-found-co/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2101390/a76cccef23e914c83827100a43a1fb0274051cfa/ss_a76cccef23e914c83827100a43a1fb0274051cfa.1920x1080.jpg?t=1795404539"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "I6fk7ZJqnp4",
+            "title": "Lost and Found Co. - Launch Trailer",
+            "channel": "Bit Egg Inc"
+          }
+        },
+        {
+          "name": "Desktop Explorer",
+          "steam": "Desktop Explorer",
+          "team": "Recurring Dream",
+          "publisher": "Outersloth",
+          "mc": 89,
+          "mcReviews": 7,
+          "oc": 89,
+          "ocReviews": 7,
+          "ocRecommend": 83,
+          "released": "2026-07-17",
+          "blurb": "Mystery set inside your uncle's old 90s PC, with a puzzle program and a missing person's case.",
+          "mcSlug": "desktop-explorer",
+          "ocPath": "21039/desktop-explorer",
+          "slug": "desktop-explorer",
+          "summary": "Rummage through the abandoned profiles of an old PC to unravel an inherited mystery. What secrets hide in this eerie adventure of cryptic games and outdated software? Who was using this computer? And what happened to them?",
+          "steamAppId": 2527160,
+          "steamUrl": "https://store.steampowered.com/app/2527160/",
+          "website": "https://recurringdream.studio/",
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": false
+          },
+          "genres": [
+            "Adventure",
+            "Indie",
+            "Simulation"
+          ],
+          "images": {
+            "header": "img/desktop-explorer/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/desktop-explorer/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2527160/018a961207c31b7ca56bd38410c80842ccbefcd5/ss_018a961207c31b7ca56bd38410c80842ccbefcd5.1920x1080.jpg?t=1788020386"
+              },
+              {
+                "thumb": "img/desktop-explorer/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2527160/193f2a95255e6a6216f1b29391a1eb4041edd9e4/ss_193f2a95255e6a6216f1b29391a1eb4041edd9e4.1920x1080.jpg?t=1788020386"
+              },
+              {
+                "thumb": "img/desktop-explorer/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2527160/32887c146b4e4e8f092a26833c12265a9d31fc94/ss_32887c146b4e4e8f092a26833c12265a9d31fc94.1920x1080.jpg?t=1788020386"
+              },
+              {
+                "thumb": "img/desktop-explorer/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2527160/4407aa35fb6dd3677d44c89bf95edbe825471f37/ss_4407aa35fb6dd3677d44c89bf95edbe825471f37.1920x1080.jpg?t=1788020386"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "ELl4YzKVQdg",
+            "title": "Desktop Explorer - Launch Trailer",
+            "channel": "Desktop Explorer"
+          }
+        },
+        {
+          "name": "Hermit and Pig",
+          "steam": "Hermit and Pig",
+          "team": "Heavy Lunch Studio",
+          "publisher": "Self-published",
+          "mc": 87,
+          "mcReviews": 7,
+          "oc": 89,
+          "ocReviews": 8,
+          "ocRecommend": 100,
+          "released": "2026-02-05",
+          "blurb": "RPG.",
+          "mcSlug": "hermit-and-pig",
+          "ocPath": "20039/hermit-and-pig",
+          "slug": "hermit-and-pig",
+          "summary": "Battle a sinister corporation in this story-rich RPG! Survive fast-paced, turn-based battles and conversations where cringe damage can be deadly. Fight the evils of capitalism with your trusty pig sidekick and join the revolution, old man!",
+          "steamAppId": 2408350,
+          "steamUrl": "https://store.steampowered.com/app/2408350/",
+          "website": "https://hermitandpig.com/",
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": false
+          },
+          "genres": [
+            "Action",
+            "Adventure",
+            "RPG"
+          ],
+          "images": {
+            "header": "img/hermit-and-pig/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/hermit-and-pig/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2408350/914b548c36c601ba6a6b27fc7e42651597834631/ss_914b548c36c601ba6a6b27fc7e42651597834631.1920x1080.jpg?t=1776777281"
+              },
+              {
+                "thumb": "img/hermit-and-pig/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2408350/a83c6cc0afed05dce0306b9f68a8760de046d3c4/ss_a83c6cc0afed05dce0306b9f68a8760de046d3c4.1920x1080.jpg?t=1776777281"
+              },
+              {
+                "thumb": "img/hermit-and-pig/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2408350/35ed6d89b71322c8df5f407fd6e3c7daeee21a45/ss_35ed6d89b71322c8df5f407fd6e3c7daeee21a45.1920x1080.jpg?t=1776777281"
+              },
+              {
+                "thumb": "img/hermit-and-pig/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2408350/b332236731d07cd62c95a46bfc54a8c6f5e89afe/ss_b332236731d07cd62c95a46bfc54a8c6f5e89afe.1920x1080.jpg?t=1776777281"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "m9tu_rdSJCI",
+            "title": "Hermit and Pig - Official Launch Trailer",
+            "channel": "Heavy Lunch Studio"
+          }
+        },
+        {
+          "name": "Welcome to Elderfield",
+          "steam": "Welcome to Elderfield",
+          "team": "Chris Cote",
+          "publisher": "Kwalee",
+          "mc": 87,
+          "mcReviews": 12,
+          "released": "2026-09-10",
+          "blurb": "RPG.",
+          "mcSlug": "welcome-to-elderfield",
+          "ocPath": null,
+          "slug": "welcome-to-elderfield",
+          "summary": "Welcome to Elderfield, a cozy horror RPG with hand-drawn art and dark lofi music. Manage your farm, befriend or romance the locals, investigate mysteries, decorate your home, fight terrifying creatures, fish, cook, seek the Old Gods, die in your sleep, and more... There's lots to do in Elderfield!",
+          "steamAppId": 3195440,
+          "steamUrl": "https://store.steampowered.com/app/3195440/",
+          "website": null,
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Adventure",
+            "Casual",
+            "Indie",
+            "RPG",
+            "Simulation",
+            "Strategy"
+          ],
+          "images": {
+            "header": "img/welcome-to-elderfield/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/welcome-to-elderfield/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3195440/086f363878f48a02cf3a4268e561ba50aaf4eae0/ss_086f363878f48a02cf3a4268e561ba50aaf4eae0.1920x1080.jpg?t=1793204560"
+              },
+              {
+                "thumb": "img/welcome-to-elderfield/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3195440/919362f0d5372a2c06333a038d62d9d7d2e07be7/ss_919362f0d5372a2c06333a038d62d9d7d2e07be7.1920x1080.jpg?t=1793204560"
+              },
+              {
+                "thumb": "img/welcome-to-elderfield/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3195440/ce0422df60d0dd9cc61b52607ec1136a8cb12cd5/ss_ce0422df60d0dd9cc61b52607ec1136a8cb12cd5.1920x1080.jpg?t=1793204560"
+              },
+              {
+                "thumb": "img/welcome-to-elderfield/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3195440/005860ddb1509971debea5a6bb6c2957832de3c5/ss_005860ddb1509971debea5a6bb6c2957832de3c5.1920x1080.jpg?t=1793204560"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "wa-r1JMHpBE",
+            "title": "Welcome to Elderfield - Official Launch Trailer",
+            "channel": "Indie Games Hub"
+          }
+        },
+        {
+          "name": "Sovereign Tower",
+          "steam": "Sovereign Tower",
+          "team": "Wild Wits",
+          "publisher": "Curve Games",
+          "mc": 84,
+          "mcReviews": 13,
+          "oc": 89,
+          "released": "2026-08-06",
+          "blurb": "Visual novel.",
+          "mcSlug": "sovereign-tower",
+          "ocPath": "21096/sovereign-tower",
+          "slug": "sovereign-tower",
+          "summary": "Play as the Sovereign of a magical tower in this story-rich, Round Table management RPG. Recruit eccentric Knights, assign quests and balance egos whilst carving out your kingdom's destiny. If destiny doesn’t go your way, keep turning back time, uncover secrets and rewrite fate again and again.",
+          "steamAppId": 4113940,
+          "steamUrl": "https://store.steampowered.com/app/4113940/",
+          "website": null,
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": true
+          },
+          "genres": [
+            "Indie",
+            "RPG"
+          ],
+          "images": {
+            "header": "img/sovereign-tower/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/sovereign-tower/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4113940/6705ce83201ee51d199f5947a4ac9f008dea9440/ss_6705ce83201ee51d199f5947a4ac9f008dea9440.1920x1080.jpg?t=1794850605"
+              },
+              {
+                "thumb": "img/sovereign-tower/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4113940/bf49c1146cd0b4468ce6fba57c27c9fdd4b27fbb/ss_bf49c1146cd0b4468ce6fba57c27c9fdd4b27fbb.1920x1080.jpg?t=1794850605"
+              },
+              {
+                "thumb": "img/sovereign-tower/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4113940/f6900fc85e952e7e04af335018fa5ba24f860d77/ss_f6900fc85e952e7e04af335018fa5ba24f860d77.1920x1080.jpg?t=1794850605"
+              },
+              {
+                "thumb": "img/sovereign-tower/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4113940/6e978e8a6146cc5c2db22da1b071c4e02f936a50/ss_6e978e8a6146cc5c2db22da1b071c4e02f936a50.1920x1080.jpg?t=1794850605"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "aAz_CooIugY",
+            "title": "Sovereign Tower - Out Now on Steam!",
+            "channel": "Curve Games"
+          }
+        },
+        {
+          "name": "Tombwater",
+          "steam": "Tombwater",
+          "team": "Moth Atlas",
+          "publisher": "Midwest Games",
+          "mc": 87,
+          "mcReviews": 5,
+          "oc": 86,
+          "ocReviews": 11,
+          "ocRecommend": 100,
+          "released": "2026-03-31",
+          "blurb": "All 11 critics on OpenCritic recommend it.",
+          "mcSlug": "tombwater",
+          "ocPath": "20326/tombwater",
+          "slug": "tombwater",
+          "summary": "A Wild West Soulslike filled with Eldritch horrors. Explore the accursed town of Tombwater and lay bare the darkness that lies beneath. Survive blood-spilling combat in this gruesome 2D action-RPG that may just drive you to madness.",
+          "steamAppId": 3308200,
+          "steamUrl": "https://store.steampowered.com/app/3308200/",
+          "website": "https://www.midwestgames.com/game/tombwater",
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Action",
+            "Adventure",
+            "Indie",
+            "RPG"
+          ],
+          "images": {
+            "header": "img/tombwater/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/tombwater/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3308200/b26257ca93343828b1cda246869240586990a380/ss_b26257ca93343828b1cda246869240586990a380.1920x1080.jpg?t=1793162317"
+              },
+              {
+                "thumb": "img/tombwater/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3308200/e21260ed0f2adf6241fd3c7c4574f06b3867f925/ss_e21260ed0f2adf6241fd3c7c4574f06b3867f925.1920x1080.jpg?t=1793162317"
+              },
+              {
+                "thumb": "img/tombwater/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3308200/b01ea625bc53ed6dc17b9c7a5f0d90edf96013df/ss_b01ea625bc53ed6dc17b9c7a5f0d90edf96013df.1920x1080.jpg?t=1793162317"
+              },
+              {
+                "thumb": "img/tombwater/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3308200/daea93667c6bba7b1280a0e00dc039710265c771/ss_daea93667c6bba7b1280a0e00dc039710265c771.1920x1080.jpg?t=1793162317"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "T0ZzHAaU5Dg",
+            "title": "Tombwater | Official Launch Trailer",
+            "channel": "Midwest Games"
+          }
+        },
+        {
+          "name": "Wax Heads",
+          "steam": "Wax Heads",
+          "team": "Patattie Games",
+          "publisher": "Curve Games",
+          "mc": 85,
+          "mcReviews": 10,
+          "oc": 85,
+          "released": "2026-05-05",
+          "blurb": "Narrative sim about working in a struggling record store.",
+          "mcSlug": "wax-heads",
+          "ocPath": "20529/wax-heads",
+          "slug": "wax-heads",
+          "summary": "Wax Heads is a cozy-punk narrative sim about working in a struggling record store. Chat to quirky customers with unique tastes, explore a handcrafted record collection, fall in love with bands (and their drama!), or just slack off with your colleagues - whatever gets everyone’s groove back!",
+          "steamAppId": 2769240,
+          "steamUrl": "https://store.steampowered.com/app/2769240/",
+          "website": null,
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": true
+          },
+          "genres": [
+            "Adventure",
+            "Indie",
+            "Simulation"
+          ],
+          "images": {
+            "header": "img/wax-heads/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/wax-heads/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769240/14267a3dd3586a39ecfc86a8e8418b003a1e5aab/ss_14267a3dd3586a39ecfc86a8e8418b003a1e5aab.1920x1080.jpg?t=1793725604"
+              },
+              {
+                "thumb": "img/wax-heads/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769240/61b3ccd441398646115e55b1824db7a8db55565a/ss_61b3ccd441398646115e55b1824db7a8db55565a.1920x1080.jpg?t=1793725604"
+              },
+              {
+                "thumb": "img/wax-heads/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769240/149eb398df0416f132c5f08491d8ac7f59982257/ss_149eb398df0416f132c5f08491d8ac7f59982257.1920x1080.jpg?t=1793725604"
+              },
+              {
+                "thumb": "img/wax-heads/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769240/7f9668c473d1413b33f1841b1abf31efa881ba76/ss_7f9668c473d1413b33f1841b1abf31efa881ba76.1920x1080.jpg?t=1793725604"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "AuAmDJONDPY",
+            "title": "Wax Heads - Launch Trailer",
+            "channel": "Curve Games"
+          }
+        },
+        {
+          "name": "Shards of Order",
+          "steam": "Shards of Order",
+          "team": "Fardust",
+          "publisher": "Awaken Realms",
+          "mc": 85,
+          "mcReviews": 13,
+          "oc": 85,
+          "released": "2026-07-28",
+          "blurb": "Grim RPG with card-based combat where nothing stays dead.",
+          "mcSlug": "shards-of-order",
+          "ocPath": "21131/shards-of-order",
+          "slug": "shards-of-order",
+          "summary": "A grim RPG with card-based combat where nothing stays dead. Lead a party of survivors through a world undone by shattered Laws. Restore them and reshape the rules of the game, but be ready to face the consequences.",
+          "steamAppId": 3432480,
+          "steamUrl": "https://store.steampowered.com/app/3432480/",
+          "website": null,
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Adventure",
+            "Indie",
+            "RPG",
+            "Strategy"
+          ],
+          "images": {
+            "header": "img/shards-of-order/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/shards-of-order/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3432480/544e9d650b8656353b698c94e5a45e850ffd6b8a/ss_544e9d650b8656353b698c94e5a45e850ffd6b8a.1920x1080.jpg?t=1790856829"
+              },
+              {
+                "thumb": "img/shards-of-order/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3432480/56c161d25eeb0616bfcd22bc81dad78de6292679/ss_56c161d25eeb0616bfcd22bc81dad78de6292679.1920x1080.jpg?t=1790856829"
+              },
+              {
+                "thumb": "img/shards-of-order/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3432480/b111af248b548c971d499cfdd4753114752ae329/ss_b111af248b548c971d499cfdd4753114752ae329.1920x1080.jpg?t=1790856829"
+              },
+              {
+                "thumb": "img/shards-of-order/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3432480/01c085922d888e51402f465fcbe63dacbf5b63ef/ss_01c085922d888e51402f465fcbe63dacbf5b63ef.1920x1080.jpg?t=1790856829"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "YKcxXKlJmYs",
+            "title": "Shards of Order - Official Release Trailer",
+            "channel": "Awaken Realms"
+          }
+        },
+        {
+          "name": "The Incident at Galley House",
+          "steam": "The Incident at Galley House",
+          "team": "William Rous",
+          "publisher": "Evil Trout",
+          "mc": 84,
+          "mcReviews": 11,
+          "oc": 84,
+          "released": "2026-07-14",
+          "blurb": "Adventure game.",
+          "mcSlug": "the-incident-at-galley-house",
+          "ocPath": "20951/the-incident-at-galley-house",
+          "slug": "the-incident-at-galley-house",
+          "summary": "In 1936, something terrible happened at Galley House. Decades later, with a strange contraption that reveals echoes of the past, you must uncover the truth behind this grisly mystery. A new puzzle from the creators of The Roottrees are Dead.",
+          "steamAppId": 3641000,
+          "steamUrl": "https://store.steampowered.com/app/3641000/",
+          "website": "https://galley.house",
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": true
+          },
+          "genres": [
+            "Adventure"
+          ],
+          "images": {
+            "header": "img/the-incident-at-galley-house/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/the-incident-at-galley-house/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3641000/3fff449397908b076576510e37b1fbff5f4c1c59/ss_3fff449397908b076576510e37b1fbff5f4c1c59.1920x1080.jpg?t=1794329038"
+              },
+              {
+                "thumb": "img/the-incident-at-galley-house/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3641000/38b8de5af491e86ec5835f86f75ab8ef999d3db3/ss_38b8de5af491e86ec5835f86f75ab8ef999d3db3.1920x1080.jpg?t=1794329038"
+              },
+              {
+                "thumb": "img/the-incident-at-galley-house/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3641000/d75354abd1f747e86dcc7dece06a7e93ada1ddcc/ss_d75354abd1f747e86dcc7dece06a7e93ada1ddcc.1920x1080.jpg?t=1794329038"
+              },
+              {
+                "thumb": "img/the-incident-at-galley-house/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3641000/90acb3685e77c79bcd570a6fd777d4205de53d40/ss_90acb3685e77c79bcd570a6fd777d4205de53d40.1920x1080.jpg?t=1794329038"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "UTDcP5s5gGQ",
+            "title": "The Incident at Galley House Release Date Trailer",
+            "channel": "eviltrout"
+          }
+        },
+        {
+          "name": "Schrödinger's Cat Burglar",
+          "steam": "Schrodinger's Cat Burglar",
+          "team": "Abandoned Sheep",
+          "publisher": "Self-published",
+          "mc": 84,
+          "mcReviews": 9,
+          "oc": 87,
+          "ocReviews": 7,
+          "ocRecommend": 86,
+          "released": "2026-05-21",
+          "blurb": "Action adventure.",
+          "mcSlug": "schrodingers-cat-burglar",
+          "ocPath": "20651/schr-dingers-cat-burglar",
+          "slug": "schrodinger-s-cat-burglar",
+          "summary": "Portal with cats - Become entangled in a quantum puzzle adventure! Mittens gains the incredible power to be in two places at once. Explore twisted test chambers, make mischief and evade capture by a whisker! 🐈🐈‍⬛",
+          "steamAppId": 2111550,
+          "steamUrl": "https://store.steampowered.com/app/2111550/",
+          "website": "http://www.abandonedsheep.com",
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": true
+          },
+          "genres": [
+            "Adventure",
+            "Indie"
+          ],
+          "images": {
+            "header": "img/schrodinger-s-cat-burglar/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/schrodinger-s-cat-burglar/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2111550/685d89810f9747601fc40f79766c366108bff626/ss_685d89810f9747601fc40f79766c366108bff626.1920x1080.jpg?t=1795652521"
+              },
+              {
+                "thumb": "img/schrodinger-s-cat-burglar/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2111550/6451da0eb7ce44eb041fe1aa1d717edebbfac897/ss_6451da0eb7ce44eb041fe1aa1d717edebbfac897.1920x1080.jpg?t=1795652521"
+              },
+              {
+                "thumb": "img/schrodinger-s-cat-burglar/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2111550/773c58d97810c738169fa0e5bbfa953d9d18f7fe/ss_773c58d97810c738169fa0e5bbfa953d9d18f7fe.1920x1080.jpg?t=1795652521"
+              },
+              {
+                "thumb": "img/schrodinger-s-cat-burglar/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2111550/7d2e027b89bcbe878d0ae65b41e54a1870ab3956/ss_7d2e027b89bcbe878d0ae65b41e54a1870ab3956.1920x1080.jpg?t=1795652521"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "wcfVQ0n9Xjo",
+            "title": "Schrodinger's Cat Burglar - Release Date Trailer",
+            "channel": "Abandoned Sheep"
+          }
+        },
+        {
+          "name": "The Killing Stone",
+          "steam": "The Killing Stone",
+          "team": "Question",
+          "publisher": "Self-published",
+          "oc": 91,
+          "ocReviews": 3,
+          "released": "2026-10-21",
+          "blurb": "Occult horror deckbuilder where you bargain with demons and outwit the Devil. Only 3 reviews so far.",
+          "mcSlug": null,
+          "ocPath": "21584/the-killing-stone",
+          "slug": "the-killing-stone",
+          "summary": "Beat the Devil at his own game. The Killing Stone is a deckbuilding card battler wrapped in a 17th century occult horror narrative. Clean the sins of a cursed family by bargaining against a series of demons - and outwitting the Devil himself.",
+          "steamAppId": 2781470,
+          "steamUrl": "https://store.steampowered.com/app/2781470/",
+          "website": "https://www.thekillingstone.com/",
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Casual",
+            "Indie",
+            "Strategy"
+          ],
+          "images": {
+            "header": "img/the-killing-stone/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/the-killing-stone/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2781470/1f11d9315d8d59e8ccc58251ea323c6305919381/ss_1f11d9315d8d59e8ccc58251ea323c6305919381.1920x1080.jpg?t=1792568599"
+              },
+              {
+                "thumb": "img/the-killing-stone/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2781470/990afa0f9ec691f9c6ca96b940b98ed6bad8067b/ss_990afa0f9ec691f9c6ca96b940b98ed6bad8067b.1920x1080.jpg?t=1792568599"
+              },
+              {
+                "thumb": "img/the-killing-stone/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2781470/50cb3ac5bbe45b0d2c7f4a2e4f41d28f47366684/ss_50cb3ac5bbe45b0d2c7f4a2e4f41d28f47366684.1920x1080.jpg?t=1792568599"
+              },
+              {
+                "thumb": "img/the-killing-stone/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2781470/7cb8b08056f09cb401c6ad822ace7ba57d0a52a3/ss_7cb8b08056f09cb401c6ad822ace7ba57d0a52a3.1920x1080.jpg?t=1792568599"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "sgReLTbcFxY",
+            "title": "The Killing Stone - Available NOW!",
+            "channel": "Question"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caveats",
+      "title": "Left out of the list, and why",
+      "intro": "These show up near the top of the 2026 charts, but they didn't first come out as full games this year.",
+      "games": [
+        {
+          "name": "Sektori",
+          "steam": "Sektori",
+          "team": "Kimmo Lahtinen",
+          "publisher": "Self-published",
+          "mc": 92,
+          "mcReviews": 11,
+          "released": "2025-11-18",
+          "blurb": "Twin-stick shooter with a techno soundtrack.",
+          "caveat": "Came out on Steam in November 2025. The 2026 entry on Metacritic is the console release.",
+          "mcSlug": "sektori",
+          "ocPath": null,
+          "slug": "sektori",
+          "summary": "Sektori is an intense, fast paced twin-stick shooter infused with hard hitting techno music. A game where the high-adrenaline gameplay, visuals, and music come together to transport you into another state of consciousness.",
+          "steamAppId": 2105620,
+          "steamUrl": "https://store.steampowered.com/app/2105620/",
+          "website": "http://www.gimblll.com",
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": false
+          },
+          "genres": [
+            "Action"
+          ],
+          "images": {
+            "header": "img/sektori/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/sektori/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2105620/5ef5fdebceeb8afe881edd2f03e50b12afde7358/ss_5ef5fdebceeb8afe881edd2f03e50b12afde7358.1920x1080.jpg?t=1779080450"
+              },
+              {
+                "thumb": "img/sektori/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2105620/a28ac128308a0e5d07714eba77144da1f182ce6d/ss_a28ac128308a0e5d07714eba77144da1f182ce6d.1920x1080.jpg?t=1779080450"
+              },
+              {
+                "thumb": "img/sektori/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2105620/019cc559445296b49894bad7e45218c2ba06c528/ss_019cc559445296b49894bad7e45218c2ba06c528.1920x1080.jpg?t=1779080450"
+              },
+              {
+                "thumb": "img/sektori/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2105620/ace0fb5612bd71085e3292858451ee9eab39306d/ss_ace0fb5612bd71085e3292858451ee9eab39306d.1920x1080.jpg?t=1779080450"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "yGWsLyZ0KPU",
+            "title": "Sektori - Launch Trailer",
+            "channel": "Kimmo Lahtinen"
+          }
+        },
+        {
+          "name": "and Roger",
+          "steam": "and Roger",
+          "team": "TearyHand Studio",
+          "publisher": "Kodansha",
+          "mc": 90,
+          "mcReviews": 10,
+          "released": "2025-07-23",
+          "blurb": "Short narrative game about a girl whose dad has been replaced by a stranger.",
+          "caveat": "Came out on Steam in July 2025.",
+          "mcSlug": "and-roger",
+          "ocPath": null,
+          "slug": "and-roger",
+          "summary": "It was a morning like all others, until she realized her dad wasn't home. In his place, a stranger who speaks nonsense and insists she \"takes her medicine\". Who is he? Where is dad?",
+          "steamAppId": 3308870,
+          "steamUrl": "https://store.steampowered.com/app/3308870/",
+          "website": null,
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": false
+          },
+          "genres": [
+            "Adventure",
+            "Casual",
+            "Indie",
+            "Simulation"
+          ],
+          "images": {
+            "header": "img/and-roger/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/and-roger/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3308870/50080e49e2034d3822e6ec5ee6430cc83fda1917/ss_50080e49e2034d3822e6ec5ee6430cc83fda1917.1920x1080.jpg?t=1785139006"
+              },
+              {
+                "thumb": "img/and-roger/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3308870/57fd24cf115056e78f37a12c28cb91b5cc896925/ss_57fd24cf115056e78f37a12c28cb91b5cc896925.1920x1080.jpg?t=1785139006"
+              },
+              {
+                "thumb": "img/and-roger/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3308870/5ee84caa7ade95276eb81cdd53eb30dfdbe41951/ss_5ee84caa7ade95276eb81cdd53eb30dfdbe41951.1920x1080.jpg?t=1785139006"
+              },
+              {
+                "thumb": "img/and-roger/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3308870/ec9ec7e9faab4b7da602f9caf24f06a265f38f54/ss_ec9ec7e9faab4b7da602f9caf24f06a265f38f54.1920x1080.jpg?t=1785139006"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "R5Ink1cIvpo",
+            "title": "and Roger - Official Launch Trailer",
+            "channel": "GameTrailers"
+          }
+        },
+        {
+          "name": "Fields of Mistria",
+          "steam": "Fields of Mistria",
+          "team": "NPC Studio",
+          "publisher": "Self-published",
+          "mc": 88,
+          "mcReviews": 6,
+          "released": "2026-08-05",
+          "blurb": "Farming and life sim.",
+          "caveat": "Reached 1.0 this year after years in early access.",
+          "mcSlug": "fields-of-mistria",
+          "ocPath": null,
+          "slug": "fields-of-mistria",
+          "summary": "Start your new life! Build the farm of your dreams as you discover a world brimming with possibilities. Magic, romance, and adventure all await you in this nostalgic farming / life sim RPG!",
+          "steamAppId": 2142790,
+          "steamUrl": "https://store.steampowered.com/app/2142790/",
+          "website": "https://fieldsofmistria.com",
+          "platforms": {
+            "windows": true,
+            "mac": false,
+            "linux": true
+          },
+          "genres": [
+            "Indie",
+            "RPG",
+            "Simulation"
+          ],
+          "images": {
+            "header": "img/fields-of-mistria/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/fields-of-mistria/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2142790/da8367fe734a77cc4d400199a9661eeea84170b1/ss_da8367fe734a77cc4d400199a9661eeea84170b1.1920x1080.jpg?t=1785944891"
+              },
+              {
+                "thumb": "img/fields-of-mistria/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2142790/9933944638583f30c37fc4a51977de639f86624c/ss_9933944638583f30c37fc4a51977de639f86624c.1920x1080.jpg?t=1785944891"
+              },
+              {
+                "thumb": "img/fields-of-mistria/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2142790/72a83ad1fd494bca5a01d876137f545d562ee735/ss_72a83ad1fd494bca5a01d876137f545d562ee735.1920x1080.jpg?t=1785944891"
+              },
+              {
+                "thumb": "img/fields-of-mistria/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2142790/72b3122d8f42afe7359eeac6cef959cf03caabcf/ss_72b3122d8f42afe7359eeac6cef959cf03caabcf.1920x1080.jpg?t=1785944891"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "utHOieev6Pk",
+            "title": "Fields of Mistria 1.0 Official Trailer",
+            "channel": "Fields of Mistria"
+          }
+        },
+        {
+          "name": "Timberborn",
+          "steam": "Timberborn",
+          "team": "Mechanistry",
+          "publisher": "Self-published",
+          "mc": 85,
+          "mcReviews": 12,
+          "released": "2026-03-12",
+          "blurb": "City builder with beavers, vertical building, river control and droughts.",
+          "caveat": "Reached 1.0 this year after years in early access.",
+          "mcSlug": "timberborn",
+          "ocPath": null,
+          "slug": "timberborn",
+          "summary": "Humans are long gone. In a world struck by droughts and toxic waste, will your lumberpunk beavers do any better? A sandbox city-building game featuring ingenious animals, vertical architecture, water physics, and terraforming. Contains high amounts of wood.",
+          "steamAppId": 1062090,
+          "steamUrl": "https://store.steampowered.com/app/1062090/",
+          "website": "https://mechanistry.com/",
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": false
+          },
+          "genres": [
+            "Indie",
+            "Simulation",
+            "Strategy"
+          ],
+          "images": {
+            "header": "img/timberborn/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/timberborn/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/154bdaa6fc267e89d57592015268f8c0b59924e1/ss_154bdaa6fc267e89d57592015268f8c0b59924e1.1920x1080.jpg?t=1788438437"
+              },
+              {
+                "thumb": "img/timberborn/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/562340b1f7bac6ba47527cad5a864c11a44811f7/ss_562340b1f7bac6ba47527cad5a864c11a44811f7.1920x1080.jpg?t=1788438437"
+              },
+              {
+                "thumb": "img/timberborn/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/6d19ce417b52a9dc9bd75c8c9ff821a139de27f8/ss_6d19ce417b52a9dc9bd75c8c9ff821a139de27f8.1920x1080.jpg?t=1788438437"
+              },
+              {
+                "thumb": "img/timberborn/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/bbf958ad2ec8df142d77eca318461719d47bc2cf/ss_bbf958ad2ec8df142d77eca318461719d47bc2cf.1920x1080.jpg?t=1788438437"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "uGusQjkmlRg",
+            "title": "Timberborn 1.0 Release Date & Lore Trailer",
+            "channel": "Mechanistry"
+          }
+        },
+        {
+          "name": "Slay the Spire 2",
+          "steam": "Slay the Spire 2",
+          "team": "Mega Crit",
+          "publisher": "Self-published",
+          "released": "2026-03-05",
+          "blurb": "Sequel to the deckbuilding roguelike.",
+          "caveat": "In early access since March 5, so it has no critic score yet. It has over 80,000 Steam reviews rated Very Positive.",
+          "mcSlug": null,
+          "ocPath": null,
+          "slug": "slay-the-spire-2",
+          "summary": "The iconic roguelike deckbuilder returns. Craft a unique deck, encounter bizarre creatures, and discover relics of immense power in Slay the Spire 2!",
+          "steamAppId": 2868840,
+          "steamUrl": "https://store.steampowered.com/app/2868840/",
+          "website": "https://megacrit.com",
+          "platforms": {
+            "windows": true,
+            "mac": true,
+            "linux": true
+          },
+          "genres": [
+            "Indie",
+            "Strategy",
+            "Early Access"
+          ],
+          "images": {
+            "header": "img/slay-the-spire-2/header.jpg",
+            "screenshots": [
+              {
+                "thumb": "img/slay-the-spire-2/shot-1.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/1a373a95229aab0cfd97f553ecbe86092364bb9c/ss_1a373a95229aab0cfd97f553ecbe86092364bb9c.1920x1080.jpg?t=1787169309"
+              },
+              {
+                "thumb": "img/slay-the-spire-2/shot-2.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/f3af7cb9693b9c4b6a7555227db3fef943db3992/ss_f3af7cb9693b9c4b6a7555227db3fef943db3992.1920x1080.jpg?t=1787169309"
+              },
+              {
+                "thumb": "img/slay-the-spire-2/shot-3.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/c3db69efd984ef012ae85c5b426663720152f0a4/ss_c3db69efd984ef012ae85c5b426663720152f0a4.1920x1080.jpg?t=1787169309"
+              },
+              {
+                "thumb": "img/slay-the-spire-2/shot-4.jpg",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/0fdb2940c0d367a40b2be6433daf12e3634089cf/ss_0fdb2940c0d367a40b2be6433daf12e3634089cf.1920x1080.jpg?t=1787169309"
+              }
+            ]
+          },
+          "trailer": {
+            "id": "PW22jwFNxU8",
+            "title": "Slay the Spire 2 - Early Access Trailer",
+            "channel": "Mega Crit"
+          }
+        }
+      ]
+    }
+  ]
+}
