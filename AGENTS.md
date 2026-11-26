@@ -1,7 +1,7 @@
 # Games to play
 
 A list of games David wants to play, served from this Mac to his tailnet at
-https://davids-macbook-pro.tailbfde08.ts.net/. It has two pages:
+https://games.tailbfde08.ts.net/. It has two pages:
 
 - My games (`site/index.html`): the games on his list, grouped by state. The
   states are backlog, next, playing, played and dropped.
@@ -52,8 +52,10 @@ game, and `set` changes any field.
 ## Running it
 
 - A launchd agent, `~/Library/LaunchAgents/com.davidpdrsn.indie-games-2026.plist`,
-  runs `scripts/serve.py` on 127.0.0.1:8417. `tailscale serve` proxies the
-  tailnet URL to it. Restart it after changing Python code:
+  runs `scripts/serve.py` on 127.0.0.1:8417. The tailnet URL is the Tailscale
+  Service `svc:games`, set up as the `games` site in
+  `~/config/nix/home/tailnet-sites.nix`. Restart the server after changing
+  Python code:
   `launchctl kickstart -k gui/$(id -u)/com.davidpdrsn.indie-games-2026`.
 - `python3 scripts/games.py seed` loads `data/inspiration.json` into the
   database and downloads missing images. It leaves the list alone. A fresh
