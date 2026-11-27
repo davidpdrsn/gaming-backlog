@@ -60,8 +60,10 @@ in the `prices` table and prints the sales that started since the last check.
 PS Plus prices are left out. The site shows sale tags on the list and the
 prices in a game's dialog.
 
-Two watches in the agent app run it. Watch 147 runs `prices --notify` every 3
-days at 10:00. `--notify` fires the agent app's `games-on-sale` event when
+Two watches in the agent app run it. Watch 159 runs `prices --notify` every 3
+days at 10:00. Its time limit is 12 hours because the Mac is often asleep then:
+the agent app runs the check during a wake of a few seconds, and the check
+finishes at a later wake. `--notify` fires the agent app's `games-on-sale` event when
 there are new sales, and watch 145 turns that into a message to the chat
 "Best indie games of 2026" (405707), which tells David.
 
