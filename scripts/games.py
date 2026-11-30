@@ -23,9 +23,9 @@ import argparse
 import datetime
 import html
 import json
-import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -273,8 +273,7 @@ PS_HEADERS = {**BROWSER_HEADERS, "Content-Type": "application/json", "x-psn-stor
 # The persisted query behind the store's own search page. If the store changes
 # it, the search fails and ps_product has to be set by hand.
 PS_SEARCH_HASH = "4df6284f982e57bec70f23c77e2c219dc792eb19af7fb3d3a81767aa3f1958aa"
-# The agent app's watch CLI. A watch on SALE_EVENT messages the chat about sales.
-WATCH_CLI = pathlib.Path.home() / "code/agent/scripts/watch"
+# A watch on SALE_EVENT messages the chat about sales.
 SALE_EVENT = "games-on-sale"
 
 
@@ -409,8 +408,23 @@ def cmd_prices(args):
     sales = check_prices(conn)
     print(json.dumps(sales, indent=2, ensure_ascii=False))
     if sales and args.notify:
-        instance = os.environ.get("APPCTL_INSTANCE") or "main"
-        subprocess.run([WATCH_CLI, "fire", "--instance", instance, SALE_EVENT, json.dumps({"sales": sales})], check=True)
+        subprocess.run([agent_watch(), "fire", SALE_EVENT, json.dumps({"sales": sales})], check=True)
+
+
+def agent_watch():
+    """The agent app's watch CLI. The app puts it on the PATH of the processes
+    its server runs, and it fires on that server. In David's own shell it isn't
+    on PATH, so fall back to where the app installs it on this machine."""
+    found = shutil.which("agent-watch")
+    if found:
+        return found
+    if sys.platform == "darwin":
+        path = pathlib.Path.home() / "Applications/Agent.app/Contents/MacOS/agent-watch"
+    else:
+        path = pathlib.Path.home() / ".local/bin/agent-watch"
+    if not path.exists():
+        sys.exit(f"agent-watch is not on PATH and not at {path}. Is the agent app installed?")
+    return str(path)
 
 
 def cmd_add(args):
