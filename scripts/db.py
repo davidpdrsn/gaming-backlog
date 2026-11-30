@@ -1,4 +1,4 @@
-"""The games database, data/games.db, shared by serve.py and games.py.
+"""The games database, games.db in DATA_DIR, shared by serve.py and games.py.
 
 `games` holds what we know about a game. A game is on my list when it has a
 row in `list_entries`, and in the inspiration set when it has a row in
@@ -10,13 +10,20 @@ PRICED_STATES, which `games.py prices` checks.
 
 import datetime
 import json
+import os
 import pathlib
 import shutil
 import sqlite3
 
+# The code: scripts/, site/ and data/inspiration.json. In the Nix package it
+# is in the store, so nothing writes here.
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DB_PATH = ROOT / "data/games.db"
-IMG_DIR = ROOT / "site/img"
+# The database, the downloaded images and the lookup cache. The site runs as
+# the tailnet site "games", from this directory, and games.py in a checkout
+# uses the same one.
+DATA_DIR = pathlib.Path(os.environ.get("GAMES_DATA") or pathlib.Path.home() / ".local/share/tailnet-sites/games")
+DB_PATH = DATA_DIR / "games.db"
+IMG_DIR = DATA_DIR / "img"
 
 STATES = ("backlog", "next", "playing", "played", "dropped")
 PLATFORMS = ("pc", "mac", "ps5", "switch2")
@@ -92,6 +99,7 @@ class NotFound(Exception):
 
 
 def connect():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")

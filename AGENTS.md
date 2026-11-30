@@ -1,6 +1,6 @@
 # Games to play
 
-A list of games David wants to play, served from this Mac to his tailnet at
+A list of games David wants to play, served from butbox to his tailnet at
 https://games.tailbfde08.ts.net/. It has two pages:
 
 - My games (`site/index.html`): the games on his list, grouped by state. The
@@ -8,7 +8,9 @@ https://games.tailbfde08.ts.net/. It has two pages:
 - Inspiration (`site/inspiration.html`): the best indie games of 2026, from
   research done on 26 Nov 2026. Each card can be added to the list.
 
-Everything lives in SQLite at `data/games.db`. `scripts/db.py` has the schema.
+Everything lives in SQLite at `~/.local/share/tailnet-sites/games/games.db`,
+next to the images in `img/` and the lookup cache in `cache/`. `GAMES_DATA`
+moves that directory. `scripts/db.py` has the schema.
 The site changes list states and removes games through the API in
 `scripts/serve.py`. Adding new games is a chat job, described below.
 
@@ -70,14 +72,14 @@ game, and `set` changes any field.
 
 ## Running it
 
-- A launchd agent, `~/Library/LaunchAgents/com.davidpdrsn.indie-games-2026.plist`,
-  runs `scripts/serve.py` on 127.0.0.1:8417. The tailnet URL is the Tailscale
-  Service `svc:games`, set up as the `games` site in
-  `~/config/nix/home/tailnet-sites.nix`. Restart the server after changing
-  Python code:
-  `launchctl kickstart -k gui/$(id -u)/com.davidpdrsn.indie-games-2026`.
+- `flake.nix` builds the site as a package. Its program runs `scripts/serve.py`
+  on `$PORT`. David's config runs it as the tailnet site `games` on butbox,
+  in `~/config/nix/home/tailnet-sites.nix`, from
+  `~/.local/share/tailnet-sites/games`. A change to the site goes live once
+  it is pushed, the config's flake input is updated and butbox is switched.
+- `python3 scripts/games.py` in this checkout uses the same data directory as
+  the site, so it changes what the site shows.
 - `python3 scripts/games.py seed` loads `data/inspiration.json` into the
-  database and downloads missing images. It leaves the list alone. A fresh
-  checkout needs it before the site works.
-- `data/games.db`, `data/cache/` and `site/img/` are not in git.
+  database and downloads missing images. It leaves the list alone. A new data
+  directory needs it before the site works.
 - `scripts/make-icons.sh` renders `icons/icon.svg` into the Home Screen icons.

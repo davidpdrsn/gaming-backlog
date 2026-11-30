@@ -1,7 +1,9 @@
-"""Serves site/ and the games API on 127.0.0.1. Usage: python3 scripts/serve.py [port]
+"""Serves site/, the images in db.IMG_DIR at /img/ and the games API on
+127.0.0.1. Usage: python3 scripts/serve.py [port]. The port defaults to $PORT,
+then 8417.
 
-`tailscale serve --bg <port>` exposes it on the tailnet, which is the only
-access control: anyone on the tailnet can change the list.
+The tailnet site "games" exposes it on the tailnet, which is the only access
+control: anyone on the tailnet can change the list.
 
   GET    /api/games          every game, my list and the inspiration set
   PUT    /api/list/<slug>    body {"state": "next"}: put on my list, or change state
@@ -10,9 +12,9 @@ access control: anyone on the tailnet can change the list.
 PUT and DELETE answer with the same body as GET /api/games.
 """
 
-import functools
 import http.server
 import json
+import os
 import sys
 
 import db
@@ -35,6 +37,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def log_message(self, format, *args):
         pass
+
+    def translate_path(self, path):
+        # A keep-alive connection reuses the handler, so set it every time.
+        self.directory = str(db.DATA_DIR if path.startswith("/img/") else SITE_DIR)
+        return super().translate_path(path)
 
     def do_GET(self):
         if self.path == "/api/games":
@@ -89,8 +96,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
 
-port = int(sys.argv[1]) if len(sys.argv) > 1 else 8417
-handler = functools.partial(Handler, directory=str(db.ROOT / "site"))
-with Server(("127.0.0.1", port), handler) as server:
-    print(f"serving {db.ROOT / 'site'} on http://127.0.0.1:{port}", flush=True)
+SITE_DIR = db.ROOT / "site"
+port = int(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PORT") or 8417)
+with Server(("127.0.0.1", port), Handler) as server:
+    print(f"serving {SITE_DIR} and {db.DATA_DIR} on http://127.0.0.1:{port}", flush=True)
     server.serve_forever()

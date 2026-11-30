@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Manage the games database, data/games.db. AGENTS.md describes how to add a game.
+"""Manage the games database, games.db in db.DATA_DIR. AGENTS.md describes how to add a game.
 
   games.py add NAME [--mc SLUG] [--steam ID | --no-steam] [--trailer YOUTUBE_ID] [--state STATE]
       Look the game up on Metacritic, Steam and YouTube, download its images
@@ -36,7 +36,7 @@ import urllib.request
 
 import db
 
-CACHE_DIR = db.ROOT / "data/cache"
+CACHE_DIR = db.DATA_DIR / "cache"
 STEAM_HEADERS = {
     "Accept-Language": "en-US",
     "Cookie": "birthtime=0; lastagecheckage=1-0-1990; mature_content=1; wants_mature_content=1",
