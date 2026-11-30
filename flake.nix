@@ -1,5 +1,5 @@
 {
-  description = "Games to play: the site, its API and games.py";
+  description = "Gaming backlog: the site, its API and games.py";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -11,19 +11,19 @@
     # ~/.local/share/tailnet-sites/games.
     packages = forAllSystems (pkgs: {
       default = pkgs.stdenvNoCC.mkDerivation {
-        pname = "indie-games-2026";
+        pname = "gaming-backlog";
         version = "0";
         src = ./.;
         nativeBuildInputs = [pkgs.makeWrapper];
         installPhase = ''
-          share=$out/share/indie-games-2026
+          share=$out/share/gaming-backlog
           mkdir -p $share/data
           cp -r scripts site $share/
           cp data/inspiration.json $share/data/
-          makeWrapper ${pkgs.python3}/bin/python3 $out/bin/indie-games-2026 \
+          makeWrapper ${pkgs.python3}/bin/python3 $out/bin/gaming-backlog \
             --add-flags $share/scripts/serve.py --set PYTHONDONTWRITEBYTECODE 1
         '';
-        meta.mainProgram = "indie-games-2026";
+        meta.mainProgram = "gaming-backlog";
       };
     });
   };
