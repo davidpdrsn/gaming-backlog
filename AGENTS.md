@@ -42,6 +42,13 @@ When David names a game he wants to play or was recommended:
      wrong, find the product on https://store.playstation.com/en-dk and run
      `python3 scripts/games.py set SLUG ps_product=UP1980-PPSA33741_00-...`,
      the id from the product URL.
+   - For a Switch 2 game, `add` likewise looks for the Nintendo eShop game
+     with the exact same name and stores its id as `eshop_nsuid` and its page
+     as `eshop_url`. If they're null or wrong, search
+     `https://searching.nintendo-europe.com/en/select?q=NAME&fq=type:GAME&wt=json`
+     and run `python3 scripts/games.py set SLUG eshop_nsuid=70010000126906
+     eshop_url=https://www.nintendo.com/en-gb/Games/...`, from the result's
+     `nsuid_txt` and `url`.
 3. Add the OpenCritic score if the game has one. The API needs a key, so use
    the browser: search https://opencritic.com, then run `python3
    scripts/games.py set SLUG oc=88 oc_reviews=53 oc_recommend=96
@@ -56,16 +63,16 @@ A game that isn't on Steam gets YouTube thumbnails for images. You can set
 
 ## Sales
 
-`python3 scripts/games.py prices` checks the Steam (in euros) and PlayStation
-Store (in Danish kroner) prices of the games in backlog and next, stores them
-in the `prices` table and prints the sales that started since the last check.
-PS Plus prices are left out. The site shows sale tags on the list and the
-prices in a game's dialog.
+`python3 scripts/games.py prices` checks the Steam (in euros), PlayStation
+Store and Nintendo eShop (both in Danish kroner) prices of the games in backlog
+and next, stores them in the `prices` table and prints the sales that started
+since the last check. PS Plus prices are left out. The site shows sale tags on
+the list and the prices in a game's dialog.
 
-Two watches on butbox run it. Watch 5 runs `prices --notify` every 3 days at
+Two watches on butbox run it. Watch 16 runs `prices --notify` every 3 days at
 10:00. `--notify` fires the agent app's `games-on-sale` event when there are
-new sales, and watch 4 turns that into a message to the chat "Gaming backlog"
-(405707 on Davids-MacBook-Pro), which tells David.
+new sales, and watch 15 turns that into a message to the chat "Gaming backlog"
+(642 on butbox), which tells David.
 
 `python3 scripts/games.py --help` lists every command. `show SLUG` prints a
 game, and `set` changes any field.

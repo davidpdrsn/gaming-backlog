@@ -14,13 +14,15 @@
   games.py seed
       Load data/inspiration.json into the database. Leaves my list alone.
   games.py prices [--notify]
-      Check the Steam and PlayStation Store prices of the games in backlog and
-      next, and print the sales that started since the last check. --notify
-      also fires the agent app's games-on-sale event when there are any.
+      Check the Steam, PlayStation Store and Nintendo eShop prices of the games
+      in backlog and next, and print the sales that started since the last
+      check. --notify also fires the agent app's games-on-sale event when there
+      are any.
 """
 
 import argparse
 import datetime
+import decimal
 import html
 import json
 import pathlib
@@ -273,6 +275,10 @@ PS_HEADERS = {**BROWSER_HEADERS, "Content-Type": "application/json", "x-psn-stor
 # The persisted query behind the store's own search page. If the store changes
 # it, the search fails and ps_product has to be set by hand.
 PS_SEARCH_HASH = "4df6284f982e57bec70f23c77e2c219dc792eb19af7fb3d3a81767aa3f1958aa"
+# Nintendo's European game search, and the eShop price API, which takes up to
+# 50 ids. Prices are for the Danish eShop.
+ESHOP_SEARCH = "https://searching.nintendo-europe.com/en/select"
+ESHOP_PRICES = "https://api.ec.nintendo.com/v1/price"
 # A watch on SALE_EVENT messages the chat about sales.
 SALE_EVENT = "games-on-sale"
 
@@ -335,6 +341,44 @@ def ps_price(product_id):
     return {"currency": o["currencyCode"], "base": o["basePriceValue"], "price": o["discountedValue"], "sale_ends": ends}
 
 
+def eshop_search(name):
+    """The Nintendo eShop id and page of the game called exactly `name`, or None.
+
+    It takes only exact names, like ps_search, and prefers the Switch 2 version."""
+    query = urllib.parse.urlencode({"q": name, "fq": "type:GAME", "rows": 24, "wt": "json",
+                                    "fl": "title,nsuid_txt,system_names_txt,url"})
+    docs = fetch_json(f"{ESHOP_SEARCH}?{query}")["response"]["docs"]
+    games = [d for d in docs if d.get("nsuid_txt")]
+    log(f"eshop candidates for {name}:", ", ".join(f"{d['title']} ({d['nsuid_txt'][0]})" for d in games[:5]) or "none")
+    exact = [d for d in games if norm(d["title"]) == norm(name)]
+    exact.sort(key=lambda d: "Nintendo Switch 2" not in d.get("system_names_txt", []))
+    if not exact:
+        return None
+    return {"nsuid": exact[0]["nsuid_txt"][0], "url": f"https://www.nintendo.com{exact[0]['url']}"}
+
+
+def eshop_prices(nsuids):
+    """Prices by eShop id. A game you can't buy, such as an unreleased one, maps to None."""
+    def amount(price):
+        return int(decimal.Decimal(price["raw_value"]) * 100)
+
+    prices = {}
+    for start in range(0, len(nsuids), 50):
+        ids = ",".join(nsuids[start:start + 50])
+        for p in fetch_json(f"{ESHOP_PRICES}?country=DK&lang=en&ids={ids}")["prices"]:
+            regular, discount = p.get("regular_price"), p.get("discount_price")
+            if p["sales_status"] != "onsale" or not regular:
+                prices[str(p["title_id"])] = None
+                continue
+            prices[str(p["title_id"])] = {
+                "currency": regular["currency"],
+                "base": amount(regular),
+                "price": amount(discount or regular),
+                "sale_ends": discount and discount.get("end_datetime", "").replace("Z", "+00:00") or None,
+            }
+    return {n: prices.get(n) for n in nsuids}
+
+
 def steam_prices(app_ids):
     """Prices by app id. A game with no price, such as an unreleased one, maps to None."""
     if not app_ids:
@@ -354,7 +398,7 @@ def check_prices(conn, slug=None):
 
     Returns the sales that are new: on sale now, and cheaper than at the last check."""
     rows = conn.execute(
-        f"""SELECT g.id, g.slug, g.name, g.platforms, g.steam_app_id, g.ps_product
+        f"""SELECT g.id, g.slug, g.name, g.platforms, g.steam_app_id, g.ps_product, g.eshop_nsuid, g.eshop_url
             FROM games g JOIN list_entries l ON l.game_id = g.id
             WHERE l.state IN ({", ".join("?" for _ in db.PRICED_STATES)}) AND (? IS NULL OR g.slug = ?)""",
         (*db.PRICED_STATES, slug, slug),
@@ -364,6 +408,26 @@ def check_prices(conn, slug=None):
     except RuntimeError as e:
         log(f"skipping Steam: {e}")
         steam = None
+
+    # Look up the eShop page of Switch games first, so one request prices them all.
+    eshop_games = {}
+    for r in rows:
+        eshop = r["eshop_nsuid"] and {"nsuid": r["eshop_nsuid"], "url": r["eshop_url"]}
+        if not eshop and "switch2" in json.loads(r["platforms"]):
+            try:
+                eshop = eshop_search(r["name"])
+            except RuntimeError as e:
+                log(f"{r['name']}: Nintendo eShop search failed: {e}")
+            if eshop:
+                conn.execute("UPDATE games SET eshop_nsuid = ?, eshop_url = ? WHERE id = ?",
+                             (eshop["nsuid"], eshop["url"], r["id"]))
+        if eshop:
+            eshop_games[r["id"]] = eshop
+    try:
+        eshop = eshop_prices([e["nsuid"] for e in eshop_games.values()]) if eshop_games else {}
+    except RuntimeError as e:
+        log(f"skipping Nintendo eShop: {e}")
+        eshop = None
 
     sales = []
     for r in rows:
@@ -381,6 +445,9 @@ def check_prices(conn, slug=None):
             checks.append(("steam", lambda: steam[r["steam_app_id"]], f"https://store.steampowered.com/app/{r['steam_app_id']}/"))
         if ps_product:
             checks.append(("ps", lambda: ps_price(ps_product), f"{PS_STORE}/product/{ps_product}"))
+        if r["id"] in eshop_games and eshop is not None:
+            game = eshop_games[r["id"]]
+            checks.append(("eshop", lambda: eshop[game["nsuid"]], game["url"]))
         for store, get, url in checks:
             try:
                 price = get()

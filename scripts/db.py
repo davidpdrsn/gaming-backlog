@@ -4,8 +4,8 @@
 row in `list_entries`, and in the inspiration set when it has a row in
 `inspiration`. A game in neither is deleted, together with its images.
 
-`prices` holds the newest Steam and PlayStation Store price of the games in
-PRICED_STATES, which `games.py prices` checks.
+`prices` holds the newest Steam, PlayStation Store and Nintendo eShop price of
+the games in PRICED_STATES, which `games.py prices` checks.
 """
 
 import datetime
@@ -28,7 +28,7 @@ IMG_DIR = DATA_DIR / "img"
 STATES = ("backlog", "next", "playing", "played", "dropped")
 PLATFORMS = ("pc", "mac", "ps5", "switch2")
 PRICED_STATES = ("backlog", "next")
-STORES = ("steam", "ps")
+STORES = ("steam", "ps", "eshop")
 JSON_COLUMNS = {"genres", "platforms", "trailer", "images", "tga"}
 
 SCHEMA = f"""
@@ -77,8 +77,10 @@ CREATE TABLE IF NOT EXISTS inspiration (
   pick INTEGER NOT NULL DEFAULT 0,
   tga TEXT NOT NULL DEFAULT '[]'
 );
--- Amounts are in cents or øre. A game is on sale when price < base.
-CREATE TABLE IF NOT EXISTS prices (
+"""
+
+# Amounts are in cents or øre. A game is on sale when price < base.
+PRICES = f"""CREATE TABLE IF NOT EXISTS prices (
   game_id INTEGER NOT NULL REFERENCES games(id) ON DELETE CASCADE,
   store TEXT NOT NULL CHECK (store IN ({", ".join(f"'{s}'" for s in STORES)})),
   currency TEXT NOT NULL,
@@ -91,7 +93,9 @@ CREATE TABLE IF NOT EXISTS prices (
 """
 
 # Columns added to `games` after the first databases were made.
-ADDED_COLUMNS = {"ps_product": "TEXT"}
+# eshop_nsuid is the Nintendo eShop id the price API takes, and eshop_url the
+# game's page on nintendo.com, which the id alone doesn't give.
+ADDED_COLUMNS = {"ps_product": "TEXT", "eshop_nsuid": "TEXT", "eshop_url": "TEXT"}
 
 
 class NotFound(Exception):
@@ -104,12 +108,28 @@ def connect():
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA journal_mode = WAL")
-    conn.executescript(SCHEMA)
+    conn.executescript(SCHEMA + PRICES)
     have = {r["name"] for r in conn.execute("PRAGMA table_info(games)")}
     for name, kind in ADDED_COLUMNS.items():
         if name not in have:
             conn.execute(f"ALTER TABLE games ADD COLUMN {name} {kind}")
+    migrate_prices(conn)
     return conn
+
+
+def migrate_prices(conn):
+    """Rebuild `prices` when STORES gained a store, since its CHECK lists them.
+
+    It keeps the rows, so the next check still knows which sales are new."""
+    sql = conn.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'prices'").fetchone()["sql"]
+    if all(f"'{s}'" in sql for s in STORES):
+        return
+    conn.execute("BEGIN IMMEDIATE")
+    conn.execute("ALTER TABLE prices RENAME TO prices_old")
+    conn.execute(PRICES)
+    conn.execute("INSERT INTO prices SELECT * FROM prices_old")
+    conn.execute("DROP TABLE prices_old")
+    conn.commit()
 
 
 def now():

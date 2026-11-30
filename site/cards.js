@@ -12,7 +12,7 @@ export const STATES = {
 };
 
 const PLATFORM_LABELS = { pc: "PC", mac: "Mac", ps5: "PS5", switch2: "Switch 2" };
-const STORE_LABELS = { steam: "Steam", ps: "PS Store" };
+const STORE_LABELS = { steam: "Steam", ps: "PS Store", eshop: "eShop" };
 
 export async function api(method, path, body) {
   const res = await fetch(`api/${path}`, {
@@ -95,9 +95,14 @@ function formatPrice(amount, currency) {
 }
 
 function storeUrl(g, store) {
-  return store === "steam"
-    ? `https://store.steampowered.com/app/${g.steamAppId}/`
-    : `https://store.playstation.com/en-dk/product/${g.psProduct}`;
+  switch (store) {
+    case "steam":
+      return `https://store.steampowered.com/app/${g.steamAppId}/`;
+    case "ps":
+      return `https://store.playstation.com/en-dk/product/${g.psProduct}`;
+    case "eshop":
+      return g.eshopUrl;
+  }
 }
 
 // A tag for each store where the game is on sale, or null when it isn't.
@@ -169,6 +174,7 @@ function renderLinks(g) {
   if (g.trailer) add(`https://www.youtube.com/watch?v=${g.trailer.id}`, "YouTube", "link-yt");
   if (g.steamAppId) add(storeUrl(g, "steam"), "Steam", "link-steam");
   if (g.psProduct) add(storeUrl(g, "ps"), "PS Store");
+  if (g.eshopUrl) add(storeUrl(g, "eshop"), "eShop");
   if (g.mcSlug) add(`https://www.metacritic.com/game/${g.mcSlug}/`, "Metacritic");
   if (g.ocPath) add(`https://opencritic.com/game/${g.ocPath}`, "OpenCritic");
   add(g.website, "Website");
