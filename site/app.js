@@ -32,8 +32,10 @@ async function change(method, path, body, message, undo) {
   toast(message, undo);
 }
 
-const setState = (g, state) =>
-  change("PUT", `list/${g.slug}`, { state }, state === "backlog" && !g.list ? `Added ${g.name}` : `${g.name}: ${STATES[state]}`);
+const setState = (g, state) => {
+  const message = state === "backlog" && !g.list ? `Added ${g.name}` : `${g.name}: ${STATES[state]}`;
+  change("PUT", `list/${g.slug}`, { state }, message);
+};
 
 function remove(g) {
   if (!g.inspiration && !confirm(`Delete ${g.name}? It isn't in the inspiration set, so this deletes it for good.`)) {
@@ -216,10 +218,12 @@ function refreshDetails() {
 
 const filters = { section: "all", tgaOnly: false, showHidden: false, query: "", sort: "curated" };
 
+// A game on my list shows under My games instead, so adding a game moves it
+// there, and taking it off the list brings it back here.
 function inspirationGames() {
   const sectionOrder = Object.fromEntries(data.sections.map((s, i) => [s.id, i]));
   return data.games
-    .filter((g) => g.inspiration)
+    .filter((g) => g.inspiration && !g.list)
     .map((g) => ({ ...g, order: sectionOrder[g.inspiration.section] * 100 + g.inspiration.position }));
 }
 
@@ -244,20 +248,22 @@ function renderInspiration() {
   if (!visible.length) main.append(el("p", { class: "empty" }, "No games match. Try another search or filter."));
 }
 
+const COUNT_WORDS = ["none", "one", "two", "three", "four"];
+
 function renderPicks(games) {
+  const picks = games.filter((g) => g.inspiration.pick).sort((a, b) => a.order - b.order);
+  $("#picks-section").hidden = !picks.length;
+  $("#picks-title").textContent = `If you only play ${COUNT_WORDS[picks.length] ?? picks.length}`;
   $("#picks").replaceChildren(
-    ...games
-      .filter((g) => g.inspiration.pick)
-      .sort((a, b) => a.order - b.order)
-      .map((g) => {
-        const a = el("a", { class: "pick", href: `#${g.slug}` });
-        a.append(
-          el("img", { src: g.images.header, alt: "", loading: "lazy" }),
-          el("span", { class: "pick-name" }, g.name),
-          el("span", { class: "pick-meta" }, [g.team, scoreText(g)].filter(Boolean).join(" · ")),
-        );
-        return a;
-      }),
+    ...picks.map((g) => {
+      const a = el("a", { class: "pick", href: `#${g.slug}` });
+      a.append(
+        el("img", { src: g.images.header, alt: "", loading: "lazy" }),
+        el("span", { class: "pick-name" }, g.name),
+        el("span", { class: "pick-meta" }, [g.team, scoreText(g)].filter(Boolean).join(" · ")),
+      );
+      return a;
+    }),
   );
 }
 

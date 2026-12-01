@@ -7,8 +7,9 @@ https://games.tailbfde08.ts.net/. It has two pages:
   states are backlog, next, playing, played and dropped.
 - Inspiration (`site/inspiration.html`): the best indie games of 2026, from
   research done on 26 Nov 2026, and in its last section the to-play list from
-  David's old Google Sheet "Games". Each card can be added to the list, or
-  marked "Not interested", which hides it until he undoes it. A game
+  David's old Google Sheet "Games". Each card can be added to the list, which
+  moves it to My games until it leaves the list again, or marked "Not
+  interested", which hides it until he undoes it. A game
   whose Metacritic page misses its ports, such as Red Dead Redemption, lists
   its `platforms` in `data/inspiration.json`.
 
