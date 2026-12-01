@@ -14,6 +14,7 @@ control: anyone on the tailnet can change the list.
 PUT and DELETE answer with the same body as GET /api/games.
 """
 
+import hashlib
 import http.server
 import json
 import os
@@ -31,11 +32,38 @@ class Server(http.server.ThreadingHTTPServer):
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+    etag = None
 
     def end_headers(self):
         cache = "public, max-age=86400" if self.path.endswith(".jpg") else "no-cache"
         self.send_header("Cache-Control", cache)
+        if self.etag:
+            self.send_header("ETag", self.etag)
         super().end_headers()
+
+    def send_head(self):
+        # The files of site/ come from the Nix store, where every file is
+        # dated 1970, so the stock If-Modified-Since check answers 304 to
+        # every browser that has an older version. Revalidate them by content.
+        if self.path.startswith("/img/"):
+            return super().send_head()
+        path = self.translate_path(self.path)
+        if os.path.isdir(path):
+            path = os.path.join(path, "index.html")
+        if os.path.isfile(path):
+            with open(path, "rb") as f:
+                self.etag = '"' + hashlib.sha1(f.read()).hexdigest()[:16] + '"'
+            if self.etag in self.headers.get("If-None-Match", ""):
+                self.send_response(304)
+                self.end_headers()
+                return None
+        del self.headers["If-Modified-Since"]
+        return super().send_head()
+
+    def parse_request(self):
+        # A keep-alive connection reuses the handler, so start every request afresh.
+        self.etag = None
+        return super().parse_request()
 
     def log_message(self, format, *args):
         pass
