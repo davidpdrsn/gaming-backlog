@@ -8,6 +8,8 @@ control: anyone on the tailnet can change the list.
   GET    /api/games          every game, my list and the inspiration set
   PUT    /api/list/<slug>    body {"state": "next"}: put on my list, or change state
   DELETE /api/list/<slug>    take off my list
+  PUT    /api/not-interested/<slug>   hide an inspiration game
+  DELETE /api/not-interested/<slug>   show it again
 
 PUT and DELETE answer with the same body as GET /api/games.
 """
@@ -51,20 +53,25 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_PUT(self):
-        slug = self.list_slug()
-        if slug:
-            body = self.read_json()
-            self.api(lambda conn: db.set_state(conn, slug, body.get("state")))
+        match self.route():
+            case ("list", slug):
+                body = self.read_json()
+                self.api(lambda conn: db.set_state(conn, slug, body.get("state")))
+            case ("not-interested", slug):
+                self.api(lambda conn: db.set_not_interested(conn, slug, True))
 
     def do_DELETE(self):
-        slug = self.list_slug()
-        if slug:
-            self.api(lambda conn: db.remove_from_list(conn, slug))
+        match self.route():
+            case ("list", slug):
+                self.api(lambda conn: db.remove_from_list(conn, slug))
+            case ("not-interested", slug):
+                self.api(lambda conn: db.set_not_interested(conn, slug, False))
 
-    def list_slug(self):
-        prefix = "/api/list/"
-        if self.path.startswith(prefix) and "/" not in self.path[len(prefix):]:
-            return self.path[len(prefix):]
+    def route(self):
+        """("list" or "not-interested", slug) for /api/<kind>/<slug>, or None after a 404."""
+        parts = self.path.split("/")
+        if len(parts) == 4 and parts[:2] == ["", "api"] and parts[2] in ("list", "not-interested") and parts[3]:
+            return parts[2], parts[3]
         self.send_json(404, {"error": "not found"})
         return None
 

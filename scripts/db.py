@@ -3,6 +3,8 @@
 `games` holds what we know about a game. A game is on my list when it has a
 row in `list_entries`, and in the inspiration set when it has a row in
 `inspiration`. A game in neither is deleted, together with its images.
+`not_interested` holds the inspiration games I said no to, which the
+inspiration page hides. It is its own table so that `seed` leaves it alone.
 
 `prices` holds the newest Steam, PlayStation Store and Nintendo eShop price of
 the games in PRICED_STATES, which `games.py prices` checks.
@@ -77,6 +79,10 @@ CREATE TABLE IF NOT EXISTS inspiration (
   pick INTEGER NOT NULL DEFAULT 0,
   tga TEXT NOT NULL DEFAULT '[]'
 );
+CREATE TABLE IF NOT EXISTS not_interested (
+  game_id INTEGER PRIMARY KEY REFERENCES games(id) ON DELETE CASCADE,
+  at TEXT NOT NULL
+);
 """
 
 # Amounts are in cents or øre. A game is on sale when price < base.
@@ -144,17 +150,30 @@ def game_id(conn, slug):
 
 
 def set_state(conn, slug, state):
-    """Put a game on my list in `state`, or move it to `state`."""
+    """Put a game on my list in `state`, or move it to `state`.
+
+    Wanting to play it undoes saying I'm not interested in it."""
     if state not in STATES:
         raise ValueError(f"unknown state {state!r}, expected one of {', '.join(STATES)}")
     gid = game_id(conn, slug)
     t = now()
+    conn.execute("DELETE FROM not_interested WHERE game_id = ?", (gid,))
     conn.execute(
         """INSERT INTO list_entries (game_id, state, added_at, state_at) VALUES (?, ?, ?, ?)
            ON CONFLICT (game_id) DO UPDATE SET state = excluded.state, state_at = excluded.state_at
            WHERE list_entries.state != excluded.state""",
         (gid, state, t, t),
     )
+    conn.commit()
+
+
+def set_not_interested(conn, slug, value):
+    """Mark an inspiration game as not interesting to me, or undo that."""
+    gid = game_id(conn, slug)
+    if value:
+        conn.execute("INSERT OR IGNORE INTO not_interested (game_id, at) VALUES (?, ?)", (gid, now()))
+    else:
+        conn.execute("DELETE FROM not_interested WHERE game_id = ?", (gid,))
     conn.commit()
 
 
@@ -196,10 +215,12 @@ def snapshot(conn):
         """SELECT g.*,
                   l.state AS l_state, l.added_at AS l_added_at, l.state_at AS l_state_at,
                   i.section_id AS i_section, i.position AS i_position, i.blurb AS i_blurb,
-                  i.caveat AS i_caveat, i.pick AS i_pick, i.tga AS i_tga
+                  i.caveat AS i_caveat, i.pick AS i_pick, i.tga AS i_tga,
+                  n.game_id IS NOT NULL AS n_not_interested
            FROM games g
            LEFT JOIN list_entries l ON l.game_id = g.id
            LEFT JOIN inspiration i ON i.game_id = g.id
+           LEFT JOIN not_interested n ON n.game_id = g.id
            ORDER BY g.name COLLATE NOCASE"""
     )
     prices = {}
@@ -212,7 +233,8 @@ def snapshot(conn):
     games = []
     for r in rows:
         game = {_camel(k): (json.loads(r[k]) if k in JSON_COLUMNS and r[k] else r[k])
-                for k in r.keys() if not k.startswith(("l_", "i_"))}
+                for k in r.keys() if not k.startswith(("l_", "i_", "n_"))}
+        game["notInterested"] = bool(r["n_not_interested"])
         game["list"] = _row(r, "l_") if r["l_state"] else None
         game["prices"] = prices.get(r["id"], [])
         if r["i_section"]:

@@ -19,26 +19,33 @@ const render = page === "mine" ? renderMine : renderInspiration;
 
 // Changing the list
 
-async function change(method, g, body, message) {
+// `undo`, if given, puts an Undo button in the toast.
+async function change(method, path, body, message, undo) {
   try {
-    data = await api(method, `list/${g.slug}`, body);
+    data = await api(method, path, body);
   } catch (e) {
     toast(`Couldn't save: ${e.message}`);
     return;
   }
   render();
   refreshDetails();
-  toast(message);
+  toast(message, undo);
 }
 
 const setState = (g, state) =>
-  change("PUT", g, { state }, state === "backlog" && !g.list ? `Added ${g.name}` : `${g.name}: ${STATES[state]}`);
+  change("PUT", `list/${g.slug}`, { state }, state === "backlog" && !g.list ? `Added ${g.name}` : `${g.name}: ${STATES[state]}`);
 
 function remove(g) {
   if (!g.inspiration && !confirm(`Delete ${g.name}? It isn't in the inspiration set, so this deletes it for good.`)) {
     return;
   }
-  change("DELETE", g, null, `Removed ${g.name}`);
+  change("DELETE", `list/${g.slug}`, null, `Removed ${g.name}`);
+}
+
+function setNotInterested(g, value) {
+  const path = `not-interested/${g.slug}`;
+  if (value) change("PUT", path, null, `Hid ${g.name}`, () => setNotInterested(g, false));
+  else change("DELETE", path, null, `${g.name} is back`);
 }
 
 // Buttons for a game's place on my list: add it, or move it between states.
@@ -56,6 +63,8 @@ function listActions(g) {
   if (!g.list) {
     button("Add to my list", () => setState(g, "backlog"), "state-add");
     button("Add as next", () => setState(g, "next"));
+    if (g.notInterested) button("Interested after all", () => setNotInterested(g, false), "state-remove");
+    else button("Not interested", () => setNotInterested(g, true), "state-remove");
     return bar;
   }
   for (const [state, label] of Object.entries(STATES)) {
@@ -67,12 +76,20 @@ function listActions(g) {
 }
 
 let toastTimer;
-function toast(message) {
+function toast(message, undo) {
   const t = $("#toast");
-  t.textContent = message;
+  t.replaceChildren(message);
+  if (undo) {
+    const b = el("button", { class: "toast-action" }, "Undo");
+    b.addEventListener("click", () => {
+      t.classList.remove("show");
+      undo();
+    });
+    t.append(b);
+  }
   t.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  toastTimer = setTimeout(() => t.classList.remove("show"), undo ? 5000 : 2200);
 }
 
 // My games
@@ -197,7 +214,7 @@ function refreshDetails() {
 
 // Inspiration
 
-const filters = { section: "all", tgaOnly: false, query: "", sort: "curated" };
+const filters = { section: "all", tgaOnly: false, showHidden: false, query: "", sort: "curated" };
 
 function inspirationGames() {
   const sectionOrder = Object.fromEntries(data.sections.map((s, i) => [s.id, i]));
@@ -208,7 +225,11 @@ function inspirationGames() {
 
 function renderInspiration() {
   const games = inspirationGames();
-  renderPicks(games);
+  renderPicks(games.filter((g) => !g.notInterested));
+  const hidden = games.filter((g) => g.notInterested).length;
+  const showHidden = $("#show-hidden");
+  showHidden.hidden = !hidden && !filters.showHidden;
+  showHidden.textContent = `Not interested (${hidden})`;
   const visible = sortGames(games.filter(matches));
   const main = $("#sections");
   main.replaceChildren();
@@ -247,6 +268,7 @@ function renderSection(section, list) {
   const grid = el("div", { class: "grid" });
   for (const g of list) {
     const card = renderCard(g, listActions(g));
+    if (g.notInterested) card.classList.add("card-not-interested");
     if (g.inspiration.pick) card.querySelector(".card-media").append(el("span", { class: "ribbon" }, "Start here"));
     grid.append(card);
   }
@@ -255,6 +277,7 @@ function renderSection(section, list) {
 }
 
 function matches(g) {
+  if (g.notInterested !== filters.showHidden) return false;
   if (filters.section !== "all" && g.inspiration.section !== filters.section) return false;
   if (filters.tgaOnly && !g.inspiration.tga.length) return false;
   if (!filters.query) return true;
@@ -302,6 +325,11 @@ function bindInspirationControls() {
   $("#tga-only").addEventListener("click", (e) => {
     filters.tgaOnly = !filters.tgaOnly;
     e.currentTarget.setAttribute("aria-pressed", String(filters.tgaOnly));
+    renderInspiration();
+  });
+  $("#show-hidden").addEventListener("click", (e) => {
+    filters.showHidden = !filters.showHidden;
+    e.currentTarget.setAttribute("aria-pressed", String(filters.showHidden));
     renderInspiration();
   });
   $("#search").addEventListener("input", (e) => {

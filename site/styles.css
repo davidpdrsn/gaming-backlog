@@ -194,7 +194,7 @@ h1 {
 }
 
 .search {
-  flex: 1 1 260px;
+  flex: 1 1 180px;
 }
 
 .search input {
@@ -310,6 +310,10 @@ h1 {
 
 .card-caveat .card-media img {
   filter: saturate(0.6);
+}
+
+.card-not-interested {
+  opacity: 0.6;
 }
 
 .card-media {
@@ -807,6 +811,18 @@ h1 {
 .toast.show {
   transform: translate(-50%, 0);
   opacity: 1;
+  pointer-events: auto;
+}
+
+.toast-action {
+  margin-left: 12px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* My games */
