@@ -619,7 +619,8 @@ def cmd_seed(args):
                 "released": g["released"],
                 "summary": g.get("blurb"),
                 "genres": [],
-                "platforms": platforms_of(mc, steam),
+                # A game whose Metacritic page misses its ports lists its platforms.
+                "platforms": g.get("platforms") or platforms_of(mc, steam),
                 "mc": g.get("mc"),
                 "mc_reviews": g.get("mcReviews"),
                 "mc_slug": g.get("mcSlug"),

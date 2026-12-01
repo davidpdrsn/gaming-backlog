@@ -6,7 +6,10 @@ https://games.tailbfde08.ts.net/. It has two pages:
 - My games (`site/index.html`): the games on his list, grouped by state. The
   states are backlog, next, playing, played and dropped.
 - Inspiration (`site/inspiration.html`): the best indie games of 2026, from
-  research done on 26 Nov 2026. Each card can be added to the list.
+  research done on 26 Nov 2026, and in its last section the to-play list from
+  David's old Google Sheet "Games". Each card can be added to the list. A game
+  whose Metacritic page misses its ports, such as Red Dead Redemption, lists
+  its `platforms` in `data/inspiration.json`.
 
 Everything lives in SQLite at `~/.local/share/games/games.db`,
 next to the images in `img/` and the lookup cache in `cache/`. `GAMES_DATA`

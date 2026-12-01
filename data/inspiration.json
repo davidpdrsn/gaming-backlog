@@ -753,6 +753,418 @@
           }
         }
       ]
+    },
+    {
+      "id": "spreadsheet",
+      "title": "From my old spreadsheet",
+      "intro": "The games on the to-play list I kept in a Google Sheet before this site. They're older and not all indie, so the 2026 rules above don't apply.",
+      "games": [
+        {
+          "name": "1000xRESIST",
+          "team": "Sunset Visitor",
+          "publisher": "Fellow Traveller",
+          "mc": 86,
+          "mcReviews": 17,
+          "oc": 89,
+          "ocReviews": 35,
+          "ocRecommend": 97,
+          "ocPath": "16723/1000xresist",
+          "released": "2024-05-09",
+          "mcSlug": "1000xresist",
+          "steamAppId": 1675830,
+          "trailer": {
+            "id": "ISmiWUpiDs4",
+            "title": "1000xRESIST Out Now Trailer",
+            "channel": "Fellow Traveller"
+          }
+        },
+        {
+          "name": "Constance",
+          "team": "btf",
+          "publisher": "ByteRockers' Games",
+          "mc": 81,
+          "mcReviews": 21,
+          "oc": 81,
+          "ocReviews": 63,
+          "ocRecommend": 92,
+          "ocPath": "19641/constance",
+          "released": "2025-11-24",
+          "mcSlug": "constance",
+          "steamAppId": 2313700,
+          "trailer": {
+            "id": "HyPfyY6ZRAQ",
+            "title": "Constance – Launch Trailer – Nintendo Switch",
+            "channel": "Nintendo of America"
+          }
+        },
+        {
+          "name": "Control",
+          "team": "Remedy Entertainment",
+          "publisher": "505 Games",
+          "mc": 82,
+          "mcReviews": 70,
+          "oc": 84,
+          "ocReviews": 185,
+          "ocRecommend": 90,
+          "ocPath": "7858/control",
+          "released": "2019-08-27",
+          "mcSlug": "control",
+          "steamAppId": 870780,
+          "trailer": {
+            "id": "PT5yMfC9LQM",
+            "title": "Control - Gamescom 2019 Launch Trailer | PS4",
+            "channel": "PlayStation"
+          }
+        },
+        {
+          "name": "Deadlink",
+          "team": "Gruby Entertainment",
+          "publisher": "Crunching Koalas",
+          "mc": 81,
+          "mcReviews": 17,
+          "oc": 81,
+          "ocReviews": 17,
+          "ocRecommend": 88,
+          "ocPath": "15415/deadlink",
+          "released": "2024-07-30",
+          "mcSlug": "deadlink",
+          "steamAppId": 1676130,
+          "trailer": {
+            "id": "0_-fRHoq7-8",
+            "title": "Deadlink - Launch Trailer | PS5 Games",
+            "channel": "PlayStation"
+          }
+        },
+        {
+          "name": "Enigma of Fear",
+          "team": "Dumativa",
+          "publisher": "Nuuvem",
+          "mc": 85,
+          "mcReviews": 5,
+          "ocPath": "17870/enigma-of-fear",
+          "released": "2024-11-28",
+          "mcSlug": "enigma-of-fear",
+          "steamAppId": 1507580,
+          "trailer": {
+            "id": "acMzc3_VMms",
+            "title": "Enigma of Fear - Official Launch Trailer",
+            "channel": "GameTrailers"
+          }
+        },
+        {
+          "name": "Fez",
+          "team": "Polytron",
+          "publisher": "Self-published",
+          "mc": 89,
+          "mcReviews": 66,
+          "oc": 88,
+          "ocReviews": 50,
+          "ocRecommend": 88,
+          "ocPath": "276/fez",
+          "released": "2012-04-13",
+          "mcSlug": "fez",
+          "steamAppId": 224760,
+          "trailer": {
+            "id": "lrEsNI0aCPk",
+            "title": "FEZ - Launch Trailer - Nintendo Switch",
+            "channel": "Nintendo of America"
+          }
+        },
+        {
+          "name": "Gerda: A Flame in Winter",
+          "team": "PortaPlay",
+          "publisher": "DON'T NOD",
+          "mc": 84,
+          "mcReviews": 10,
+          "oc": 82,
+          "ocReviews": 25,
+          "ocRecommend": 88,
+          "ocPath": "13622/gerda-a-flame-in-winter",
+          "released": "2022-09-01",
+          "mcSlug": "gerda-a-flame-in-winter",
+          "steamAppId": 1771360,
+          "trailer": {
+            "id": "N23Pd_wmxts",
+            "title": "Gerda: A Flame in Winter - Launch Trailer",
+            "channel": "DON'T NOD"
+          }
+        },
+        {
+          "name": "Ghostrunner 2",
+          "team": "One More Level",
+          "publisher": "505 Games",
+          "mc": 80,
+          "mcReviews": 51,
+          "oc": 79,
+          "ocReviews": 123,
+          "ocRecommend": 81,
+          "ocPath": "15392/ghostrunner-2",
+          "released": "2023-10-26",
+          "mcSlug": "ghostrunner-2",
+          "steamAppId": 2144740,
+          "trailer": {
+            "id": "mABnow5CUSo",
+            "title": "Ghostrunner 2 - Launch Trailer | PS5 Games",
+            "channel": "PlayStation"
+          }
+        },
+        {
+          "name": "Guacamelee! 2",
+          "team": "DrinkBox Studios",
+          "publisher": "Self-published",
+          "mc": 83,
+          "mcReviews": 70,
+          "oc": 86,
+          "ocReviews": 116,
+          "ocRecommend": 87,
+          "ocPath": "6512/guacamelee-2",
+          "released": "2018-08-21",
+          "mcSlug": "guacamelee-2",
+          "steamAppId": 534550,
+          "trailer": {
+            "id": "k_YvMnlQjPc",
+            "title": "Guacamelee! 2 - Launch Trailer - Nintendo Switch",
+            "channel": "Nintendo of America"
+          }
+        },
+        {
+          "name": "Hyper Light Drifter",
+          "team": "Heart Machine",
+          "publisher": "Self-published",
+          "mc": 84,
+          "mcReviews": 51,
+          "oc": 84,
+          "ocReviews": 59,
+          "ocRecommend": 85,
+          "ocPath": "1558/hyper-light-drifter",
+          "released": "2016-03-31",
+          "mcSlug": "hyper-light-drifter",
+          "steamAppId": 257850,
+          "trailer": {
+            "id": "5nueoJUkv-M",
+            "title": "Hyper Light Drifter - Launch Trailer | PS4",
+            "channel": "PlayStation"
+          }
+        },
+        {
+          "name": "I Am Your Beast",
+          "team": "Strange Scaffold",
+          "publisher": "Self-published",
+          "mc": 79,
+          "mcReviews": 13,
+          "oc": 80,
+          "ocReviews": 26,
+          "ocRecommend": 88,
+          "ocPath": "17266/i-am-your-beast",
+          "released": "2024-09-10",
+          "mcSlug": "i-am-your-beast",
+          "steamAppId": 1876590,
+          "trailer": {
+            "id": "UR5swbsAtbo",
+            "title": "I Am Your Beast - LAUNCH TRAILER",
+            "channel": "Strange Scaffold"
+          }
+        },
+        {
+          "name": "Katana ZERO",
+          "team": "Askiisoft",
+          "publisher": "Devolver Digital",
+          "mc": 83,
+          "mcReviews": 39,
+          "oc": 84,
+          "ocReviews": 72,
+          "ocRecommend": 87,
+          "ocPath": "7596/katana-zero",
+          "released": "2019-04-17",
+          "mcSlug": "katana-zero",
+          "steamAppId": 460950,
+          "trailer": {
+            "id": "-GcJC0N07Nk",
+            "title": "Katana ZERO - Launch Trailer - Nintendo Switch",
+            "channel": "Nintendo of America"
+          }
+        },
+        {
+          "name": "Loop Hero",
+          "team": "Four Quarters",
+          "publisher": "Devolver Digital",
+          "mc": 82,
+          "mcReviews": 63,
+          "oc": 84,
+          "ocReviews": 85,
+          "ocRecommend": 90,
+          "ocPath": "11017/loop-hero",
+          "released": "2021-03-04",
+          "mcSlug": "loop-hero",
+          "steamAppId": 1282730,
+          "trailer": {
+            "id": "7P58L0AVIEM",
+            "title": "Loop Hero   Launch Trailer",
+            "channel": "DevolverDigital"
+          }
+        },
+        {
+          "name": "Neon White",
+          "team": "Angel Matrix",
+          "publisher": "Annapurna Interactive",
+          "mc": 89,
+          "mcReviews": 44,
+          "oc": 89,
+          "ocReviews": 81,
+          "ocRecommend": 99,
+          "ocPath": "13251/neon-white",
+          "released": "2022-06-16",
+          "mcSlug": "neon-white",
+          "steamAppId": 1533420,
+          "trailer": {
+            "id": "X0b-qZTF0Mc",
+            "title": "NEON WHITE | Launch Trailer",
+            "channel": "Annapurna Interactive"
+          }
+        },
+        {
+          "name": "Octopath Traveler",
+          "team": "Square Enix & Acquire",
+          "publisher": "Square Enix",
+          "mc": 83,
+          "mcReviews": 87,
+          "oc": 84,
+          "ocReviews": 126,
+          "ocRecommend": 85,
+          "ocPath": "6231/octopath-traveler",
+          "released": "2018-07-12",
+          "mcSlug": "octopath-traveler",
+          "steamAppId": 921570,
+          "trailer": {
+            "id": "Fmi8KrntszI",
+            "title": "Octopath Traveler - Overview Launch Trailer - Nintendo Switch",
+            "channel": "Nintendo of America"
+          }
+        },
+        {
+          "name": "Öoo",
+          "team": "NamaTakahashi",
+          "publisher": "Self-published",
+          "oc": 90,
+          "ocReviews": 7,
+          "ocRecommend": 100,
+          "ocPath": "19080/-oo",
+          "released": "2025-08-07",
+          "mcSlug": "ooo",
+          "steamAppId": 2721890,
+          "trailer": {
+            "id": "AUHYZJYQLGY",
+            "title": "\"Öoo\" is now available on Nintendo Switch from AMATA Games!",
+            "channel": "AMATA Channel"
+          }
+        },
+        {
+          "name": "Ori and the Will of the Wisps",
+          "team": "Moon Studios",
+          "publisher": "Xbox Game Studios",
+          "mc": 90,
+          "mcReviews": 76,
+          "oc": 90,
+          "ocReviews": 178,
+          "ocRecommend": 98,
+          "ocPath": "7403/ori-and-the-will-of-the-wisps",
+          "released": "2020-03-11",
+          "mcSlug": "ori-and-the-will-of-the-wisps",
+          "steamAppId": 1057090,
+          "trailer": {
+            "id": "-QFOJ_L6yFM",
+            "title": "Ori and the Will of the Wisps - Launch Trailer - Nintendo Switch",
+            "channel": "Nintendo of America"
+          }
+        },
+        {
+          "name": "Red Dead Redemption",
+          "team": "Rockstar San Diego",
+          "publisher": "Rockstar Games",
+          "mc": 95,
+          "mcReviews": 96,
+          "oc": 79,
+          "ocReviews": 67,
+          "ocRecommend": 75,
+          "ocPath": "15374/red-dead-redemption",
+          "released": "2010-05-18",
+          "mcSlug": "red-dead-redemption",
+          "steamAppId": 2668510,
+          "trailer": {
+            "id": "-o7rES_3ymA",
+            "title": "Red Dead Redemption Official Launch Trailer",
+            "channel": "Rockstar Games"
+          },
+          "platforms": [
+            "pc",
+            "ps5",
+            "switch2"
+          ]
+        },
+        {
+          "name": "Return of the Obra Dinn",
+          "team": "Lucas Pope",
+          "publisher": "3909",
+          "teamNote": "Solo developer, maker of Papers, Please",
+          "mc": 89,
+          "mcReviews": 39,
+          "oc": 89,
+          "ocReviews": 56,
+          "ocRecommend": 96,
+          "ocPath": "1726/return-of-the-obra-dinn",
+          "released": "2018-10-18",
+          "mcSlug": "return-of-the-obra-dinn",
+          "steamAppId": 653530,
+          "trailer": {
+            "id": "ILolesm8kFY",
+            "title": "Return of the Obra Dinn - Available Now",
+            "channel": "Lucas Pope"
+          }
+        },
+        {
+          "name": "Selaco",
+          "team": "Altered Orbit Studios",
+          "publisher": "Self-published",
+          "released": "2024-05-31",
+          "mcSlug": null,
+          "steamAppId": 1592280,
+          "trailer": {
+            "id": "bFI1QSd4T2g",
+            "title": "Selaco - Launch Trailer (Early Access)",
+            "channel": "Selaco"
+          }
+        },
+        {
+          "name": "Shady Knight",
+          "team": "Alexey 'cptnsigh'",
+          "publisher": "Self-published",
+          "teamNote": "Solo developer",
+          "ocPath": "17565/shady-knight",
+          "released": "2024-10-09",
+          "mcSlug": "shady-knight",
+          "steamAppId": 1155650,
+          "trailer": {
+            "id": "sCsEUFz7KX0",
+            "title": "Shady Knight – Release Date Trailer",
+            "channel": "Alexey cptnsigh"
+          }
+        },
+        {
+          "name": "The Stanley Parable",
+          "team": "Galactic Cafe",
+          "publisher": "Self-published",
+          "mc": 88,
+          "mcReviews": 47,
+          "released": "2013-10-17",
+          "mcSlug": "the-stanley-parable",
+          "steamAppId": 221910,
+          "trailer": {
+            "id": "fBtX0S2J32Y",
+            "title": "The Stanley Parable Launch Trailer",
+            "channel": "stanleyparable"
+          }
+        }
+      ]
     }
   ]
 }
