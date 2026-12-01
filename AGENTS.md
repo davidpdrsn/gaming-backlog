@@ -8,7 +8,7 @@ https://games.tailbfde08.ts.net/. It has two pages:
 - Inspiration (`site/inspiration.html`): the best indie games of 2026, from
   research done on 26 Nov 2026. Each card can be added to the list.
 
-Everything lives in SQLite at `~/.local/share/tailnet-sites/games/games.db`,
+Everything lives in SQLite at `~/.local/share/games/games.db`,
 next to the images in `img/` and the lookup cache in `cache/`. `GAMES_DATA`
 moves that directory. `scripts/db.py` has the schema.
 The site changes list states and removes games through the API in
@@ -80,10 +80,10 @@ game, and `set` changes any field.
 ## Running it
 
 - `flake.nix` builds the site as a package. Its program runs `scripts/serve.py`
-  on `$PORT`. David's config runs it as the tailnet site `games` on butbox,
-  in `~/config/nix/home/tailnet-sites.nix`, from
-  `~/.local/share/tailnet-sites/games`. A change to the site goes live once
-  it is pushed, the config's flake input is updated and butbox is switched.
+  on `$PORT`. It runs on butbox as the tailnet site `games`, from
+  `~/.local/share/games`, where `app` links to a build of this repo. A change
+  to the site goes live once it is pushed and this runs in that directory:
+  `nix build github:davidpdrsn/gaming-backlog --refresh --out-link app && ax site publish games --command ./app/bin/gaming-backlog`
 - `python3 scripts/games.py` in this checkout uses the same data directory as
   the site, so it changes what the site shows.
 - `python3 scripts/games.py seed` loads `data/inspiration.json` into the

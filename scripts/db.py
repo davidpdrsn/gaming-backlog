@@ -21,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # The database, the downloaded images and the lookup cache. The site runs as
 # the tailnet site "games", from this directory, and games.py in a checkout
 # uses the same one.
-DATA_DIR = pathlib.Path(os.environ.get("GAMES_DATA") or pathlib.Path.home() / ".local/share/tailnet-sites/games")
+DATA_DIR = pathlib.Path(os.environ.get("GAMES_DATA") or pathlib.Path.home() / ".local/share/games")
 DB_PATH = DATA_DIR / "games.db"
 IMG_DIR = DATA_DIR / "img"
 

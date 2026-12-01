@@ -8,7 +8,7 @@
     forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
   in {
     # Runs scripts/serve.py on $PORT, with the data in $GAMES_DATA or
-    # ~/.local/share/tailnet-sites/games.
+    # ~/.local/share/games.
     packages = forAllSystems (pkgs: {
       default = pkgs.stdenvNoCC.mkDerivation {
         pname = "gaming-backlog";
