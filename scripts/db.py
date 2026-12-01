@@ -77,7 +77,8 @@ CREATE TABLE IF NOT EXISTS inspiration (
   blurb TEXT,
   caveat TEXT,
   pick INTEGER NOT NULL DEFAULT 0,
-  tga TEXT NOT NULL DEFAULT '[]'
+  tga TEXT NOT NULL DEFAULT '[]',
+  added TEXT
 );
 CREATE TABLE IF NOT EXISTS not_interested (
   game_id INTEGER PRIMARY KEY REFERENCES games(id) ON DELETE CASCADE,
@@ -98,10 +99,14 @@ PRICES = f"""CREATE TABLE IF NOT EXISTS prices (
 );
 """
 
-# Columns added to `games` after the first databases were made.
+# Columns added after the first databases were made, by table.
 # eshop_nsuid is the Nintendo eShop id the price API takes, and eshop_url the
-# game's page on nintendo.com, which the id alone doesn't give.
-ADDED_COLUMNS = {"ps_product": "TEXT", "eshop_nsuid": "TEXT", "eshop_url": "TEXT"}
+# game's page on nintendo.com, which the id alone doesn't give. `added` is the
+# date a game joined the inspiration set, which the page sorts by.
+ADDED_COLUMNS = {
+    "games": {"ps_product": "TEXT", "eshop_nsuid": "TEXT", "eshop_url": "TEXT"},
+    "inspiration": {"added": "TEXT"},
+}
 
 
 class NotFound(Exception):
@@ -115,10 +120,11 @@ def connect():
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA journal_mode = WAL")
     conn.executescript(SCHEMA + PRICES)
-    have = {r["name"] for r in conn.execute("PRAGMA table_info(games)")}
-    for name, kind in ADDED_COLUMNS.items():
-        if name not in have:
-            conn.execute(f"ALTER TABLE games ADD COLUMN {name} {kind}")
+    for table, columns in ADDED_COLUMNS.items():
+        have = {r["name"] for r in conn.execute(f"PRAGMA table_info({table})")}
+        for name, kind in columns.items():
+            if name not in have:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {kind}")
     migrate_prices(conn)
     return conn
 
@@ -215,7 +221,7 @@ def snapshot(conn):
         """SELECT g.*,
                   l.state AS l_state, l.added_at AS l_added_at, l.state_at AS l_state_at,
                   i.section_id AS i_section, i.position AS i_position, i.blurb AS i_blurb,
-                  i.caveat AS i_caveat, i.pick AS i_pick, i.tga AS i_tga,
+                  i.caveat AS i_caveat, i.pick AS i_pick, i.tga AS i_tga, i.added AS i_added,
                   n.game_id IS NOT NULL AS n_not_interested
            FROM games g
            LEFT JOIN list_entries l ON l.game_id = g.id
