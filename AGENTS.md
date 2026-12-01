@@ -3,15 +3,18 @@
 A list of games David wants to play, served from butbox to his tailnet at
 https://games.tailbfde08.ts.net/. It has two pages:
 
-- My games (`site/index.html`): the games on his list, grouped by state. The
+- Backlog (`site/index.html`): the games on his list, grouped by state. The
   states are backlog, next, playing, played and dropped.
-- Inspiration (`site/inspiration.html`): the best indie games of 2026, from
-  research done on 26 Nov 2026, and in its last section the to-play list from
-  David's old Google Sheet "Games". Each card can be added to the list, which
-  moves it to My games until it leaves the list again, or marked "Not
-  interested", which hides it until he undoes it. A game
-  whose Metacritic page misses its ports, such as Red Dead Redemption, lists
-  its `platforms` in `data/inspiration.json`.
+- Inspiration (`site/inspiration.html`): one list of games to consider, the
+  most recently added first. The sections of `data/inspiration.json` are the
+  batches they came in: the best indie games of 2026 from research done on
+  26 Nov 2026, and the to-play list from David's old Google Sheet "Games",
+  added 1 Dec 2026. Each section's `added` date orders the list, and the
+  sections are also its filter chips. Each card can be added to the list, which
+  moves it to Backlog until it leaves the list again, or marked "Not
+  interested", which hides it until he undoes it. A game whose Metacritic page
+  misses its ports, such as Red Dead Redemption, lists its `platforms` in
+  `data/inspiration.json`.
 
 Everything lives in SQLite at `~/.local/share/games/games.db`,
 next to the images in `img/` and the lookup cache in `cache/`. `GAMES_DATA`

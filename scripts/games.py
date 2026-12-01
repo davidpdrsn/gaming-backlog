@@ -638,10 +638,10 @@ def cmd_seed(args):
                 fields["summary"] = g["summary"]
             gid = upsert_game(conn, fields)
             conn.execute(
-                """INSERT OR REPLACE INTO inspiration (game_id, section_id, position, blurb, caveat, pick, tga)
-                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                """INSERT OR REPLACE INTO inspiration (game_id, section_id, position, blurb, caveat, pick, tga, added)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
                 (gid, section["id"], game_position, g.get("blurb"), g.get("caveat"),
-                 int(bool(g.get("pick"))), json.dumps(g.get("tga", []))),
+                 int(bool(g.get("pick"))), json.dumps(g.get("tga", [])), g.get("added") or section["added"]),
             )
             log(f"{g['name']}: {', '.join(fields['platforms']) or 'no platforms'}")
     conn.commit()

@@ -5,6 +5,7 @@
       "id": "consensus",
       "title": "The consensus picks",
       "intro": "Well reviewed by many critics. Every Best Independent Game nominee at The Game Awards 2026 is in this group.",
+      "added": "2026-11-26",
       "games": [
         {
           "name": "Mina the Hollower",
@@ -432,6 +433,7 @@
       "id": "small-sample",
       "title": "High scores from fewer reviewers",
       "intro": "These scored high, but each has only about 3 to 13 critic reviews, so the numbers are less reliable.",
+      "added": "2026-11-26",
       "games": [
         {
           "name": "Mythmatch",
@@ -663,6 +665,7 @@
       "id": "caveats",
       "title": "Left out of the list, and why",
       "intro": "These show up near the top of the 2026 charts, but they didn't first come out as full games this year.",
+      "added": "2026-11-26",
       "games": [
         {
           "name": "Sektori",
@@ -758,6 +761,7 @@
       "id": "spreadsheet",
       "title": "From my old spreadsheet",
       "intro": "The games on the to-play list I kept in a Google Sheet before this site. They're older and not all indie, so the 2026 rules above don't apply.",
+      "added": "2026-12-01",
       "games": [
         {
           "name": "1000xRESIST",

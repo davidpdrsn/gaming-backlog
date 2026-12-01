@@ -94,7 +94,7 @@ function toast(message, undo) {
   toastTimer = setTimeout(() => t.classList.remove("show"), undo ? 5000 : 2200);
 }
 
-// My games
+// Backlog
 
 function mine(state) {
   return data.games
@@ -216,9 +216,9 @@ function refreshDetails() {
 
 // Inspiration
 
-const filters = { section: "all", tgaOnly: false, showHidden: false, query: "", sort: "curated" };
+const filters = { section: "all", tgaOnly: false, showHidden: false, query: "", sort: "added" };
 
-// A game on my list shows under My games instead, so adding a game moves it
+// A game on my list shows under Backlog instead, so adding a game moves it
 // there, and taking it off the list brings it back here.
 function inspirationGames() {
   const sectionOrder = Object.fromEntries(data.sections.map((s, i) => [s.id, i]));
@@ -235,17 +235,15 @@ function renderInspiration() {
   showHidden.hidden = !hidden && !filters.showHidden;
   showHidden.textContent = `Not interested (${hidden})`;
   const visible = sortGames(games.filter(matches));
-  const main = $("#sections");
-  main.replaceChildren();
-  if (filters.sort === "curated") {
-    for (const section of data.sections) {
-      const list = visible.filter((g) => g.inspiration.section === section.id);
-      if (list.length) main.append(renderSection(section, list));
-    }
-  } else {
-    main.append(renderSection({ id: "results", title: "Results", intro: sortLabel() }, visible));
+  const grid = el("div", { class: "grid" });
+  for (const g of visible) {
+    const card = renderCard(g, listActions(g));
+    if (g.notInterested) card.classList.add("card-not-interested");
+    if (g.inspiration.pick) card.querySelector(".card-media").append(el("span", { class: "ribbon" }, "Start here"));
+    grid.append(card);
   }
-  if (!visible.length) main.append(el("p", { class: "empty" }, "No games match. Try another search or filter."));
+  $("#games").replaceChildren(grid);
+  if (!visible.length) $("#games").append(el("p", { class: "empty" }, "No games match. Try another search or filter."));
 }
 
 const COUNT_WORDS = ["none", "one", "two", "three", "four"];
@@ -267,21 +265,6 @@ function renderPicks(games) {
   );
 }
 
-function renderSection(section, list) {
-  const sec = el("section", { class: `section section-${section.id}` });
-  sec.append(sectionHead(section.title, list.length, section.id));
-  if (section.intro) sec.append(el("p", { class: "section-intro" }, section.intro));
-  const grid = el("div", { class: "grid" });
-  for (const g of list) {
-    const card = renderCard(g, listActions(g));
-    if (g.notInterested) card.classList.add("card-not-interested");
-    if (g.inspiration.pick) card.querySelector(".card-media").append(el("span", { class: "ribbon" }, "Start here"));
-    grid.append(card);
-  }
-  sec.append(grid);
-  return sec;
-}
-
 function matches(g) {
   if (g.notInterested !== filters.showHidden) return false;
   if (filters.section !== "all" && g.inspiration.section !== filters.section) return false;
@@ -300,7 +283,8 @@ function sortGames(list) {
   const best = (g) => Math.max(g.mc ?? 0, g.oc ?? 0);
   const reviews = (g) => (g.mcReviews ?? 0) + (g.ocReviews ?? 0);
   const by = {
-    curated: (a, b) => a.order - b.order,
+    // The newest batch first, each batch in the order it was curated in.
+    added: (a, b) => b.inspiration.added.localeCompare(a.inspiration.added) || a.order - b.order,
     score: (a, b) => best(b) - best(a) || reviews(b) - reviews(a),
     reviews: (a, b) => reviews(b) - reviews(a),
     newest: (a, b) => b.released.localeCompare(a.released),
@@ -308,16 +292,6 @@ function sortGames(list) {
     name: (a, b) => a.name.localeCompare(b.name),
   }[filters.sort];
   return [...list].sort(by);
-}
-
-function sortLabel() {
-  return {
-    score: "Sorted by the higher of the Metacritic and OpenCritic scores.",
-    reviews: "Sorted by the number of critic reviews on both sites.",
-    newest: "Newest releases first.",
-    oldest: "Oldest releases first.",
-    name: "Sorted by name.",
-  }[filters.sort];
 }
 
 function bindInspirationControls() {
