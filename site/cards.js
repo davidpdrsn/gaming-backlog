@@ -44,7 +44,10 @@ export function renderCard(g, actions) {
   body.append(title);
 
   const meta = el("p", { class: "meta" });
-  if (g.released) meta.append(el("span", {}, formatDate(g.released, { year: "numeric" })));
+  if (g.released) {
+    const date = formatDate(g.released, { year: "numeric" });
+    meta.append(upcoming(g) ? el("span", { class: "upcoming" }, `Out ${date}`) : el("span", {}, date));
+  }
   const genres = g.genres.filter((x) => x !== "Indie" && x !== "Early Access").slice(0, 3);
   if (genres.length) meta.append(el("span", {}, genres.join(", ")));
   body.append(meta);
@@ -75,8 +78,22 @@ export function trailerButton(g) {
   return play;
 }
 
+// The studio and the publisher, or only the studio when it publishes itself.
 export function byline(g) {
-  return [g.team, g.publisher].filter(Boolean).join(" · ");
+  return [g.team, g.publisher !== g.team && g.publisher].filter(Boolean).join(" · ");
+}
+
+// Whether the game comes out after today.
+function upcoming(g) {
+  return Boolean(g.released) && g.released.slice(0, 10) > new Date().toLocaleDateString("sv-SE");
+}
+
+// "Out 11 Dec" for a game that isn't out yet, with the year when it isn't this
+// one, or null for a game that is out.
+export function releaseTag(g) {
+  if (!upcoming(g)) return null;
+  const sameYear = g.released.slice(0, 4) === String(new Date().getFullYear());
+  return el("span", { class: "release-tag" }, `Out ${formatDate(g.released, sameYear ? {} : { year: "numeric" })}`);
 }
 
 export function renderPlatforms(g) {

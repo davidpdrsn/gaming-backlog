@@ -7,6 +7,7 @@ import {
   openDialog,
   renderCard,
   renderPlatforms,
+  releaseTag,
   renderSaleTags,
   scoreText,
   STATES,
@@ -151,6 +152,8 @@ function heroCard(g) {
     el("p", { class: "by" }, [byline(g), scoreText(g)].filter(Boolean).join(" · ")),
     renderPlatforms(g),
   );
+  const release = releaseTag(g);
+  if (release) body.append(release);
   const tags = renderSaleTags(g);
   if (tags) body.append(tags);
   const actions = el("div", { class: "hero-actions" });
@@ -173,6 +176,8 @@ function row(g) {
   const text = el("div", { class: "row-text" });
   const meta = el("div", { class: "row-meta" });
   if (scoreText(g)) meta.append(el("span", { class: "row-score" }, scoreText(g)));
+  const release = releaseTag(g);
+  if (release) meta.append(release);
   meta.append(renderPlatforms(g));
   const tags = renderSaleTags(g);
   if (tags) meta.append(tags);
