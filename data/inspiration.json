@@ -1169,6 +1169,123 @@
           }
         }
       ]
+    },
+    {
+      "id": "news",
+      "title": "From gaming sites",
+      "intro": "Popular, well reviewed indie games found on gaming sites such as IGN and Kotaku. A search runs twice a week and adds new ones.",
+      "added": "2026-12-09",
+      "games": [
+        {
+          "name": "Silver Pines",
+          "team": "Wych Elm",
+          "publisher": "Team17",
+          "teamNote": "Wych Elm Games, published by Team17",
+          "mc": 83,
+          "mcReviews": 30,
+          "oc": 83,
+          "ocReviews": 90,
+          "ocRecommend": 92,
+          "ocPath": "21402/silver-pines",
+          "released": "2026-10-08",
+          "why": "A Twin Peaks-flavoured survival horror metroidvania that GamesRadar+ called compelling, atmospheric and brilliant (4.5/5). The Guardian gave it 4/5, and 92% of 90 critics on OpenCritic recommend it.",
+          "mcSlug": "silver-pines",
+          "steamAppId": 2333000,
+          "trailer": {
+            "id": "INvwzryTXAw",
+            "title": "Silver Pines | Launch Trailer",
+            "channel": "Team17"
+          },
+          "added": "2026-12-09"
+        },
+        {
+          "name": "Tenebris Somnia",
+          "team": "Saibot Studios",
+          "publisher": "New Blood Interactive",
+          "teamNote": "Argentine studio of filmmaker Andrés Borghi, published by New Blood",
+          "mc": 78,
+          "mcReviews": 20,
+          "oc": 85,
+          "ocReviews": 46,
+          "ocRecommend": 85,
+          "ocPath": "21553/tenebris-somnia",
+          "released": "2026-10-16",
+          "why": "A retro pixel-art survival horror adventure with live-action cutscenes. It scores 85 on OpenCritic from 46 reviews, and PSX Extreme called it one of the best horror games of the year.",
+          "mcSlug": "tenebris-somnia",
+          "steamAppId": 2121510,
+          "trailer": {
+            "id": "vvZJ2mffnU4",
+            "title": "Tenebris Somnia - Launch Trailer",
+            "channel": "New Blood Interactive"
+          },
+          "added": "2026-12-09"
+        },
+        {
+          "name": "TANUKI: Pon's Summer",
+          "team": "Denkiworks",
+          "publisher": "Critical Reflex",
+          "teamNote": "Denkiworks, published by Critical Reflex",
+          "mc": 77,
+          "mcReviews": 7,
+          "oc": 81,
+          "ocReviews": 37,
+          "ocRecommend": 81,
+          "ocPath": "21702/tanuki-pons-summer",
+          "released": "2026-11-10",
+          "why": "A cosy summer of BMX deliveries on a Japanese island that Push Square called \"a delight, and a finely crafted delight at that\". IGN, Nintendo Life and the Guardian reviewed it too.",
+          "mcSlug": "tanuki-pons-summer",
+          "steamAppId": 3218570,
+          "trailer": {
+            "id": "FAXCeRbTbL8",
+            "title": "TANUKI: Pon’s Summer - Official Launch Trailer",
+            "channel": "IGN"
+          },
+          "added": "2026-12-09"
+        },
+        {
+          "name": "Waltz and Jam",
+          "team": "Flyway Games, Inc.",
+          "teamNote": "Flyway Games, published by Krafton",
+          "mc": 85,
+          "mcReviews": 9,
+          "oc": 85,
+          "ocReviews": 13,
+          "ocRecommend": 85,
+          "ocPath": "21843/waltz-and-jam",
+          "released": "2026-12-03",
+          "why": "A Link to the Past-style adventure through the afterlife, out 3 December, with 85 on both OpenCritic and Metacritic. Gamer Social Club called it a delightful surprise to close out the year.",
+          "mcSlug": "waltz-and-jam",
+          "steamAppId": 2686570,
+          "trailer": {
+            "id": "m8Jsi2KfRbI",
+            "title": "[Waltz and Jam] Official Launch Trailer | Play Now! 👻🐶",
+            "channel": "Flyway Games"
+          },
+          "added": "2026-12-09"
+        },
+        {
+          "name": "Woodo",
+          "team": "Tiny Monks Tales",
+          "publisher": "Daedalic Entertainment",
+          "teamNote": "Tiny Monks Tales, published by Daedalic",
+          "mc": 81,
+          "mcReviews": 8,
+          "oc": 81,
+          "ocReviews": 27,
+          "ocRecommend": 73,
+          "ocPath": "21349/woodo",
+          "released": "2026-09-16",
+          "why": "A cozy diorama puzzle game about assembling wooden scenes. Nintendo Life gave it 8/10, Polygon reviewed it and PC Gamer praised it as straightforward fun.",
+          "mcSlug": "woodo",
+          "steamAppId": 2572040,
+          "trailer": {
+            "id": "3KOKEmudkfU",
+            "title": "Woodo | Launch Trailer",
+            "channel": "Daedalic Entertainment"
+          },
+          "added": "2026-12-09"
+        }
+      ]
     }
   ]
 }
