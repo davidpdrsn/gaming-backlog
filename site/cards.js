@@ -60,6 +60,7 @@ export function renderCard(g, actions) {
     body.append(badges);
   }
   if (insp?.caveat) body.append(el("p", { class: "caveat" }, insp.caveat));
+  if (insp?.why) body.append(el("p", { class: "why" }, insp.why));
   if (g.summary) body.append(el("p", { class: "summary" }, g.summary));
   if (g.images.screenshots.length) body.append(renderShots(g));
   body.append(renderLinks(g));

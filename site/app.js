@@ -4,6 +4,7 @@ import {
   bindDialogs,
   byline,
   el,
+  formatDate,
   openDialog,
   renderCard,
   renderPlatforms,
@@ -234,6 +235,8 @@ function inspirationGames() {
 
 function renderInspiration() {
   const games = inspirationGames();
+  const newest = data.games.map((g) => g.inspiration?.added).filter(Boolean).sort().at(-1);
+  $("#asof").textContent = newest ? `Last updated ${formatDate(newest, { year: "numeric" })}` : "";
   renderPicks(games.filter((g) => !g.notInterested));
   const hidden = games.filter((g) => g.notInterested).length;
   const showHidden = $("#show-hidden");

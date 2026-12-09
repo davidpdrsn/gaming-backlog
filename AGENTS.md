@@ -8,9 +8,11 @@ https://games.tailbfde08.ts.net/. It has two pages:
 - Inspiration (`site/inspiration.html`): one list of games to consider, the
   most recently added first. The sections of `data/inspiration.json` are the
   batches they came in: the best indie games of 2026 from research done on
-  26 Nov 2026, and the to-play list from David's old Google Sheet "Games",
-  added 1 Dec 2026. Each section's `added` date orders the list, and the
-  sections are also its filter chips. Each card can be added to the list, which
+  26 Nov 2026, the to-play list from David's old Google Sheet "Games",
+  added 1 Dec 2026, and "From gaming sites", which the suggestion search below
+  adds to twice a week. Each section's `added` date orders the list, or a
+  game's own `added` date when it has one, and the sections are also its
+  filter chips, which `site/inspiration.html` lists. Each card can be added to the list, which
   moves it to Backlog until it leaves the list again, or marked "Not
   interested", which hides it until he undoes it. A game whose Metacritic page
   misses its ports, such as Red Dead Redemption, lists its `platforms` in
@@ -68,6 +70,45 @@ When David names a game he wants to play or was recommended:
 
 A game that isn't on Steam gets YouTube thumbnails for images. You can set
 `images` by hand, as `data/inspiration.json` does for Orbitals.
+
+## Suggestions
+
+Twice a week a search adds popular, well reviewed indie games to the
+inspiration page. Watch 41 on butbox messages the chat "Gaming backlog" (642
+on butbox) every 3.5 days, and that chat starts an agent that does this:
+
+1. Read what gaming sites praise lately: IGN, Kotaku, This Week in Videogames
+   (thisweekinvideogames.com), Rock Paper Shotgun, PC Gamer, Eurogamer,
+   GameSpot, Polygon and Nintendo Life. Their reviews, best-of lists, "games
+   you missed" pieces and indie roundups are where to look. Use `curl` for
+   pages and RSS feeds that answer it, and the browser for those that don't.
+   Then check what OpenCritic (https://opencritic.com/browse/all/last90) and
+   Metacritic (new releases) rate highest.
+2. Pick the games that fit all of these:
+   - Indie: a small studio or solo developer. Indie publishers such as
+     Annapurna, Devolver, Raw Fury, Panic and Team17 count, big studios don't.
+   - Well reviewed: an OpenCritic or Metacritic score of 80 or more from at
+     least about 10 reviews, or Very Positive or better on Steam from
+     thousands of players when critics didn't review it much.
+   - Popular: several sites cover it, or many players review it on Steam.
+   - Out now, and on PC, Mac, PS5 or Switch 2 (PS4 and Switch count).
+   - Not already on the list or the inspiration page, and not marked "Not
+     interested". `suggest` refuses games that are already there.
+   Add at most five a run, the best first. Adding none is fine when nothing
+   new fits.
+3. For each game, look up its OpenCritic score in the browser, then run
+   `python3 scripts/games.py suggest "Name" --dry-run --why "..."` with the
+   OpenCritic options, and check what it found as in "Adding a game" step 2:
+   the right game on Metacritic and Steam, and an official trailer. Fix a
+   wrong match with `--mc`, `--steam`, `--no-steam` or `--trailer`, then run
+   it without `--dry-run`. `--why` is one or two sentences on why it's
+   suggested, such as "IGN gave it 9/10 and Kotaku called it the best
+   metroidvania of the year." `--team-note` takes a line about the studio.
+4. `suggest` writes `data/inspiration.json`. Commit it with `but` and land it
+   with `but merge`. The site shows the new games at once, since `suggest` also
+   writes the database.
+5. End with the games you added, each with its studio, scores, platforms and
+   why, or say that nothing new fit.
 
 ## Sales
 

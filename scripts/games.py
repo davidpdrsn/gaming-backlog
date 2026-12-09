@@ -13,6 +13,11 @@
   games.py show SLUG
   games.py seed
       Load data/inspiration.json into the database. Leaves my list alone.
+  games.py suggest NAME --why TEXT [--team-note TEXT] [--oc N --oc-reviews N --oc-recommend N --oc-path PATH]
+                   [--mc SLUG] [--steam ID | --no-steam] [--trailer YOUTUBE_ID] [--dry-run]
+      Look the game up like add does and put it in the inspiration set, in the
+      "From gaming sites" section of data/inspiration.json and the database.
+      Refuses a game that's already on the list or in the set.
   games.py prices [--notify]
       Check the Steam, PlayStation Store and Nintendo eShop prices of the games
       in backlog and next, and print the sales that started since the last
@@ -494,16 +499,36 @@ def agent_watch():
     return str(path)
 
 
+def find_mc(args):
+    """The Metacritic product for `add` and `suggest`: the --mc slug, or the
+    search hit with the same name, or the first hit. None when there are none."""
+    if args.mc:
+        return mc_product(args.mc)
+    hits = mc_search(args.name)
+    log("metacritic candidates:", ", ".join(f"{h['title']} ({h['slug']}, {h.get('premiereYear')})" for h in hits[:5]) or "none")
+    exact = [h for h in hits if norm(h["title"]) == norm(args.name)]
+    return mc_product((exact or hits)[0]["slug"]) if hits else None
+
+
+def look_up(args, mc, name):
+    """Steam, the trailer, the studio and the publisher, as `add` and `suggest`
+    take them from their options and the stores."""
+    app_id = None if args.no_steam else args.steam or steam_search(name)
+    steam = steam_details(app_id) if app_id else None
+    trailer = youtube_info(args.trailer) if args.trailer else find_trailer(name)
+    if args.trailer and not trailer:
+        sys.exit(f"YouTube video {args.trailer} doesn't exist or can't be embedded")
+    team = mc_companies(mc, "Developer") if mc else None
+    publisher = mc_companies(mc, "Publisher") if mc else None
+    if steam:
+        team = team or " & ".join(steam.get("developers", [])) or None
+        publisher = publisher or " & ".join(steam.get("publishers", [])) or None
+    return app_id, steam, trailer, team, publisher if publisher != team else None
+
+
 def cmd_add(args):
     conn = db.connect()
-
-    if args.mc:
-        mc = mc_product(args.mc)
-    else:
-        hits = mc_search(args.name)
-        log("metacritic candidates:", ", ".join(f"{h['title']} ({h['slug']}, {h.get('premiereYear')})" for h in hits[:5]) or "none")
-        exact = [h for h in hits if norm(h["title"]) == norm(args.name)]
-        mc = mc_product((exact or hits)[0]["slug"]) if hits else None
+    mc = find_mc(args)
     name = mc["title"] if mc else args.name
     slug = slugify(name)
 
@@ -513,26 +538,16 @@ def cmd_add(args):
         print(json.dumps(show(conn, slug), indent=2, ensure_ascii=False))
         return
 
-    app_id = None if args.no_steam else args.steam or steam_search(name)
-    steam = steam_details(app_id) if app_id else None
-    trailer = youtube_info(args.trailer) if args.trailer else find_trailer(name)
-    if args.trailer and not trailer:
-        sys.exit(f"YouTube video {args.trailer} doesn't exist or can't be embedded")
-
+    app_id, steam, trailer, team, publisher = look_up(args, mc, name)
     score = (mc or {}).get("criticScoreSummary") or {}
     header = None
     if not steam and trailer:
         header = f"https://i.ytimg.com/vi/{trailer['id']}/maxresdefault.jpg"
-    team = mc_companies(mc, "Developer") if mc else None
-    publisher = mc_companies(mc, "Publisher") if mc else None
-    if steam:
-        team = team or " & ".join(steam.get("developers", [])) or None
-        publisher = publisher or " & ".join(steam.get("publishers", [])) or None
     fields = {
         "slug": slug,
         "name": name,
         "team": team,
-        "publisher": publisher if publisher != team else None,
+        "publisher": publisher,
         "released": (mc or {}).get("releaseDate"),
         "summary": (mc or {}).get("description"),
         "genres": [g["name"] for g in (mc or {}).get("genres", [])],
@@ -597,54 +612,132 @@ def cmd_show(args):
     print(json.dumps(show(conn, args.slug), indent=2, ensure_ascii=False))
 
 
+INSPIRATION = db.ROOT / "data/inspiration.json"
+
+
 def cmd_seed(args):
     conn = db.connect()
-    source = json.loads((db.ROOT / "data/inspiration.json").read_text())
+    source = json.loads(INSPIRATION.read_text())
     for position, section in enumerate(source["sections"]):
-        conn.execute(
-            "INSERT OR REPLACE INTO inspiration_sections (id, position, title, intro) VALUES (?, ?, ?, ?)",
-            (section["id"], position, section["title"], section["intro"]),
-        )
+        seed_section(conn, position, section)
         for game_position, g in enumerate(section["games"]):
-            slug = slugify(g["name"])
-            steam = steam_details(g["steamAppId"]) if g["steamAppId"] else None
-            mc = cached(f"mc-{g['mcSlug']}", lambda: mc_product(g["mcSlug"])) if g.get("mcSlug") else None
-            images = g.get("images") or {}
-            fields = {
-                "slug": slug,
-                "name": g["name"],
-                "team": g["team"],
-                "publisher": g["publisher"] if g["publisher"] not in (g["team"], "Self-published") else None,
-                "team_note": g.get("teamNote"),
-                "released": g["released"],
-                "summary": g.get("blurb"),
-                "genres": [],
-                # A game whose Metacritic page misses its ports lists its platforms.
-                "platforms": g.get("platforms") or platforms_of(mc, steam),
-                "mc": g.get("mc"),
-                "mc_reviews": g.get("mcReviews"),
-                "mc_slug": g.get("mcSlug"),
-                "oc": g.get("oc"),
-                "oc_reviews": g.get("ocReviews"),
-                "oc_recommend": g.get("ocRecommend"),
-                "oc_path": g.get("ocPath"),
-                "steam_app_id": g["steamAppId"],
-                "website": None,
-                "trailer": g["trailer"],
-                **{k: v for k, v in steam_fields(steam).items() if v},
-                "images": save_images(slug, steam, images.get("header"), images.get("screenshots", [])),
-            }
-            if g.get("summary"):
-                fields["summary"] = g["summary"]
-            gid = upsert_game(conn, fields)
-            conn.execute(
-                """INSERT OR REPLACE INTO inspiration (game_id, section_id, position, blurb, caveat, pick, tga, added)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-                (gid, section["id"], game_position, g.get("blurb"), g.get("caveat"),
-                 int(bool(g.get("pick"))), json.dumps(g.get("tga", [])), g.get("added") or section["added"]),
-            )
-            log(f"{g['name']}: {', '.join(fields['platforms']) or 'no platforms'}")
+            seed_game(conn, section, game_position, g)
     conn.commit()
+
+
+def seed_section(conn, position, section):
+    conn.execute(
+        "INSERT OR REPLACE INTO inspiration_sections (id, position, title, intro) VALUES (?, ?, ?, ?)",
+        (section["id"], position, section["title"], section["intro"]),
+    )
+
+
+def seed_game(conn, section, game_position, g):
+    slug = slugify(g["name"])
+    steam = steam_details(g["steamAppId"]) if g.get("steamAppId") else None
+    mc = cached(f"mc-{g['mcSlug']}", lambda: mc_product(g["mcSlug"])) if g.get("mcSlug") else None
+    images = g.get("images") or {}
+    team, publisher = g.get("team"), g.get("publisher")
+    fields = {
+        "slug": slug,
+        "name": g["name"],
+        "team": team,
+        "publisher": publisher if publisher not in (team, "Self-published") else None,
+        "team_note": g.get("teamNote"),
+        "released": g.get("released"),
+        "summary": g.get("blurb"),
+        "genres": [],
+        # A game whose Metacritic page misses its ports lists its platforms.
+        "platforms": g.get("platforms") or platforms_of(mc, steam),
+        "mc": g.get("mc"),
+        "mc_reviews": g.get("mcReviews"),
+        "mc_slug": g.get("mcSlug"),
+        "oc": g.get("oc"),
+        "oc_reviews": g.get("ocReviews"),
+        "oc_recommend": g.get("ocRecommend"),
+        "oc_path": g.get("ocPath"),
+        "steam_app_id": g.get("steamAppId"),
+        "website": None,
+        "trailer": g.get("trailer"),
+        **{k: v for k, v in steam_fields(steam).items() if v},
+        "images": save_images(slug, steam, images.get("header"), images.get("screenshots", [])),
+    }
+    if g.get("summary"):
+        fields["summary"] = g["summary"]
+    gid = upsert_game(conn, fields)
+    conn.execute(
+        """INSERT OR REPLACE INTO inspiration (game_id, section_id, position, blurb, caveat, pick, tga, added, why)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        (gid, section["id"], game_position, g.get("blurb"), g.get("caveat"),
+         int(bool(g.get("pick"))), json.dumps(g.get("tga", [])), g.get("added") or section["added"], g.get("why")),
+    )
+    log(f"{g['name']}: {', '.join(fields['platforms']) or 'no platforms'}")
+
+
+# The section `suggest` adds to. Each game in it has its own `added` date.
+NEWS_SECTION = {
+    "id": "news",
+    "title": "From gaming sites",
+    "intro": "Popular, well reviewed indie games found on gaming sites such as IGN and Kotaku. A search runs twice a week and adds new ones.",
+    "added": None,
+    "games": [],
+}
+
+
+def cmd_suggest(args):
+    """Add a game to the inspiration set: to the news section of
+    data/inspiration.json, which stays the source of truth, and to the database."""
+    conn = db.connect()
+    source = json.loads(INSPIRATION.read_text())
+    known = {slugify(g["name"]) for s in source["sections"] for g in s["games"]}
+    known |= {r["slug"] for r in conn.execute("SELECT slug FROM games")}
+
+    mc = find_mc(args)
+    name = mc["title"] if mc else args.name
+    if slugify(name) in known:
+        sys.exit(f"{name} is already on the list or in the inspiration set")
+    app_id, steam, trailer, team, publisher = look_up(args, mc, name)
+    score = (mc or {}).get("criticScoreSummary") or {}
+    entry = {
+        "name": name,
+        "team": team,
+        "publisher": publisher,
+        "teamNote": args.team_note,
+        "mc": score.get("score"),
+        "mcReviews": score.get("reviewCount") or None,
+        "oc": args.oc,
+        "ocReviews": args.oc_reviews,
+        "ocRecommend": args.oc_recommend,
+        "ocPath": args.oc_path,
+        "released": (mc or {}).get("releaseDate"),
+        "why": args.why,
+        "mcSlug": (mc or {}).get("slug"),
+        "steamAppId": app_id,
+        "trailer": trailer,
+        "added": datetime.date.today().isoformat(),
+    }
+    if not steam:
+        # The card shows Steam's description, so without Steam it needs one.
+        entry["summary"] = (mc or {}).get("description")
+        if trailer:
+            entry["images"] = {"header": f"https://i.ytimg.com/vi/{trailer['id']}/maxresdefault.jpg"}
+    entry = {k: v for k, v in entry.items() if v is not None}
+    if args.dry_run:
+        print(json.dumps(entry, indent=2, ensure_ascii=False))
+        return
+
+    sections = source["sections"]
+    section = next((s for s in sections if s["id"] == NEWS_SECTION["id"]), None)
+    if section is None:
+        section = {**NEWS_SECTION, "added": entry["added"], "games": []}
+        sections.append(section)
+    section["games"].append(entry)
+    INSPIRATION.write_text(json.dumps(source, indent=2, ensure_ascii=False) + "\n")
+
+    seed_section(conn, sections.index(section), section)
+    seed_game(conn, section, len(section["games"]) - 1, entry)
+    conn.commit()
+    print(json.dumps(show(conn, slugify(name)), indent=2, ensure_ascii=False))
 
 
 def main():
@@ -672,6 +765,22 @@ def main():
         p.set_defaults(fn=fn)
 
     sub.add_parser("seed").set_defaults(fn=cmd_seed)
+
+    suggest = sub.add_parser("suggest")
+    suggest.add_argument("name")
+    suggest.add_argument("--why", required=True, help="one or two sentences on why it's suggested, such as which sites praised it")
+    suggest.add_argument("--team-note", help='a short line about the studio, such as "Solo developer"')
+    suggest.add_argument("--oc", type=int, help="OpenCritic score")
+    suggest.add_argument("--oc-reviews", type=int)
+    suggest.add_argument("--oc-recommend", type=int, help="percent of critics who recommend it")
+    suggest.add_argument("--oc-path", help="such as 20180/esoteric-ebb, from the OpenCritic URL")
+    suggest.add_argument("--mc", help="Metacritic slug, when the search picks the wrong game")
+    steam = suggest.add_mutually_exclusive_group()
+    steam.add_argument("--steam", type=int, help="Steam app id, when the search picks the wrong game")
+    steam.add_argument("--no-steam", action="store_true", help="the game isn't on Steam")
+    suggest.add_argument("--trailer", help="YouTube video id, instead of searching")
+    suggest.add_argument("--dry-run", action="store_true", help="print what it found without adding it")
+    suggest.set_defaults(fn=cmd_suggest)
 
     prices = sub.add_parser("prices")
     prices.add_argument("--notify", action="store_true", help=f"fire the {SALE_EVENT} event when there are new sales")

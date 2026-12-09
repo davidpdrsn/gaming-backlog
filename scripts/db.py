@@ -102,10 +102,11 @@ PRICES = f"""CREATE TABLE IF NOT EXISTS prices (
 # Columns added after the first databases were made, by table.
 # eshop_nsuid is the Nintendo eShop id the price API takes, and eshop_url the
 # game's page on nintendo.com, which the id alone doesn't give. `added` is the
-# date a game joined the inspiration set, which the page sorts by.
+# date a game joined the inspiration set, which the page sorts by, and `why`
+# says why `games.py suggest` picked it, such as the sites that praised it.
 ADDED_COLUMNS = {
     "games": {"ps_product": "TEXT", "eshop_nsuid": "TEXT", "eshop_url": "TEXT"},
-    "inspiration": {"added": "TEXT"},
+    "inspiration": {"added": "TEXT", "why": "TEXT"},
 }
 
 
@@ -221,7 +222,7 @@ def snapshot(conn):
         """SELECT g.*,
                   l.state AS l_state, l.added_at AS l_added_at, l.state_at AS l_state_at,
                   i.section_id AS i_section, i.position AS i_position, i.blurb AS i_blurb,
-                  i.caveat AS i_caveat, i.pick AS i_pick, i.tga AS i_tga, i.added AS i_added,
+                  i.caveat AS i_caveat, i.pick AS i_pick, i.tga AS i_tga, i.added AS i_added, i.why AS i_why,
                   n.game_id IS NOT NULL AS n_not_interested
            FROM games g
            LEFT JOIN list_entries l ON l.game_id = g.id
