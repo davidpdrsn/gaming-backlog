@@ -1284,6 +1284,112 @@
             "channel": "Daedalic Entertainment"
           },
           "added": "2026-12-09"
+        },
+        {
+          "name": "MOUSE: P.I. For Hire",
+          "team": "Fumi Games",
+          "publisher": "PlaySide Studios",
+          "teamNote": "Small Polish studio",
+          "mc": 80,
+          "mcReviews": 79,
+          "oc": 81,
+          "ocReviews": 179,
+          "ocRecommend": 84,
+          "ocPath": "19810/mouse-p-i-for-hire",
+          "released": "2026-04-16",
+          "why": "Nominated for Best Art Direction at The Game Awards this week for its 1930s rubber-hose cartoon look on a fast first-person shooter. PC Gamer gave it 86, Nintendo Life 9/10, and over 10,000 Steam players rate it 94% positive.",
+          "mcSlug": "mouse-pi-for-hire",
+          "steamAppId": 2416450,
+          "trailer": {
+            "id": "9nrmJSgqYTI",
+            "title": "MOUSE: P.I. For Hire | Official Launch Trailer",
+            "channel": "MOUSE: P.I. For Hire"
+          },
+          "added": "2026-12-12"
+        },
+        {
+          "name": "TR-49",
+          "team": "inkle",
+          "teamNote": "Makers of 80 Days, Heaven's Vault and A Highland Song",
+          "mc": 82,
+          "mcReviews": 25,
+          "oc": 81,
+          "ocReviews": 24,
+          "ocRecommend": 92,
+          "ocPath": "19955/tr-49",
+          "released": "2026-01-21",
+          "why": "A World War II codebreaking mystery told through an archive of lost books. PC Gamer gave it 88, Rock Paper Shotgun featured it this week, and inkle calls it their best launch in 14 years.",
+          "mcSlug": "tr-49",
+          "steamAppId": 3838370,
+          "trailer": {
+            "id": "NEIyvjVQCAE",
+            "title": "TR-49 - Official Trailer",
+            "channel": "inkle"
+          },
+          "added": "2026-12-12"
+        },
+        {
+          "name": "DELTARUNE",
+          "team": "Toby Fox",
+          "teamNote": "Maker of Undertale",
+          "mc": 86,
+          "mcReviews": 8,
+          "oc": 83,
+          "ocReviews": 9,
+          "ocRecommend": 83,
+          "ocPath": "20879/deltarune-chapter-5",
+          "released": "2025-06-05",
+          "why": "Rock Paper Shotgun says Chapter 5 is well worth the jaunt, critics averaged 89 for Chapters 3 and 4, and 55,000 Steam players rate it 98% positive.",
+          "mcSlug": "deltarune",
+          "steamAppId": 1671210,
+          "trailer": {
+            "id": "P3rE7su1Fxg",
+            "title": "DELTARUNE Chapter 5 – Launch Trailer – Nintendo Switch 2",
+            "channel": "Nintendo of America"
+          },
+          "added": "2026-12-12"
+        },
+        {
+          "name": "Am I Nima",
+          "team": "HO! Games",
+          "publisher": "Outersloth",
+          "teamNote": "Small studio, published by Innersloth's Outersloth fund",
+          "mc": 86,
+          "mcReviews": 6,
+          "oc": 90,
+          "ocReviews": 8,
+          "ocRecommend": 100,
+          "ocPath": "21508/am-i-nima",
+          "released": "2026-11-27",
+          "why": "A psychological horror game where you combine words to convince your mom you really are her daughter. Hardcore Gamer gave it 10/10, and nearly 3,000 Steam players rate it 98% positive.",
+          "mcSlug": "am-i-nima",
+          "steamAppId": 3224600,
+          "trailer": {
+            "id": "jMD7ydXH95A",
+            "title": "Am I Nima | Launch Trailer",
+            "channel": "HO! Games"
+          },
+          "added": "2026-12-12"
+        },
+        {
+          "name": "Underkeep",
+          "team": "Rake in Grass",
+          "teamNote": "Czech indie studio",
+          "mc": 83,
+          "mcReviews": 5,
+          "oc": 83,
+          "ocReviews": 4,
+          "ocPath": "21728/underkeep",
+          "released": "2026-11-05",
+          "why": "PC Gamer called it its favorite old-school dungeon crawler since Legend of Grimrock, Queen's Domain included, and nearly 1,900 Steam players rate it 91% positive.",
+          "mcSlug": "underkeep",
+          "steamAppId": 2411200,
+          "trailer": {
+            "id": "4iNvWO70k4U",
+            "title": "Underkeep - Official Trailer!",
+            "channel": "Rake in Grass"
+          },
+          "added": "2026-12-12"
         }
       ]
     }
