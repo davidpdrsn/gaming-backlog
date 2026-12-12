@@ -696,6 +696,14 @@ h1 {
   padding-top: env(safe-area-inset-top);
 }
 
+/* As a Home Screen app, iOS blurs the page a little below the status bar,
+   so the nav starts further down to stay sharp. */
+@media (display-mode: standalone) {
+  .topnav {
+    padding-top: calc(env(safe-area-inset-top) + 24px);
+  }
+}
+
 .topnav-inner {
   display: flex;
   align-items: center;
