@@ -1390,6 +1390,114 @@
             "channel": "Rake in Grass"
           },
           "added": "2026-12-12"
+        },
+        {
+          "name": "Probably Stolen - Cyberpunk Pawnshop Simulator",
+          "team": "Questing Goose Studio",
+          "publisher": "tinyBuild",
+          "teamNote": "Small studio Questing Goose, published by tinyBuild",
+          "mc": 74,
+          "mcReviews": 8,
+          "oc": 80,
+          "ocReviews": 15,
+          "ocRecommend": 87,
+          "ocPath": "21562/probably-stolen-cyberpunk-shopkeeper-sim",
+          "released": "2026-10-28",
+          "why": "A cyberpunk pawnshop sim that VGChartz gave 9/10 and Niche Gamer 8.5/10, and Rock Paper Shotgun covered its first big update. Over 20,000 Steam players rate it 98% positive.",
+          "mcSlug": "probably-stolen-cyberpunk-pawnshop-simulator",
+          "steamAppId": 4348910,
+          "trailer": {
+            "id": "_T87bZW8zsc",
+            "title": "Probably Stolen: Cyberpunk Pawnshop Simulator  - Launch Trailer",
+            "channel": "tinyBuildGAMES"
+          },
+          "added": "2026-12-16"
+        },
+        {
+          "name": "Aeterna Lucis",
+          "team": "Aeternum Game Studios",
+          "teamNote": "Makers of Aeterna Noctis",
+          "mc": 80,
+          "mcReviews": 12,
+          "oc": 81,
+          "ocReviews": 34,
+          "ocRecommend": 88,
+          "ocPath": "21639/aeterna-lucis",
+          "released": "2026-12-03",
+          "why": "IGN Spain and IGN Italy both gave this stained-glass metroidvania 8/10, PSX Extreme 9.1, and GameBlast called it the best metroidvania of 2026. 34 critics reviewed it on OpenCritic.",
+          "mcSlug": "aeterna-lucis",
+          "steamAppId": 2710920,
+          "trailer": {
+            "id": "cFzF_gR58MA",
+            "title": "Aeterna Lucis – Launch Trailer | Out Now",
+            "channel": "Aeternum Game Studios"
+          },
+          "added": "2026-12-16"
+        },
+        {
+          "name": "Milki Delivery",
+          "team": "Blibloop",
+          "publisher": "Doot Tiny Games",
+          "teamNote": "Small indie team Blibloop, with Doot",
+          "mc": 80,
+          "mcReviews": 10,
+          "oc": 81,
+          "ocReviews": 13,
+          "ocRecommend": 100,
+          "ocPath": "21358/milki-delivery",
+          "released": "2026-11-17",
+          "why": "A cozy Kiki's Delivery Service-style bike game every OpenCritic critic recommends, with Screen Rant and GAMINGbible at 8/10. 99% of 1,700 Steam players rate it positive.",
+          "mcSlug": "milki-delivery",
+          "steamAppId": 4259360,
+          "trailer": {
+            "id": "jJEK4yaI5MM",
+            "title": "Milki Delivery Launch Trailer",
+            "channel": "Wholesome Games"
+          },
+          "added": "2026-12-16"
+        },
+        {
+          "name": "Psycho-Sleuth",
+          "team": "PHOSEPO",
+          "publisher": "Thermite Games",
+          "teamNote": "Small studio PHOSEPO",
+          "mc": 78,
+          "mcReviews": 7,
+          "oc": 81,
+          "ocReviews": 11,
+          "ocRecommend": 82,
+          "ocPath": "21669/psycho-sleuth",
+          "released": "2026-11-05",
+          "why": "A death-game detective visual novel that MonsterVine gave 4.5/5 and Cubed3 8/10. 93% of more than 2,000 Steam players rate it positive.",
+          "mcSlug": "psycho-sleuth",
+          "steamAppId": 3432860,
+          "trailer": {
+            "id": "YG9xCaHsAao",
+            "title": "Psycho-Sleuth | Official Launch Trailer – Available Now!",
+            "channel": "Psycho-Sleuth"
+          },
+          "added": "2026-12-16"
+        },
+        {
+          "name": "The Witch's Bakery",
+          "team": "Sunny Lab",
+          "publisher": "Silver Lining Interactive",
+          "teamNote": "Small studio Sunny Lab",
+          "mcReviews": 3,
+          "oc": 82,
+          "ocReviews": 16,
+          "ocRecommend": 88,
+          "ocPath": "21184/the-witchs-bakery",
+          "released": "2026-10-14",
+          "why": "Nintendo Life gave this hand-drawn, Ghibli-like baking adventure 8/10, AltChar 9/10, and 88% of critics recommend it. 93% of 700 Steam players rate it positive.",
+          "mcSlug": "the-witchs-bakery",
+          "steamAppId": 2967950,
+          "trailer": {
+            "id": "w0_QHvPUzU4",
+            "title": "The Witch's Bakery - LAUNCH TRAILER",
+            "channel": "Sunny Lab"
+          },
+          "added": "2026-12-16"
         }
       ]
     }
