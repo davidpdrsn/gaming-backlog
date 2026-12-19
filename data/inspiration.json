@@ -1498,6 +1498,97 @@
             "channel": "Sunny Lab"
           },
           "added": "2026-12-16"
+        },
+        {
+          "name": "Drunken Goddess Reflux",
+          "team": "Alliance Arts",
+          "teamNote": "Japanese studio Alliance Arts, self-published",
+          "mc": 80,
+          "mcReviews": 9,
+          "released": "2026-12-08",
+          "why": "This week's best-seller on Steam, where 96% of 14,000 players rate it positive, and Kotaku featured it. A $5 Russian roulette drinking game against a demon, with a Metacritic 80 from 9 critics.",
+          "mcSlug": "drunken-goddess-reflux",
+          "steamAppId": 4150720,
+          "trailer": {
+            "id": "ObeBlUXIzqM",
+            "title": "Drunken Goddess Reflux Launch Trailer",
+            "channel": "Alliance Arts / アライアンス・アーツ"
+          },
+          "added": "2026-12-19"
+        },
+        {
+          "name": "Vampire Crawlers: The Turbo Wildcard from Vampire Survivors",
+          "team": "poncle",
+          "teamNote": "Makers of Vampire Survivors",
+          "mc": 82,
+          "mcReviews": 28,
+          "oc": 83,
+          "ocReviews": 60,
+          "ocRecommend": 90,
+          "ocPath": "20437/vampire-crawlers-the-turbo-wildcard-from-vampire-survivors",
+          "released": "2026-04-21",
+          "why": "The Vampire Survivors makers' turn-based roguelite deckbuilder: OpenCritic 83 from 60 critics with 90% recommending it, and 95% of 10,000 Steam players rate it positive, 99% this past month.",
+          "mcSlug": "vampire-crawlers-the-turbo-wildcard-from-vampire",
+          "steamAppId": 3265700,
+          "trailer": {
+            "id": "2uBGewEqOVg",
+            "title": "Vampire Crawlers | The Turbo Wildcard from Vampire Survivors | Launch Trailer",
+            "channel": "poncle - Vampire Survivors"
+          },
+          "added": "2026-12-19"
+        },
+        {
+          "name": "Mycopunk",
+          "team": "Pigeons at Play",
+          "publisher": "Devolver Digital",
+          "teamNote": "Small studio, published by Devolver",
+          "mc": 83,
+          "mcReviews": 10,
+          "oc": 83,
+          "ocReviews": 11,
+          "ocRecommend": 64,
+          "ocPath": "20730/mycopunk",
+          "released": "2026-10-20",
+          "why": "Devolver's four-player co-op looter shooter against fungal aliens: Metacritic and OpenCritic both 83, and 91% of 4,000 Steam players rate it positive.",
+          "mcSlug": "mycopunk",
+          "steamAppId": 3247750,
+          "trailer": {
+            "id": "XXOJcbzeBqE",
+            "title": "Mycopunk - Launch Trailer | PS5 Games",
+            "channel": "PlayStation"
+          },
+          "added": "2026-12-19"
+        },
+        {
+          "name": "Endacopia",
+          "team": "Andyland",
+          "teamNote": "Solo developer Andyland",
+          "mcReviews": 1,
+          "released": "2026-07-27",
+          "why": "A PC Gamer writer's game of the year pick: a point-and-click horror fever dream with puzzles, musical numbers and Animal Crossing-like characters. 99% of 8,400 Steam players rate it positive.",
+          "mcSlug": "endacopia",
+          "steamAppId": 2684630,
+          "trailer": {
+            "id": "_wJsmY8huvk",
+            "title": "Endacopia - Trailer",
+            "channel": "ANDY LAND"
+          },
+          "added": "2026-12-19"
+        },
+        {
+          "name": "SCRAPSCRAP",
+          "team": "Maison Bap",
+          "teamNote": "Small studio Maison Bap",
+          "released": "2026-12-01",
+          "why": "Kotaku called it a gloriously compelling incremental game about smashing up trash, and 97% of 4,500 Steam players rate it positive. Co-op for up to three.",
+          "mcSlug": "scrapscrap",
+          "steamAppId": 5279840,
+          "trailer": {
+            "id": "AQPVbBq9iZQ",
+            "title": "SCRAPSCRAP - Launch Trailer",
+            "channel": "SCRAPSCRAP"
+          },
+          "added": "2026-12-19"
         }
       ]
     }
