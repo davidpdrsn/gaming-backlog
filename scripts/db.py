@@ -5,15 +5,13 @@ row in `list_entries`, and in the inspiration set when it has a row in
 `inspiration`. A game in neither is deleted, together with its images.
 `not_interested` holds the inspiration games I said no to, which the
 inspiration page hides. It is its own table so that `seed` leaves it alone.
-
-`prices` holds the newest Steam, PlayStation Store and Nintendo eShop price of
-the games in PRICED_STATES, which `games.py prices` checks.
 """
 
 import datetime
 import json
 import os
 import pathlib
+import re
 import shutil
 import sqlite3
 
@@ -27,11 +25,43 @@ DATA_DIR = pathlib.Path(os.environ.get("GAMES_DATA") or pathlib.Path.home() / ".
 DB_PATH = DATA_DIR / "games.db"
 IMG_DIR = DATA_DIR / "img"
 
-STATES = ("backlog", "next", "playing", "played", "dropped")
+STATES = ("playing", "next", "paused", "backlog", "played", "dropped")
+# The states of a game I'm done with, which the Played tab shows. They have an
+# `ended_on` date.
+DONE_STATES = ("played", "dropped")
 PLATFORMS = ("pc", "mac", "ps5", "switch2")
-PRICED_STATES = ("backlog", "next")
-STORES = ("steam", "ps", "eshop")
-JSON_COLUMNS = {"genres", "platforms", "trailer", "images", "tga"}
+JSON_COLUMNS = {"genres", "platforms", "tags", "trailer", "images", "tga"}
+
+# The genres the site shows, each with the Steam player tags that mean it. Most
+# telling first: a game's first genre is the one the site groups it by. Steam's
+# own genres are too coarse for that, since most games are "Indie" and
+# "Adventure".
+GENRES = {
+    "Metroidvania": ["Metroidvania"],
+    "Souls-like": ["Souls-like"],
+    "Roguelike": ["Roguelike", "Roguelite", "Action Roguelike"],
+    "Cards": ["Deckbuilding", "Card Battler", "Card Game"],
+    "Detective": ["Detective", "Investigation"],
+    "Visual novel": ["Visual Novel", "Interactive Fiction", "Choose Your Own Adventure", "Text-Based"],
+    "Horror": ["Horror", "Psychological Horror", "Survival Horror"],
+    "Shooter": ["Shooter", "FPS", "Boomer Shooter", "Arena Shooter", "Third-Person Shooter"],
+    "Platformer": ["Platformer", "2D Platformer", "3D Platformer", "Precision Platformer", "Puzzle Platformer"],
+    "Puzzle": ["Puzzle", "Logic", "Puzzle Platformer"],
+    "Point & click": ["Point & Click"],
+    "Management": ["Management", "Shop Keeper", "Job Simulator", "Time Management"],
+    "Life sim": ["Life Sim", "Farming Sim"],
+    "Strategy": ["Strategy", "Turn-Based Tactics", "Tactical", "RTS"],
+    "RPG": ["RPG", "CRPG", "JRPG", "Action RPG", "Party-Based RPG", "Strategy RPG"],
+    "Survival": ["Survival", "Open World Survival Craft"],
+    "Hack and slash": ["Hack and Slash"],
+    "Walking sim": ["Walking Simulator"],
+    "Cozy": ["Cozy"],
+    "Simulation": ["Simulation"],
+    "Action": ["Action", "Action-Adventure"],
+    "Adventure": ["Adventure"],
+}
+# Steam lists up to 20 tags, the most voted first. The later ones are noise.
+TOP_TAGS = 10
 
 SCHEMA = f"""
 CREATE TABLE IF NOT EXISTS games (
@@ -58,12 +88,6 @@ CREATE TABLE IF NOT EXISTS games (
   trailer TEXT,
   images TEXT NOT NULL DEFAULT '{{"header": null, "screenshots": []}}'
 );
-CREATE TABLE IF NOT EXISTS list_entries (
-  game_id INTEGER PRIMARY KEY REFERENCES games(id) ON DELETE CASCADE,
-  state TEXT NOT NULL CHECK (state IN ({", ".join(f"'{s}'" for s in STATES)})),
-  added_at TEXT NOT NULL,
-  state_at TEXT NOT NULL
-);
 CREATE TABLE IF NOT EXISTS inspiration_sections (
   id TEXT PRIMARY KEY,
   position INTEGER NOT NULL,
@@ -86,26 +110,26 @@ CREATE TABLE IF NOT EXISTS not_interested (
 );
 """
 
-# Amounts are in cents or øre. A game is on sale when price < base.
-PRICES = f"""CREATE TABLE IF NOT EXISTS prices (
-  game_id INTEGER NOT NULL REFERENCES games(id) ON DELETE CASCADE,
-  store TEXT NOT NULL CHECK (store IN ({", ".join(f"'{s}'" for s in STORES)})),
-  currency TEXT NOT NULL,
-  base INTEGER NOT NULL,
-  price INTEGER NOT NULL,
-  sale_ends TEXT,
-  checked_at TEXT NOT NULL,
-  PRIMARY KEY (game_id, store)
+# `position` orders the games in state next. `ended_on` is when I finished or
+# dropped a game: a date, only a year, or NULL when I don't remember.
+LIST_ENTRIES = f"""CREATE TABLE IF NOT EXISTS list_entries (
+  game_id INTEGER PRIMARY KEY REFERENCES games(id) ON DELETE CASCADE,
+  state TEXT NOT NULL CHECK (state IN ({", ".join(f"'{s}'" for s in STATES)})),
+  added_at TEXT NOT NULL,
+  state_at TEXT NOT NULL,
+  position INTEGER,
+  ended_on TEXT
 );
 """
 
 # Columns added after the first databases were made, by table.
-# eshop_nsuid is the Nintendo eShop id the price API takes, and eshop_url the
+# eshop_nsuid is the Nintendo eShop id from its search, and eshop_url the
 # game's page on nintendo.com, which the id alone doesn't give. `added` is the
 # date a game joined the inspiration set, which the page sorts by, and `why`
 # says why `games.py suggest` picked it, such as the sites that praised it.
+# `tags` are Steam's player tags, which `genres_of` turns into GENRES.
 ADDED_COLUMNS = {
-    "games": {"ps_product": "TEXT", "eshop_nsuid": "TEXT", "eshop_url": "TEXT"},
+    "games": {"ps_product": "TEXT", "eshop_nsuid": "TEXT", "eshop_url": "TEXT", "tags": "TEXT"},
     "inspiration": {"added": "TEXT", "why": "TEXT"},
 }
 
@@ -120,28 +144,31 @@ def connect():
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA journal_mode = WAL")
-    conn.executescript(SCHEMA + PRICES)
+    conn.executescript(SCHEMA + LIST_ENTRIES)
     for table, columns in ADDED_COLUMNS.items():
         have = {r["name"] for r in conn.execute(f"PRAGMA table_info({table})")}
         for name, kind in columns.items():
             if name not in have:
                 conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {kind}")
-    migrate_prices(conn)
+    migrate_list(conn)
     return conn
 
 
-def migrate_prices(conn):
-    """Rebuild `prices` when STORES gained a store, since its CHECK lists them.
-
-    It keeps the rows, so the next check still knows which sales are new."""
-    sql = conn.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'prices'").fetchone()["sql"]
-    if all(f"'{s}'" in sql for s in STORES):
+def migrate_list(conn):
+    """Rebuild `list_entries` when STATES gained a state, since its CHECK lists
+    them, and drop the prices the site used to show."""
+    conn.execute("DROP TABLE IF EXISTS prices")
+    sql = conn.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'list_entries'").fetchone()["sql"]
+    if all(f"'{s}'" in sql for s in STATES):
         return
     conn.execute("BEGIN IMMEDIATE")
-    conn.execute("ALTER TABLE prices RENAME TO prices_old")
-    conn.execute(PRICES)
-    conn.execute("INSERT INTO prices SELECT * FROM prices_old")
-    conn.execute("DROP TABLE prices_old")
+    conn.execute("ALTER TABLE list_entries RENAME TO list_entries_old")
+    conn.execute(LIST_ENTRIES)
+    conn.execute(
+        """INSERT INTO list_entries (game_id, state, added_at, state_at)
+           SELECT game_id, state, added_at, state_at FROM list_entries_old"""
+    )
+    conn.execute("DROP TABLE list_entries_old")
     conn.commit()
 
 
@@ -156,21 +183,85 @@ def game_id(conn, slug):
     return row["id"]
 
 
+def check_state(state):
+    if state not in STATES:
+        raise ValueError(f"unknown state {state!r}, expected one of {', '.join(STATES)}")
+
+
+def check_ended_on(value):
+    """Refuses anything but a date, a year or None."""
+    if value is None or (isinstance(value, str) and re.fullmatch(r"\d{4}", value)):
+        return
+    try:
+        datetime.datetime.strptime(value, "%Y-%m-%d")
+    except (TypeError, ValueError):
+        raise ValueError(f"{value!r} is not a date such as 2026-12-23 or a year") from None
+
+
 def set_state(conn, slug, state):
     """Put a game on my list in `state`, or move it to `state`.
 
-    Wanting to play it undoes saying I'm not interested in it."""
-    if state not in STATES:
-        raise ValueError(f"unknown state {state!r}, expected one of {', '.join(STATES)}")
+    A game I'm done with ended today, until set_ended_on says otherwise. Up
+    next gets it as its last game. Wanting to play it undoes saying I'm not
+    interested in it."""
+    check_state(state)
     gid = game_id(conn, slug)
+    conn.execute("DELETE FROM not_interested WHERE game_id = ?", (gid,))
+    old = conn.execute("SELECT * FROM list_entries WHERE game_id = ?", (gid,)).fetchone()
+    if old and old["state"] == state:
+        conn.commit()
+        return
+    position = ended_on = None
+    if state == "next":
+        position = conn.execute("SELECT COALESCE(MAX(position), 0) + 1 FROM list_entries").fetchone()[0]
+    if state in DONE_STATES:
+        was_done = old and old["state"] in DONE_STATES
+        ended_on = old["ended_on"] if was_done else datetime.date.today().isoformat()
     t = now()
+    conn.execute(
+        """INSERT OR REPLACE INTO list_entries (game_id, state, added_at, state_at, position, ended_on)
+           VALUES (?, ?, ?, ?, ?, ?)""",
+        (gid, state, old["added_at"] if old else t, t, position, ended_on),
+    )
+    conn.commit()
+
+
+def set_ended_on(conn, slug, value):
+    """Say when I finished or dropped a game."""
+    check_ended_on(value)
+    gid = game_id(conn, slug)
+    changed = conn.execute(
+        f"""UPDATE list_entries SET ended_on = ?
+            WHERE game_id = ? AND state IN ({", ".join("?" for _ in DONE_STATES)})""",
+        (value, gid, *DONE_STATES),
+    ).rowcount
+    conn.commit()
+    if not changed:
+        raise ValueError(f"{slug} is not played or dropped")
+
+
+def restore_entry(conn, slug, entry):
+    """Put a game's place on my list back as `snapshot` gave it, to undo a change."""
+    check_state(entry.get("state"))
+    check_ended_on(entry.get("endedOn"))
+    gid = game_id(conn, slug)
     conn.execute("DELETE FROM not_interested WHERE game_id = ?", (gid,))
     conn.execute(
-        """INSERT INTO list_entries (game_id, state, added_at, state_at) VALUES (?, ?, ?, ?)
-           ON CONFLICT (game_id) DO UPDATE SET state = excluded.state, state_at = excluded.state_at
-           WHERE list_entries.state != excluded.state""",
-        (gid, state, t, t),
+        """INSERT OR REPLACE INTO list_entries (game_id, state, added_at, state_at, position, ended_on)
+           VALUES (?, ?, ?, ?, ?, ?)""",
+        (gid, entry["state"], entry.get("addedAt") or now(), entry.get("stateAt") or now(),
+         entry.get("position"), entry.get("endedOn")),
     )
+    conn.commit()
+
+
+def order_next(conn, slugs):
+    """Order the games in Up next like `slugs`."""
+    for position, slug in enumerate(slugs, 1):
+        conn.execute(
+            "UPDATE list_entries SET position = ? WHERE state = 'next' AND game_id = ?",
+            (position, game_id(conn, slug)),
+        )
     conn.commit()
 
 
@@ -215,12 +306,20 @@ def _row(row, prefix=""):
     return out
 
 
+def genres_of(tags, store_genres):
+    """A game's GENRES from its Steam tags, or the store's own genres when it has none."""
+    top = set((tags or [])[:TOP_TAGS])
+    found = [genre for genre, names in GENRES.items() if top.intersection(names)]
+    return found or [g for g in store_genres if g in GENRES]
+
+
 def snapshot(conn):
     """Everything the site shows, as one JSON-ready dict."""
     sections = [_row(r) for r in conn.execute("SELECT * FROM inspiration_sections ORDER BY position")]
     rows = conn.execute(
         """SELECT g.*,
                   l.state AS l_state, l.added_at AS l_added_at, l.state_at AS l_state_at,
+                  l.position AS l_position, l.ended_on AS l_ended_on,
                   i.section_id AS i_section, i.position AS i_position, i.blurb AS i_blurb,
                   i.caveat AS i_caveat, i.pick AS i_pick, i.tga AS i_tga, i.added AS i_added, i.why AS i_why,
                   n.game_id IS NOT NULL AS n_not_interested
@@ -230,20 +329,14 @@ def snapshot(conn):
            LEFT JOIN not_interested n ON n.game_id = g.id
            ORDER BY g.name COLLATE NOCASE"""
     )
-    prices = {}
-    for p in conn.execute(
-        f"""SELECT p.* FROM prices p JOIN list_entries l ON l.game_id = p.game_id
-            WHERE l.state IN ({", ".join("?" for _ in PRICED_STATES)}) ORDER BY p.store""",
-        PRICED_STATES,
-    ):
-        prices.setdefault(p["game_id"], []).append({k: v for k, v in _row(p).items() if k != "gameId"})
     games = []
     for r in rows:
         game = {_camel(k): (json.loads(r[k]) if k in JSON_COLUMNS and r[k] else r[k])
                 for k in r.keys() if not k.startswith(("l_", "i_", "n_"))}
+        game["tags"] = game["tags"] or []
+        game["genres"] = genres_of(game["tags"], game["genres"])
         game["notInterested"] = bool(r["n_not_interested"])
         game["list"] = _row(r, "l_") if r["l_state"] else None
-        game["prices"] = prices.get(r["id"], [])
         if r["i_section"]:
             game["inspiration"] = _row(r, "i_")
             game["inspiration"]["pick"] = bool(game["inspiration"]["pick"])

@@ -7,7 +7,10 @@ control: anyone on the tailnet can change the list.
 
   GET    /api/games          every game, my list and the inspiration set
   PUT    /api/list/<slug>    body {"state": "next"}: put on my list, or change state
+                             body {"endedOn": "2026-12-23"}: when I finished or dropped it
+                             body {"restore": {...}}: its `list` from an earlier answer, to undo
   DELETE /api/list/<slug>    take off my list
+  PUT    /api/next-order     body {"slugs": [...]}: order the games in Up next
   PUT    /api/not-interested/<slug>   hide an inspiration game
   DELETE /api/not-interested/<slug>   show it again
 
@@ -81,9 +84,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_PUT(self):
+        # Read the body first, so that a 404 leaves none of it on the connection.
+        body = self.read_json()
+        if self.path == "/api/next-order":
+            return self.api(lambda conn: db.order_next(conn, body.get("slugs", [])))
         match self.route():
+            case ("list", slug) if "restore" in body:
+                self.api(lambda conn: db.restore_entry(conn, slug, body["restore"]))
+            case ("list", slug) if "endedOn" in body:
+                self.api(lambda conn: db.set_ended_on(conn, slug, body["endedOn"]))
             case ("list", slug):
-                body = self.read_json()
                 self.api(lambda conn: db.set_state(conn, slug, body.get("state")))
             case ("not-interested", slug):
                 self.api(lambda conn: db.set_not_interested(conn, slug, True))

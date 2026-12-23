@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Manage the games database, games.db in db.DATA_DIR. AGENTS.md describes how to add a game.
 
-  games.py add NAME [--mc SLUG] [--steam ID | --no-steam] [--trailer YOUTUBE_ID] [--state STATE]
+  games.py add NAME [--mc SLUG] [--steam ID | --no-steam] [--trailer YOUTUBE_ID] [--state STATE] [--ended DATE]
       Look the game up on Metacritic, Steam and YouTube, download its images
-      and put it on my list. Prints what it found.
+      and put it on my list. Prints what it found. --ended says when I finished
+      or dropped it: a date, a year or "unknown". Without it that's today.
   games.py set SLUG KEY=VALUE...
       Change fields, such as oc=88 or team_note="Solo developer". JSON
-      columns (genres, platforms, trailer, images) take JSON. state=next
-      changes the list state.
+      columns (genres, platforms, tags, trailer, images) take JSON. state=next
+      changes the list state, and ended_on=2024 when I finished or dropped it.
   games.py remove SLUG
       Take a game off my list. A game outside the inspiration set is deleted.
   games.py show SLUG
@@ -18,22 +19,16 @@
       Look the game up like add does and put it in the inspiration set, in the
       "From gaming sites" section of data/inspiration.json and the database.
       Refuses a game that's already on the list or in the set.
-  games.py prices [--notify]
-      Check the Steam, PlayStation Store and Nintendo eShop prices of the games
-      in backlog and next, and print the sales that started since the last
-      check. --notify also fires the agent app's games-on-sale event when there
-      are any.
+  games.py fill
+      Look up the Steam tags, PlayStation Store product and Nintendo eShop page
+      of the games that miss them. add and suggest do it for their game.
 """
 
 import argparse
 import datetime
-import decimal
 import html
 import json
-import pathlib
 import re
-import shutil
-import subprocess
 import sys
 import time
 import unicodedata
@@ -272,20 +267,20 @@ def upsert_game(conn, fields):
     return db.game_id(conn, fields["slug"])
 
 
-# Prices. Steam has no Danish kroner, so its prices are in euros. The
-# PlayStation Store's are in kroner.
+# Steam tags and store pages
 
-PS_STORE = "https://store.playstation.com/en-dk"
-PS_HEADERS = {**BROWSER_HEADERS, "Content-Type": "application/json", "x-psn-store-locale-override": "en-DK"}
-# The persisted query behind the store's own search page. If the store changes
-# it, the search fails and ps_product has to be set by hand.
+# The persisted query behind the PlayStation Store's own search page. If the
+# store changes it, the search fails and ps_product has to be set by hand.
 PS_SEARCH_HASH = "4df6284f982e57bec70f23c77e2c219dc792eb19af7fb3d3a81767aa3f1958aa"
-# Nintendo's European game search, and the eShop price API, which takes up to
-# 50 ids. Prices are for the Danish eShop.
+PS_HEADERS = {**BROWSER_HEADERS, "Content-Type": "application/json", "x-psn-store-locale-override": "en-DK"}
+# Nintendo's European game search.
 ESHOP_SEARCH = "https://searching.nintendo-europe.com/en/select"
-ESHOP_PRICES = "https://api.ec.nintendo.com/v1/price"
-# A watch on SALE_EVENT messages the chat about sales.
-SALE_EVENT = "games-on-sale"
+
+
+def steam_tags(app_id):
+    """The tags players gave the game, the most voted first."""
+    page = fetch(f"https://store.steampowered.com/app/{app_id}/?l=english", STEAM_HEADERS).decode()
+    return [html.unescape(t) for t in re.findall(r'class="app_tag"[^>]*>\s*([^<]+?)\s*</a>', page)]
 
 
 def of_type(value, typename):
@@ -303,7 +298,7 @@ def of_type(value, typename):
 def ps_search(name):
     """The PlayStation Store product of the game called exactly `name`, or None.
 
-    It takes only exact names, since `prices` runs it without anyone checking."""
+    It takes only exact names, since `fill` runs it without anyone checking."""
     variables = {"countryCode": "DK", "languageCode": "en", "nextCursor": "", "pageOffset": 0,
                  "pageSize": 24, "searchTerm": name}
     query = urllib.parse.urlencode({
@@ -317,33 +312,6 @@ def ps_search(name):
     exact = [p for p in games if norm(p["name"]) == norm(name)]
     exact.sort(key=lambda p: "PS5" not in p.get("platforms", []))
     return exact[0]["id"] if exact else None
-
-
-def ps_price(product_id):
-    """The price anyone pays for the product, leaving out PS Plus offers."""
-    page = fetch(f"{PS_STORE}/product/{product_id}").decode()
-    cache = {}
-    for m in re.finditer(r'<script id="env:[^"]+" type="application/json">(.*?)</script>', page, re.S):
-        for key, value in (json.loads(m.group(1)).get("cache") or {}).items():
-            cache.setdefault(key, {}).update(value)
-    if f"Product:{product_id}" not in cache:
-        raise RuntimeError(f"the PlayStation Store page of {product_id} has no product data")
-    # The product's buy buttons, keyed by their SKU, which is the product id
-    # with a suffix. Other editions on the page have other product ids.
-    offers = [v.get("price") for k, v in cache.items() if k.startswith("GameCTA:") and f":{product_id}-" in k]
-    offers = [
-        o for o in offers
-        if o and o["applicability"] == "APPLICABLE" and o["serviceBranding"] == ["NONE"]
-        and not o["isTiedToSubscription"] and o["basePriceValue"] > 0
-    ]
-    if not offers:
-        return None
-    o = min(offers, key=lambda o: o["discountedValue"])
-    on_sale = o["discountedValue"] < o["basePriceValue"]
-    ends = None
-    if on_sale and o.get("endTime"):
-        ends = datetime.datetime.fromtimestamp(int(o["endTime"]) / 1000, datetime.timezone.utc).isoformat(timespec="seconds")
-    return {"currency": o["currencyCode"], "base": o["basePriceValue"], "price": o["discountedValue"], "sale_ends": ends}
 
 
 def eshop_search(name):
@@ -362,141 +330,37 @@ def eshop_search(name):
     return {"nsuid": exact[0]["nsuid_txt"][0], "url": f"https://www.nintendo.com{exact[0]['url']}"}
 
 
-def eshop_prices(nsuids):
-    """Prices by eShop id. A game you can't buy, such as an unreleased one, maps to None."""
-    def amount(price):
-        return int(decimal.Decimal(price["raw_value"]) * 100)
+def fill(conn, slug=None):
+    """Look up the tags and store pages that games miss, or only those of `slug`."""
+    def attempt(what, name, fn, *args):
+        try:
+            return fn(*args)
+        except RuntimeError as e:
+            log(f"{name}: {what} failed: {e}")
+            return None
 
-    prices = {}
-    for start in range(0, len(nsuids), 50):
-        ids = ",".join(nsuids[start:start + 50])
-        for p in fetch_json(f"{ESHOP_PRICES}?country=DK&lang=en&ids={ids}")["prices"]:
-            regular, discount = p.get("regular_price"), p.get("discount_price")
-            if p["sales_status"] != "onsale" or not regular:
-                prices[str(p["title_id"])] = None
-                continue
-            prices[str(p["title_id"])] = {
-                "currency": regular["currency"],
-                "base": amount(regular),
-                "price": amount(discount or regular),
-                "sale_ends": discount and discount.get("end_datetime", "").replace("Z", "+00:00") or None,
-            }
-    return {n: prices.get(n) for n in nsuids}
-
-
-def steam_prices(app_ids):
-    """Prices by app id. A game with no price, such as an unreleased one, maps to None."""
-    if not app_ids:
-        return {}
-    ids = ",".join(str(i) for i in app_ids)
-    data = fetch_json(f"https://store.steampowered.com/api/appdetails?appids={ids}&cc=dk&filters=price_overview", STEAM_HEADERS)
-    prices = {}
-    for app_id in app_ids:
-        entry = data.get(str(app_id)) or {}
-        po = (entry.get("data") or {}).get("price_overview") if entry.get("success") else None
-        prices[app_id] = po and {"currency": po["currency"], "base": po["initial"], "price": po["final"], "sale_ends": None}
-    return prices
-
-
-def check_prices(conn, slug=None):
-    """Store the newest prices of the games in PRICED_STATES, or only of `slug`.
-
-    Returns the sales that are new: on sale now, and cheaper than at the last check."""
-    rows = conn.execute(
-        f"""SELECT g.id, g.slug, g.name, g.platforms, g.steam_app_id, g.ps_product, g.eshop_nsuid, g.eshop_url
-            FROM games g JOIN list_entries l ON l.game_id = g.id
-            WHERE l.state IN ({", ".join("?" for _ in db.PRICED_STATES)}) AND (? IS NULL OR g.slug = ?)""",
-        (*db.PRICED_STATES, slug, slug),
-    ).fetchall()
-    try:
-        steam = steam_prices([r["steam_app_id"] for r in rows if r["steam_app_id"]])
-    except RuntimeError as e:
-        log(f"skipping Steam: {e}")
-        steam = None
-
-    # Look up the eShop page of Switch games first, so one request prices them all.
-    eshop_games = {}
-    for r in rows:
-        eshop = r["eshop_nsuid"] and {"nsuid": r["eshop_nsuid"], "url": r["eshop_url"]}
-        if not eshop and "switch2" in json.loads(r["platforms"]):
-            try:
-                eshop = eshop_search(r["name"])
-            except RuntimeError as e:
-                log(f"{r['name']}: Nintendo eShop search failed: {e}")
+    for r in conn.execute("SELECT * FROM games WHERE ? IS NULL OR slug = ?", (slug, slug)).fetchall():
+        found = {}
+        platforms = json.loads(r["platforms"])
+        if r["steam_app_id"] and not r["tags"]:
+            tags = attempt("Steam tags", r["name"], steam_tags, r["steam_app_id"])
+            if tags:
+                found["tags"] = json.dumps(tags)
+        if "ps5" in platforms and not r["ps_product"]:
+            product = attempt("PlayStation Store search", r["name"], ps_search, r["name"])
+            if product:
+                found["ps_product"] = product
+        if "switch2" in platforms and not r["eshop_nsuid"]:
+            eshop = attempt("Nintendo eShop search", r["name"], eshop_search, r["name"])
             if eshop:
-                conn.execute("UPDATE games SET eshop_nsuid = ?, eshop_url = ? WHERE id = ?",
-                             (eshop["nsuid"], eshop["url"], r["id"]))
-        if eshop:
-            eshop_games[r["id"]] = eshop
-    try:
-        eshop = eshop_prices([e["nsuid"] for e in eshop_games.values()]) if eshop_games else {}
-    except RuntimeError as e:
-        log(f"skipping Nintendo eShop: {e}")
-        eshop = None
-
-    sales = []
-    for r in rows:
-        ps_product = r["ps_product"]
-        if not ps_product and "ps5" in json.loads(r["platforms"]):
-            try:
-                ps_product = ps_search(r["name"])
-            except RuntimeError as e:
-                log(f"{r['name']}: PlayStation Store search failed: {e}")
-            if ps_product:
-                conn.execute("UPDATE games SET ps_product = ? WHERE id = ?", (ps_product, r["id"]))
-
-        checks = []
-        if r["steam_app_id"] and steam is not None:
-            checks.append(("steam", lambda: steam[r["steam_app_id"]], f"https://store.steampowered.com/app/{r['steam_app_id']}/"))
-        if ps_product:
-            checks.append(("ps", lambda: ps_price(ps_product), f"{PS_STORE}/product/{ps_product}"))
-        if r["id"] in eshop_games and eshop is not None:
-            game = eshop_games[r["id"]]
-            checks.append(("eshop", lambda: eshop[game["nsuid"]], game["url"]))
-        for store, get, url in checks:
-            try:
-                price = get()
-            except RuntimeError as e:
-                log(f"{r['name']}: {store} price check failed: {e}")
-                continue
-            old = conn.execute("SELECT price FROM prices WHERE game_id = ? AND store = ?", (r["id"], store)).fetchone()
-            if price is None:
-                conn.execute("DELETE FROM prices WHERE game_id = ? AND store = ?", (r["id"], store))
-                continue
-            conn.execute(
-                """INSERT OR REPLACE INTO prices (game_id, store, currency, base, price, sale_ends, checked_at)
-                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                (r["id"], store, price["currency"], price["base"], price["price"], price["sale_ends"], db.now()),
-            )
-            if price["price"] < price["base"] and (old is None or price["price"] < old["price"]):
-                sales.append({"name": r["name"], "slug": r["slug"], "store": store, "url": url,
-                              "discount": round(100 * (price["base"] - price["price"]) / price["base"]), **price})
-        conn.commit()
-    return sales
+                found["eshop_nsuid"], found["eshop_url"] = eshop["nsuid"], eshop["url"]
+        if found:
+            conn.execute(f"UPDATE games SET {', '.join(f'{k} = ?' for k in found)} WHERE id = ?", (*found.values(), r["id"]))
+            conn.commit()
 
 
-def cmd_prices(args):
-    conn = db.connect()
-    sales = check_prices(conn)
-    print(json.dumps(sales, indent=2, ensure_ascii=False))
-    if sales and args.notify:
-        subprocess.run([agent_watch(), "fire", SALE_EVENT, json.dumps({"sales": sales})], check=True)
-
-
-def agent_watch():
-    """The agent app's watch CLI. The app puts it on the PATH of the processes
-    its server runs, and it fires on that server. In David's own shell it isn't
-    on PATH, so fall back to where the app installs it on this machine."""
-    found = shutil.which("agent-watch")
-    if found:
-        return found
-    if sys.platform == "darwin":
-        path = pathlib.Path.home() / "Applications/Agent.app/Contents/MacOS/agent-watch"
-    else:
-        path = pathlib.Path.home() / ".local/bin/agent-watch"
-    if not path.exists():
-        sys.exit(f"agent-watch is not on PATH and not at {path}. Is the agent app installed?")
-    return str(path)
+def cmd_fill(args):
+    fill(db.connect())
 
 
 def find_mc(args):
@@ -526,7 +390,15 @@ def look_up(args, mc, name):
     return app_id, steam, trailer, team, publisher if publisher != team else None
 
 
+def put_on_list(conn, slug, args):
+    db.set_state(conn, slug, args.state)
+    if args.ended:
+        db.set_ended_on(conn, slug, None if args.ended == "unknown" else args.ended)
+
+
 def cmd_add(args):
+    if args.ended and args.state not in db.DONE_STATES:
+        sys.exit(f"--ended needs --state {' or '.join(db.DONE_STATES)}")
     conn = db.connect()
     mc = find_mc(args)
     name = mc["title"] if mc else args.name
@@ -534,7 +406,7 @@ def cmd_add(args):
 
     if conn.execute("SELECT 1 FROM games WHERE slug = ?", (slug,)).fetchone():
         log(f"{name} is already in the database, so only its list state changes")
-        db.set_state(conn, slug, args.state)
+        put_on_list(conn, slug, args)
         print(json.dumps(show(conn, slug), indent=2, ensure_ascii=False))
         return
 
@@ -562,8 +434,8 @@ def cmd_add(args):
         "images": save_images(slug, steam, header),
     }
     upsert_game(conn, fields)
-    db.set_state(conn, slug, args.state)
-    check_prices(conn, slug)
+    put_on_list(conn, slug, args)
+    fill(conn, slug)
     print(json.dumps(show(conn, slug), indent=2, ensure_ascii=False))
 
 
@@ -586,8 +458,11 @@ def cmd_set(args):
         if key == "state":
             db.set_state(conn, args.slug, raw)
             continue
+        if key == "ended_on":
+            db.set_ended_on(conn, args.slug, parse_value(key, raw))
+            continue
         if key not in columns:
-            sys.exit(f"unknown field {key!r}, expected state or one of {', '.join(sorted(columns))}")
+            sys.exit(f"unknown field {key!r}, expected state, ended_on or one of {', '.join(sorted(columns))}")
         value = parse_value(key, raw)
         if key in db.JSON_COLUMNS:
             value = json.dumps(value)
@@ -737,6 +612,7 @@ def cmd_suggest(args):
     seed_section(conn, sections.index(section), section)
     seed_game(conn, section, len(section["games"]) - 1, entry)
     conn.commit()
+    fill(conn, slugify(name))
     print(json.dumps(show(conn, slugify(name)), indent=2, ensure_ascii=False))
 
 
@@ -752,6 +628,7 @@ def main():
     steam.add_argument("--no-steam", action="store_true", help="the game isn't on Steam")
     add.add_argument("--trailer", help="YouTube video id, instead of searching")
     add.add_argument("--state", default="backlog", choices=db.STATES)
+    add.add_argument("--ended", help='when I finished or dropped it: 2026-12-23, 2024 or "unknown"')
     add.set_defaults(fn=cmd_add)
 
     set_ = sub.add_parser("set")
@@ -782,15 +659,15 @@ def main():
     suggest.add_argument("--dry-run", action="store_true", help="print what it found without adding it")
     suggest.set_defaults(fn=cmd_suggest)
 
-    prices = sub.add_parser("prices")
-    prices.add_argument("--notify", action="store_true", help=f"fire the {SALE_EVENT} event when there are new sales")
-    prices.set_defaults(fn=cmd_prices)
+    sub.add_parser("fill").set_defaults(fn=cmd_fill)
 
     args = parser.parse_args()
     try:
         args.fn(args)
     except db.NotFound as e:
         sys.exit(f"no game with slug {e}")
+    except ValueError as e:
+        sys.exit(str(e))
 
 
 if __name__ == "__main__":

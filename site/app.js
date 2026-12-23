@@ -1,335 +1,370 @@
-import {
-  $,
-  api,
-  bindDialogs,
-  byline,
-  el,
-  formatDate,
-  openDialog,
-  renderCard,
-  renderPlatforms,
-  releaseTag,
-  renderSaleTags,
-  scoreText,
-  STATES,
-  trailerButton,
-} from "./cards.js";
+// The page: three lists behind the tabs, the search and options bar, and the
+// sheets for a game and for its state.
 
-const page = document.body.dataset.page;
+import { details, playingCard, row } from "./game.js";
+import { arrange, facets, filterCount, isDone, matches, NO_FILTERS, PLATFORMS, STATES, VIEWS } from "./lists.js";
+import { $, api, closeDialog, el, icon, openDialog, toast } from "./ui.js";
+
 let data = await api("GET", "games");
-const render = page === "mine" ? renderMine : renderInspiration;
+let view = location.hash.slice(1) in VIEWS ? location.hash.slice(1) : "backlog";
+let query = "";
+const collapsed = new Set();
+const scrolled = {};
+
+// Each view's sorting, grouping and filters, which the phone remembers.
+const PREFS = "games-options";
+const options = Object.fromEntries(Object.keys(VIEWS).map((v) => [v, loadOptions(v)]));
+
+function loadOptions(name) {
+  const { defaults, sorts, groups } = VIEWS[name];
+  const saved = { ...NO_FILTERS, ...defaults, ...JSON.parse(localStorage.getItem(PREFS) ?? "{}")[name] };
+  if (!(saved.sort in sorts)) saved.sort = defaults.sort;
+  if (!(saved.group in groups)) saved.group = defaults.group;
+  return saved;
+}
+
+function setOptions(changes) {
+  Object.assign(options[view], changes);
+  localStorage.setItem(PREFS, JSON.stringify(options));
+  render();
+}
 
 // Changing the list
 
-// `undo`, if given, puts an Undo button in the toast.
 async function change(method, path, body, message, undo) {
   try {
     data = await api(method, path, body);
   } catch (e) {
     toast(`Couldn't save: ${e.message}`);
+    render();
     return;
   }
   render();
-  refreshDetails();
-  toast(message, undo);
+  renderDetails();
+  if (message) toast(message, undo);
 }
 
-const setState = (g, state) => {
-  const message = state === "backlog" && !g.list ? `Added ${g.name}` : `${g.name}: ${STATES[state]}`;
-  change("PUT", `list/${g.slug}`, { state }, message);
-};
+// Puts a game back where it was before a change.
+function undoTo(g) {
+  return async () => {
+    if (g.list) return change("PUT", `list/${g.slug}`, { restore: g.list });
+    await change("DELETE", `list/${g.slug}`);
+    if (g.notInterested) await change("PUT", `not-interested/${g.slug}`);
+  };
+}
+
+function setState(g, state) {
+  if (g.list?.state === state) return;
+  change("PUT", `list/${g.slug}`, { state }, `${g.name}: ${STATES[state]}`, undoTo(g));
+}
 
 function remove(g) {
-  if (!g.inspiration && !confirm(`Delete ${g.name}? It isn't in the inspiration set, so this deletes it for good.`)) {
-    return;
-  }
-  change("DELETE", `list/${g.slug}`, null, `Removed ${g.name}`);
+  // A game outside the inspiration set is deleted, which can't be undone.
+  if (!g.inspiration && !confirm(`Delete ${g.name}? It isn't in Inspiration, so this deletes it for good.`)) return;
+  change("DELETE", `list/${g.slug}`, null, `Removed ${g.name}`, g.inspiration && undoTo(g));
 }
 
 function setNotInterested(g, value) {
-  const path = `not-interested/${g.slug}`;
-  if (value) change("PUT", path, null, `Hid ${g.name}`, () => setNotInterested(g, false));
-  else change("DELETE", path, null, `${g.name} is back`);
+  const message = value ? `Hid ${g.name}` : `${g.name} is back`;
+  change(value ? "PUT" : "DELETE", `not-interested/${g.slug}`, null, message, () => setNotInterested(g, !value));
 }
 
-// Buttons for a game's place on my list: add it, or move it between states.
-function listActions(g) {
-  const bar = el("div", { class: "list-actions" });
-  const button = (label, onClick, cls = "") => {
-    const b = el("button", { class: `state-btn ${cls}` }, label);
-    b.addEventListener("click", (e) => {
-      e.stopPropagation();
-      onClick();
-    });
-    bar.append(b);
-    return b;
-  };
-  if (!g.list) {
-    button("Add to my list", () => setState(g, "backlog"), "state-add");
-    button("Add as next", () => setState(g, "next"));
-    if (g.notInterested) button("Interested after all", () => setNotInterested(g, false), "state-remove");
-    else button("Not interested", () => setNotInterested(g, true), "state-remove");
-    return bar;
+// The list
+
+function render() {
+  const { title } = VIEWS[view];
+  const opts = options[view];
+  const total = data.games.filter((g) => VIEWS[view].includes(g) && !(view === "inspiration" && g.notInterested)).length;
+  const groups = arrange(data, view, opts, query);
+  const shown = new Set(groups.flatMap((g) => g.games)).size;
+  const narrowed = query || filterCount(opts);
+
+  $("#title").textContent = title;
+  $("#count").textContent = narrowed ? `${shown} found` : total;
+  $("#clear").hidden = !filterCount(opts);
+  const badge = $("#badge");
+  badge.textContent = filterCount(opts);
+  badge.hidden = !filterCount(opts);
+  for (const tab of document.querySelectorAll("[data-view]")) {
+    tab.toggleAttribute("aria-current", tab.dataset.view === view);
   }
-  for (const [state, label] of Object.entries(STATES)) {
-    const b = button(label, () => setState(g, state));
-    b.setAttribute("aria-pressed", String(g.list.state === state));
-  }
-  button("Remove", () => remove(g), "state-remove");
-  return bar;
+
+  $("#list").replaceChildren(...groups.map((g) => section(g, narrowed)));
+  if (!groups.length) $("#list").append(el("p", { class: "empty" }, narrowed ? "No games match." : EMPTY[view]));
+  if (query) $("#list").append(...elsewhere());
 }
 
-let toastTimer;
-function toast(message, undo) {
-  const t = $("#toast");
-  t.replaceChildren(message);
-  if (undo) {
-    const b = el("button", { class: "toast-action" }, "Undo");
-    b.addEventListener("click", () => {
-      t.classList.remove("show");
-      undo();
-    });
-    t.append(b);
-  }
-  t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), undo ? 5000 : 2200);
+// Searching one list also says how many games the others have.
+function elsewhere() {
+  return Object.keys(VIEWS)
+    .filter((v) => v !== view)
+    .map((v) => [v, data.games.filter((g) => VIEWS[v].includes(g) && matches(g, NO_FILTERS, query)).length])
+    .filter(([, n]) => n)
+    .map(([v, n]) => el("button", { class: "elsewhere", onclick: () => show(v) }, `${n} in ${VIEWS[v].title}`, icon("chevron")));
 }
 
-// Backlog
-
-function mine(state) {
-  return data.games
-    .filter((g) => g.list?.state === state)
-    .sort((a, b) => b.list.stateAt.localeCompare(a.list.stateAt));
+function show(name) {
+  scrolled[view] = scrollY;
+  view = name;
+  history.replaceState(history.state, "", `#${view}`);
+  render();
+  scrollTo(0, query ? 0 : (scrolled[view] ?? 0));
 }
 
-function renderMine() {
-  const root = $("#mine");
-  root.replaceChildren();
-  if (!data.games.some((g) => g.list)) {
-    root.append(
-      el("p", { class: "empty" }, "Your list is empty. Tell the agent about a game you want to play, or add some from "),
+const EMPTY = {
+  backlog: "Nothing here yet. Add games from Inspiration, or name one in the chat.",
+  played: "Nothing here yet. Mark a game Played, or send a list of games you've played in the chat.",
+  inspiration: "Nothing left to consider. The next search adds more.",
+};
+
+function section({ key, title, games }, narrowed) {
+  const byState = view === "backlog" && options.backlog.group === "state";
+  const canOrder = byState && key === "next" && !narrowed && games.length > 1;
+  const items =
+    byState && key === "playing" && games.length === 1
+      ? games.map((g) => playingCard(g, { onOpen: () => openGame(g), actions: playingActions(g) }))
+      : games.map((g) => row(g, { onOpen: () => openGame(g), action: rowAction(g), grip: canOrder && grip(g) }));
+  const rows = el("div", { class: "rows" }, ...items);
+  if (title == null) return rows;
+  const id = `${view}/${options[view].group}/${key}`;
+  const group = el(
+    "details",
+    { class: "group", open: !collapsed.has(id) },
+    el("summary", {}, el("h2", {}, title), el("span", { class: "count" }, String(games.length)), icon("chevron")),
+    rows,
+  );
+  group.addEventListener("toggle", () => (group.open ? collapsed.delete(id) : collapsed.add(id)));
+  return group;
+}
+
+function rowAction(g) {
+  if (g.list) {
+    return el(
+      "button",
+      { class: `row-action is-${g.list.state}`, "aria-label": `${STATES[g.list.state]}. Move ${g.name}`, onclick: () => openStates(g) },
+      icon(g.list.state),
     );
-    root.lastChild.append(el("a", { href: "inspiration.html" }, "Inspiration"), ".");
-    return;
   }
-
-  const next = mine("next");
-  root.append(sectionHead("Up next", next.length, "next"));
-  if (next.length) {
-    const heroes = el("div", { class: "heroes" });
-    heroes.append(...next.map(heroCard));
-    root.append(heroes);
-  } else {
-    root.append(el("p", { class: "section-intro" }, "Nothing yet. Tap + Next on a game below and it shows up here."));
+  if (g.notInterested) {
+    return el("button", { class: "row-action text", onclick: () => setNotInterested(g, false) }, "Bring back");
   }
-
-  for (const state of ["playing", "backlog", "played", "dropped"]) {
-    const games = mine(state);
-    if (!games.length) continue;
-    root.append(sectionHead(STATES[state], games.length, state));
-    const rows = el("div", { class: "rows" });
-    rows.append(...games.map(row));
-    root.append(rows);
-  }
-}
-
-function sectionHead(title, count, state) {
-  const head = el("div", { class: `section-head section-head-${state}` });
-  head.append(el("h2", {}, title), el("span", { class: "count" }, String(count)));
-  return head;
-}
-
-function heroCard(g) {
-  const card = el("article", { class: "hero-card", tabindex: "0" });
-  card.addEventListener("click", () => openDetails(g));
-  const media = el("div", { class: "card-media" });
-  if (g.images.header) media.append(el("img", { src: g.images.header, alt: "", loading: "lazy" }));
-  if (g.trailer) media.append(trailerButton(g));
-  const body = el("div", { class: "hero-body" });
-  body.append(
-    el("h3", {}, g.name),
-    el("p", { class: "by" }, [byline(g), scoreText(g)].filter(Boolean).join(" · ")),
-    renderPlatforms(g),
-  );
-  const release = releaseTag(g);
-  if (release) body.append(release);
-  const tags = renderSaleTags(g);
-  if (tags) body.append(tags);
-  const actions = el("div", { class: "hero-actions" });
-  for (const [label, state] of [["Start playing", "playing"], ["Not next", "backlog"]]) {
-    const b = el("button", { class: "state-btn" }, label);
-    b.addEventListener("click", (e) => {
-      e.stopPropagation();
-      setState(g, state);
-    });
-    actions.append(b);
-  }
-  body.append(actions);
-  card.append(media, body);
-  return card;
-}
-
-function row(g) {
-  const r = el("article", { class: `row row-${g.list.state}`, tabindex: "0" });
-  r.addEventListener("click", () => openDetails(g));
-  const text = el("div", { class: "row-text" });
-  const meta = el("div", { class: "row-meta" });
-  if (scoreText(g)) meta.append(el("span", { class: "row-score" }, scoreText(g)));
-  const release = releaseTag(g);
-  if (release) meta.append(release);
-  meta.append(renderPlatforms(g));
-  const tags = renderSaleTags(g);
-  if (tags) meta.append(tags);
-  text.append(el("h3", {}, g.name), el("p", { class: "by" }, g.team ?? ""), meta);
-  const img = g.images.header ? el("img", { src: g.images.header, alt: "", loading: "lazy" }) : el("div", { class: "row-noimg" });
-  r.append(img, text);
-  if (g.list.state === "backlog") {
-    const b = el("button", { class: "state-btn row-next" }, "+ Next");
-    b.addEventListener("click", (e) => {
-      e.stopPropagation();
-      setState(g, "next");
-    });
-    r.append(b);
-  } else {
-    r.append(el("span", { class: "row-more", "aria-hidden": "true" }, "···"));
-  }
-  return r;
-}
-
-// The details dialog shows the full card with every list action.
-
-let detailsSlug = null;
-
-function openDetails(g) {
-  detailsSlug = g.slug;
-  refreshDetails();
-  openDialog($("#game-modal"));
-}
-
-function refreshDetails() {
-  const modal = $("#game-modal");
-  if (!modal || !detailsSlug) return;
-  const g = data.games.find((x) => x.slug === detailsSlug);
-  if (!g || !g.list) {
-    if (modal.open) modal.close();
-    return;
-  }
-  $("#game-title").textContent = g.name;
-  $("#game-body").replaceChildren(renderCard(g, listActions(g)));
-}
-
-// Inspiration
-
-const filters = { section: "all", tgaOnly: false, showHidden: false, query: "", sort: "added" };
-
-// A game on my list shows under Backlog instead, so adding a game moves it
-// there, and taking it off the list brings it back here.
-function inspirationGames() {
-  const sectionOrder = Object.fromEntries(data.sections.map((s, i) => [s.id, i]));
-  return data.games
-    .filter((g) => g.inspiration && !g.list)
-    .map((g) => ({ ...g, order: sectionOrder[g.inspiration.section] * 100 + g.inspiration.position }));
-}
-
-function renderInspiration() {
-  const games = inspirationGames();
-  const newest = data.games.map((g) => g.inspiration?.added).filter(Boolean).sort().at(-1);
-  $("#asof").textContent = newest ? `Last updated ${formatDate(newest, { year: "numeric" })}` : "";
-  renderPicks(games.filter((g) => !g.notInterested));
-  const hidden = games.filter((g) => g.notInterested).length;
-  const showHidden = $("#show-hidden");
-  showHidden.hidden = !hidden && !filters.showHidden;
-  showHidden.textContent = `Not interested (${hidden})`;
-  const visible = sortGames(games.filter(matches));
-  const grid = el("div", { class: "grid" });
-  for (const g of visible) {
-    const card = renderCard(g, listActions(g));
-    if (g.notInterested) card.classList.add("card-not-interested");
-    if (g.inspiration.pick) card.querySelector(".card-media").append(el("span", { class: "ribbon" }, "Start here"));
-    grid.append(card);
-  }
-  $("#games").replaceChildren(grid);
-  if (!visible.length) $("#games").append(el("p", { class: "empty" }, "No games match. Try another search or filter."));
-}
-
-const COUNT_WORDS = ["none", "one", "two", "three", "four"];
-
-function renderPicks(games) {
-  const picks = games.filter((g) => g.inspiration.pick).sort((a, b) => a.order - b.order);
-  $("#picks-section").hidden = !picks.length;
-  $("#picks-title").textContent = `If you only play ${COUNT_WORDS[picks.length] ?? picks.length}`;
-  $("#picks").replaceChildren(
-    ...picks.map((g) => {
-      const a = el("a", { class: "pick", href: `#${g.slug}` });
-      a.append(
-        el("img", { src: g.images.header, alt: "", loading: "lazy" }),
-        el("span", { class: "pick-name" }, g.name),
-        el("span", { class: "pick-meta" }, [g.team, scoreText(g)].filter(Boolean).join(" · ")),
-      );
-      return a;
-    }),
+  return el(
+    "button",
+    { class: "row-action is-add", "aria-label": `Add ${g.name} to the backlog`, onclick: () => setState(g, "backlog") },
+    icon("add"),
   );
 }
 
-function matches(g) {
-  if (g.notInterested !== filters.showHidden) return false;
-  if (filters.section !== "all" && g.inspiration.section !== filters.section) return false;
-  if (filters.tgaOnly && !g.inspiration.tga.length) return false;
-  if (!filters.query) return true;
-  const hay = [g.name, g.team, g.publisher, g.teamNote, g.summary, ...g.genres, ...g.platforms, ...g.inspiration.tga]
-    .join(" ")
-    .toLowerCase();
-  return filters.query
-    .toLowerCase()
-    .split(/\s+/)
-    .every((word) => hay.includes(word));
+function playingActions(g) {
+  return [
+    el("button", { class: "primary", onclick: () => setState(g, "played") }, icon("played"), "Played it"),
+    el("button", { onclick: () => setState(g, "paused") }, icon("paused"), "Pause"),
+    el("button", { onclick: () => openStates(g), "aria-label": `Move ${g.name}` }, "More"),
+  ];
 }
 
-function sortGames(list) {
-  const best = (g) => Math.max(g.mc ?? 0, g.oc ?? 0);
-  const reviews = (g) => (g.mcReviews ?? 0) + (g.ocReviews ?? 0);
-  const by = {
-    // The newest batch first, each batch in the order it was curated in.
-    added: (a, b) => b.inspiration.added.localeCompare(a.inspiration.added) || a.order - b.order,
-    score: (a, b) => best(b) - best(a) || reviews(b) - reviews(a),
-    reviews: (a, b) => reviews(b) - reviews(a),
-    newest: (a, b) => b.released.localeCompare(a.released),
-    oldest: (a, b) => a.released.localeCompare(b.released),
-    name: (a, b) => a.name.localeCompare(b.name),
-  }[filters.sort];
-  return [...list].sort(by);
+// Dragging a game in Up next by its grip. The other rows move out of the way
+// in the page itself, and the dragged one follows the finger.
+function grip(g) {
+  const handle = el("button", { class: "grip", "aria-label": `Reorder ${g.name}` }, icon("grip"));
+  handle.addEventListener("pointerdown", (down) => {
+    down.preventDefault();
+    const dragged = handle.closest(".row");
+    const list = dragged.parentElement;
+    const slugs = () => [...list.children].map((r) => r.dataset.slug);
+    const before = slugs().join();
+    let startY = down.clientY;
+    handle.setPointerCapture(down.pointerId);
+    dragged.classList.add("dragged");
+    const move = (e) => {
+      const { previousElementSibling: above, nextElementSibling: below } = dragged;
+      if (below && e.clientY - startY > below.offsetHeight / 2) {
+        startY += below.offsetHeight;
+        dragged.before(below);
+      } else if (above && startY - e.clientY > above.offsetHeight / 2) {
+        startY -= above.offsetHeight;
+        dragged.after(above);
+      }
+      dragged.style.transform = `translateY(${e.clientY - startY}px)`;
+    };
+    const drop = () => {
+      handle.removeEventListener("pointermove", move);
+      dragged.classList.remove("dragged");
+      dragged.style.transform = "";
+      if (slugs().join() !== before) change("PUT", "next-order", { slugs: slugs() });
+    };
+    handle.addEventListener("pointermove", move);
+    handle.addEventListener("lostpointercapture", drop, { once: true });
+  });
+  return handle;
 }
 
-function bindInspirationControls() {
-  for (const chip of document.querySelectorAll("[data-section]")) {
-    chip.addEventListener("click", () => {
-      filters.section = chip.dataset.section;
-      for (const c of document.querySelectorAll("[data-section]")) c.setAttribute("aria-pressed", String(c === chip));
-      renderInspiration();
-    });
+// The sheet that moves a game to another state
+
+function openStates(g) {
+  const pick = (action) => () => {
+    closeDialog();
+    action();
+  };
+  $("#states-title").textContent = g.name;
+  $("#states-body").replaceChildren(
+    ...Object.entries(STATES).map(([state, label]) =>
+      el("button", { "aria-pressed": String(g.list.state === state), onclick: pick(() => setState(g, state)) }, icon(state), label),
+    ),
+    el("button", { class: "danger", onclick: pick(() => remove(g)) }, icon("remove"), "Remove from my list"),
+  );
+  openDialog($("#states"));
+}
+
+// The sheet with everything about a game
+
+let openSlug = null;
+
+function openGame(g) {
+  openSlug = g.slug;
+  renderDetails();
+  openDialog($("#game"), () => (openSlug = null));
+}
+
+function renderDetails() {
+  if (!openSlug) return;
+  const g = data.games.find((x) => x.slug === openSlug);
+  if (!g) return closeDialog();
+  $("#game").setAttribute("aria-label", g.name);
+  $("#game-body").replaceChildren(...details(g, controls(g)));
+}
+
+function controls(g) {
+  const button = (state, label = STATES[state]) =>
+    el("button", { "aria-pressed": String(g.list?.state === state), onclick: () => setState(g, state) }, icon(state), label);
+  const states = el("div", { class: "state-grid" }, ...Object.keys(STATES).map((s) => button(s)));
+  if (g.list) {
+    return [states, isDone(g) && endedOn(g), el("button", { class: "quiet danger", onclick: () => remove(g) }, "Remove from my list")];
   }
-  $("#tga-only").addEventListener("click", (e) => {
-    filters.tgaOnly = !filters.tgaOnly;
-    e.currentTarget.setAttribute("aria-pressed", String(filters.tgaOnly));
-    renderInspiration();
-  });
-  $("#show-hidden").addEventListener("click", (e) => {
-    filters.showHidden = !filters.showHidden;
-    e.currentTarget.setAttribute("aria-pressed", String(filters.showHidden));
-    renderInspiration();
-  });
-  $("#search").addEventListener("input", (e) => {
-    filters.query = e.target.value.trim();
-    renderInspiration();
-  });
-  $("#sort").addEventListener("change", (e) => {
-    filters.sort = e.target.value;
-    renderInspiration();
+  return [
+    states,
+    el(
+      "button",
+      { class: "quiet", onclick: () => setNotInterested(g, !g.notInterested) },
+      g.notInterested ? "Interested after all" : "Not interested",
+    ),
+  ];
+}
+
+function endedOn(g) {
+  const date = g.list.endedOn;
+  const input = el("input", { type: "date", value: date?.length > 4 ? date : null });
+  input.addEventListener("change", () => change("PUT", `list/${g.slug}`, { endedOn: input.value || null }, "Date saved", undoTo(g)));
+  return el(
+    "label",
+    { class: "ended" },
+    g.list.state === "played" ? "Finished" : "Dropped",
+    date?.length === 4 && el("b", {}, date),
+    input,
+  );
+}
+
+// The sort, group and filter sheet
+
+function renderOptions() {
+  const { sorts, groups } = VIEWS[view];
+  const opts = options[view];
+  const counts = facets(data, view, opts);
+  const set = (changes) => {
+    setOptions(changes);
+    renderOptions();
+  };
+  const chip = (label, on, onclick, count) =>
+    el("button", { class: "chip", "aria-pressed": String(on), onclick }, label, count != null && el("small", {}, String(count)));
+  const choose = (key, choices) =>
+    Object.entries(choices).map(([id, { label }]) => chip(label, opts[key] === id, () => set({ [key]: id })));
+  const toggles = (key, names) =>
+    names
+      .filter((n) => counts[key][n] || opts[key].includes(n))
+      .map((n) => {
+        const on = opts[key].includes(n);
+        const next = on ? opts[key].filter((x) => x !== n) : [...opts[key], n];
+        return chip(PLATFORMS[n] ?? n, on, () => set({ [key]: next }), counts[key][n] ?? 0);
+      });
+  const field = (label, chips) => chips.length > 0 && el("fieldset", {}, el("legend", {}, label), el("div", { class: "chips" }, ...chips));
+
+  $("#options-body").replaceChildren(
+    ...[
+      field("Sort by", choose("sort", sorts)),
+      field("Group by", choose("group", groups)),
+      field("Platform", toggles("platforms", Object.keys(PLATFORMS))),
+      field("Genre", toggles("genres", [...new Set([...Object.keys(counts.genres), ...opts.genres])].sort())),
+      view === "inspiration" &&
+        field("Show only", [
+          chip("Game Awards nominees", opts.awards, () => set({ awards: !opts.awards })),
+          chip("Not interested", opts.hidden, () => set({ hidden: !opts.hidden })),
+        ]),
+    ].filter(Boolean),
+  );
+  const shown = new Set(arrange(data, view, opts, query).flatMap((g) => g.games)).size;
+  $("#options-done").textContent = shown === 1 ? "Show 1 game" : `Show ${shown} games`;
+}
+
+// The bar at the bottom
+
+for (const slot of document.querySelectorAll("[data-icon]")) slot.replaceWith(icon(slot.dataset.icon));
+
+$("#options-button").addEventListener("click", () => {
+  renderOptions();
+  openDialog($("#options"));
+});
+$("#options-reset").addEventListener("click", () => {
+  setOptions({ ...NO_FILTERS, ...VIEWS[view].defaults });
+  renderOptions();
+});
+$("#clear").addEventListener("click", () => setOptions(NO_FILTERS));
+
+const search = $("#search");
+function setQuery(value) {
+  query = value.trim();
+  $("#search-clear").hidden = !value;
+  render();
+  scrollTo(0, 0);
+}
+search.addEventListener("input", () => setQuery(search.value));
+// The keyboard's search key only has to put the keyboard away.
+$("#search-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  search.blur();
+});
+$("#search-clear").addEventListener("click", () => {
+  search.value = "";
+  setQuery("");
+});
+
+for (const tab of document.querySelectorAll("[data-view]")) {
+  tab.addEventListener("click", () => {
+    if (tab.dataset.view === view) return scrollTo({ top: 0, behavior: "smooth" });
+    show(tab.dataset.view);
   });
 }
 
-bindDialogs();
-if (page === "inspiration") bindInspirationControls();
+// iOS puts the keyboard over the bar, so lift the bar above it.
+const viewport = window.visualViewport;
+function lift() {
+  const covered = document.documentElement.clientHeight - viewport.height - viewport.offsetTop;
+  const typing = document.activeElement === search && covered > 120;
+  $("#bar").classList.toggle("typing", typing);
+  $("#bar").style.transform = typing ? `translateY(${-covered}px)` : "";
+}
+viewport.addEventListener("resize", lift);
+viewport.addEventListener("scroll", lift);
+
+// The Home Screen app stays open for days, so catch up when it's back in view.
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState !== "visible") return;
+  try {
+    data = await api("GET", "games");
+  } catch {
+    return; // Offline: keep showing what it has.
+  }
+  render();
+  renderDetails();
+});
+
 render();

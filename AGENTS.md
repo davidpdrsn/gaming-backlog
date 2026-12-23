@@ -1,22 +1,33 @@
 # Games to play
 
 A list of games David wants to play, served from butbox to his tailnet at
-https://games.tailbfde08.ts.net/. It has two pages:
+https://games.tailbfde08.ts.net/. David only uses it on his phone, as a Home
+Screen app, so design and test it at phone size. It is one page with three
+lists behind tabs:
 
-- Backlog (`site/index.html`): the games on his list, grouped by state. The
-  states are backlog, next, playing, played and dropped.
-- Inspiration (`site/inspiration.html`): one list of games to consider, the
-  most recently added first. The sections of `data/inspiration.json` are the
-  batches they came in: the best indie games of 2026 from research done on
-  26 Nov 2026, the to-play list from David's old Google Sheet "Games",
-  added 1 Dec 2026, and "From gaming sites", which the suggestion search below
-  adds to twice a week. Each section's `added` date orders the list, or a
-  game's own `added` date when it has one, and the sections are also its
-  filter chips, which `site/inspiration.html` lists. Each card can be added to the list, which
-  moves it to Backlog until it leaves the list again, or marked "Not
-  interested", which hides it until he undoes it. A game whose Metacritic page
-  misses its ports, such as Red Dead Redemption, lists its `platforms` in
-  `data/inspiration.json`.
+- Backlog: the games on his list in the states playing, next, paused and
+  backlog. He orders Up next by dragging.
+- Played: the games in the states played and dropped, grouped by the year he
+  finished them.
+- Inspiration: games to consider, the most recently added first. The sections
+  of `data/inspiration.json` are the batches they came in: the best indie games
+  of 2026 from research done on 26 Nov 2026, the to-play list from David's old
+  Google Sheet "Games", added 1 Dec 2026, and "From gaming sites", which the
+  suggestion search below adds to twice a week. Each section's `added` date
+  orders the list, or a game's own `added` date when it has one. A game can be
+  added to the list, which moves it to Backlog until it leaves the list again,
+  or marked "Not interested", which hides it until he undoes it. A game whose
+  Metacritic page misses its ports, such as Red Dead Redemption, lists its
+  `platforms` in `data/inspiration.json`.
+
+Each list can be searched, sorted, grouped and filtered, and the phone
+remembers the choice. `site/lists.js` has that logic, `site/game.js` a game's
+row and details, `site/ui.js` the dialogs and helpers, and `site/app.js` the
+page. The genres come from Steam's player tags, which `GENRES` in
+`scripts/db.py` maps.
+
+David wants plain lists: no ratings, notes, prices, picks for him or adding
+games on the site.
 
 Everything lives in SQLite at `~/.local/share/games/games.db`,
 next to the images in `img/` and the lookup cache in `cache/`. `GAMES_DATA`
@@ -65,11 +76,20 @@ When David names a game he wants to play or was recommended:
    oc_path=20180/esoteric-ebb`.
 4. Optionally set `team_note`, a short line about the studio such as "Makers
    of Furi and Haven" or "Solo developer".
-5. Tell David what you added: name, studio, scores, platforms and trailer,
-   and the price if it's on sale.
+5. A game that isn't on Steam has no `tags`, so set a few of Steam's that fit,
+   such as `tags='["Life Sim", "Cozy"]'`.
+6. Tell David what you added: name, studio, scores, platforms and trailer.
 
 A game that isn't on Steam gets YouTube thumbnails for images. You can set
 `images` by hand, as `data/inspiration.json` does for Orbitals.
+
+## Adding played games
+
+David may send names of games he has played, with or without years. Add each
+with `python3 scripts/games.py add "Name" --state played --ended 2023`, or
+`--state dropped`. `--ended` takes a date, a year or `unknown`, and without it
+the game ended today. Check that each is the right game on Metacritic and
+Steam, as above. `set SLUG ended_on=2023` changes when it ended.
 
 ## Suggestions
 
@@ -110,23 +130,10 @@ on butbox) every 3.5 days, and that chat starts an agent that does this:
 5. End with the games you added, each with its studio, scores, platforms and
    why, or say that nothing new fit.
 
-## Sales
-
-`python3 scripts/games.py prices` checks the Steam (in euros), PlayStation
-Store and Nintendo eShop (both in Danish kroner) prices of the games in backlog
-and next, stores them in the `prices` table and prints the sales that started
-since the last check. PS Plus prices are left out. The site shows sale tags on
-the list and the prices in a game's dialog.
-
-Two watches on butbox run it. Watch 16 runs `prices --notify` every 3 days at
-10:00. `--notify` fires the agent app's `games-on-sale` event when there are
-new sales, and watch 15 turns that into a message to the chat "Gaming backlog"
-(642 on butbox), which tells David.
+## Running it
 
 `python3 scripts/games.py --help` lists every command. `show SLUG` prints a
 game, and `set` changes any field.
-
-## Running it
 
 - `flake.nix` builds the site as a package. Its program runs `scripts/serve.py`
   on `$PORT`. It runs on butbox as the tailnet site `games`, from
@@ -137,5 +144,6 @@ game, and `set` changes any field.
   the site, so it changes what the site shows.
 - `python3 scripts/games.py seed` loads `data/inspiration.json` into the
   database and downloads missing images. It leaves the list alone. A new data
-  directory needs it before the site works.
+  directory needs it before the site works, and then `fill`, which looks up the
+  Steam tags and store pages that games miss.
 - `scripts/make-icons.sh` renders `icons/icon.svg` into the Home Screen icons.
