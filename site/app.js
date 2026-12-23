@@ -8,6 +8,7 @@ import { $, api, closeDialog, el, icon, openDialog, toast } from "./ui.js";
 let data = await api("GET", "games");
 let view = location.hash.slice(1) in VIEWS ? location.hash.slice(1) : "backlog";
 let query = "";
+const scroller = $("#scroller");
 const collapsed = new Set();
 const scrolled = {};
 
@@ -104,11 +105,11 @@ function elsewhere() {
 }
 
 function show(name) {
-  scrolled[view] = scrollY;
+  scrolled[view] = scroller.scrollTop;
   view = name;
   history.replaceState(history.state, "", `#${view}`);
   render();
-  scrollTo(0, query ? 0 : (scrolled[view] ?? 0));
+  scroller.scrollTo(0, query ? 0 : (scrolled[view] ?? 0));
 }
 
 const EMPTY = {
@@ -324,7 +325,7 @@ function setQuery(value) {
   query = value.trim();
   $("#search-clear").hidden = !value;
   render();
-  scrollTo(0, 0);
+  scroller.scrollTo(0, 0);
 }
 search.addEventListener("input", () => setQuery(search.value));
 // The keyboard's search key only has to put the keyboard away.
@@ -339,21 +340,32 @@ $("#search-clear").addEventListener("click", () => {
 
 for (const tab of document.querySelectorAll("[data-view]")) {
   tab.addEventListener("click", () => {
-    if (tab.dataset.view === view) return scrollTo({ top: 0, behavior: "smooth" });
+    if (tab.dataset.view === view) return scroller.scrollTo({ top: 0, behavior: "smooth" });
     show(tab.dataset.view);
   });
 }
 
-// iOS puts the keyboard over the bar, so lift the bar above it.
+// The keyboard covers the bottom of the page, and iOS also pushes the page up
+// to show the search field. So while I type, the list and the bar take up only
+// the part of the page I can see.
 const viewport = window.visualViewport;
-function lift() {
-  const covered = document.documentElement.clientHeight - viewport.height - viewport.offsetTop;
-  const typing = document.activeElement === search && covered > 120;
-  $("#bar").classList.toggle("typing", typing);
-  $("#bar").style.transform = typing ? `translateY(${-covered}px)` : "";
+function fitAboveKeyboard() {
+  const height = document.documentElement.clientHeight;
+  const typing = document.activeElement === search && height - viewport.height > 120;
+  const top = typing ? viewport.offsetTop : 0;
+  const bottom = typing ? Math.max(0, height - viewport.height - top) : 0;
+  document.body.classList.toggle("typing", typing);
+  document.body.style.setProperty("--above", `${top}px`);
+  document.body.style.setProperty("--below", `${bottom}px`);
 }
-viewport.addEventListener("resize", lift);
-viewport.addEventListener("scroll", lift);
+viewport.addEventListener("resize", fitAboveKeyboard);
+viewport.addEventListener("scroll", fitAboveKeyboard);
+search.addEventListener("focus", fitAboveKeyboard);
+search.addEventListener("blur", () => {
+  fitAboveKeyboard();
+  // iOS can leave the page pushed up after the keyboard is gone.
+  window.scrollTo(0, 0);
+});
 
 // The Home Screen app stays open for days, so catch up when it's back in view.
 document.addEventListener("visibilitychange", async () => {
