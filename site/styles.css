@@ -16,7 +16,6 @@
   --ok: #facc15;
   --gutter: 16px;
   --width: 560px;
-  --header: 60px;
   --top: env(safe-area-inset-top, 0px);
   --bottom: env(safe-area-inset-bottom, 0px);
   color-scheme: dark;
@@ -164,8 +163,7 @@ header {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  height: var(--header);
-  padding: 15px var(--gutter) 0;
+  padding: 16px var(--gutter) 8px;
 }
 
 h1 {
@@ -173,32 +171,6 @@ h1 {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
-}
-
-/* The search field takes the place of the header, so the list stays put. */
-.searchbar {
-  position: fixed;
-  z-index: 3;
-  inset: var(--top) 0 auto;
-  display: none;
-  align-items: center;
-  gap: 14px;
-  max-width: var(--width);
-  height: var(--header);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-
-.searching .searchbar {
-  display: flex;
-}
-
-.searching .scroller {
-  top: calc(var(--top) + var(--header));
-}
-
-.searching header {
-  display: none;
 }
 
 .clear {
@@ -516,11 +488,52 @@ button.primary {
   color: var(--muted);
 }
 
-.search > button {
+#search-open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.search-clear {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
+}
+
+/* The field while I type. app.js sets --keyboard, the height of what's below. */
+.searchbar {
+  position: fixed;
+  z-index: 5;
+  inset: var(--top) 0 auto;
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+  border-top: 1px solid var(--line);
+  background: #181411;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.typing .searchbar {
+  inset: auto 0 var(--keyboard);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* iOS shows what's behind the keyboard at its edges, so nothing may be there. */
+.typing .searchbar::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: var(--keyboard);
+  background: inherit;
+}
+
+.typing .toast {
+  bottom: calc(var(--keyboard) + 76px);
 }
 
 .options-button {

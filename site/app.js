@@ -320,35 +320,52 @@ $("#options-reset").addEventListener("click", () => {
 });
 $("#clear").addEventListener("click", () => setOptions(NO_FILTERS));
 
-// Searching. The field opens at the top of the screen, in place of the title,
-// though the button for it is at the bottom: iOS pushes the whole page up to
-// show a field that the keyboard would cover.
+// Searching. The field I type in sits right above the keyboard. iOS pushes the
+// whole page up when a field gets the focus where the keyboard will cover it,
+// so the field gets the focus unseen at the top of the screen, and moves down
+// and shows once the keyboard's height is known.
 
 const search = $("#search");
+const viewport = window.visualViewport;
+let placeTimer;
+
 function setQuery(value) {
   query = value.trim();
-  $("#search-clear").hidden = !value;
+  for (const button of document.querySelectorAll(".search-clear")) button.hidden = !value;
   $("#search-label").textContent = query || "Search";
   render();
   scroller.scrollTo(0, 0);
 }
+
+function placeSearch() {
+  if (document.activeElement !== search) return;
+  // Without a keyboard on the screen, the field covers the button for it.
+  const height = document.documentElement.clientHeight;
+  const covered = height - viewport.height - viewport.offsetTop;
+  const above = Math.max(covered, height - $(".tools").getBoundingClientRect().bottom - 10);
+  document.body.style.setProperty("--keyboard", `${above}px`);
+  document.body.classList.add("typing");
+}
+
 $("#search-open").addEventListener("click", () => {
-  document.body.classList.add("searching");
-  scroller.scrollTo(0, 0);
   search.focus({ preventScroll: true });
+  placeTimer = setTimeout(placeSearch, 600);
 });
-$("#search-cancel").addEventListener("click", () => {
-  search.blur();
-  document.body.classList.remove("searching");
-  search.value = "";
-  setQuery("");
+viewport.addEventListener("resize", placeSearch);
+viewport.addEventListener("scroll", placeSearch);
+search.addEventListener("blur", () => {
+  clearTimeout(placeTimer);
+  document.body.classList.remove("typing");
 });
 search.addEventListener("input", () => setQuery(search.value));
-$("#search-clear").addEventListener("click", () => {
-  search.value = "";
-  setQuery("");
-  search.focus({ preventScroll: true });
-});
+for (const button of document.querySelectorAll(".search-clear")) {
+  // Keeps the focus in the field, and with it the keyboard.
+  button.addEventListener("mousedown", (e) => e.preventDefault());
+  button.addEventListener("click", () => {
+    search.value = "";
+    setQuery("");
+  });
+}
 // The keyboard goes away with its search key and when I scroll the results.
 $("#searchbar").addEventListener("submit", (e) => {
   e.preventDefault();

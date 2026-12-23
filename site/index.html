@@ -15,15 +15,6 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <form class="searchbar" id="searchbar" role="search">
-      <div class="search">
-        <span data-icon="search"></span>
-        <input id="search" type="search" placeholder="Name, studio or genre" aria-label="Search" autocomplete="off" autocorrect="off" enterkeyhint="search" />
-        <button type="button" id="search-clear" aria-label="Clear search" hidden><span data-icon="close"></span></button>
-      </div>
-      <button type="button" class="quiet" id="search-cancel">Cancel</button>
-    </form>
-
     <div class="scroller" id="scroller">
       <header>
         <h1 id="title"></h1>
@@ -35,7 +26,10 @@
 
     <div class="bar" id="bar">
       <div class="tools">
-        <button class="search" id="search-open"><span data-icon="search"></span><span id="search-label">Search</span></button>
+        <div class="search">
+          <button id="search-open"><span data-icon="search"></span><span id="search-label">Search</span></button>
+          <button class="search-clear" aria-label="Clear search" hidden><span data-icon="close"></span></button>
+        </div>
         <button class="options-button" id="options-button" aria-label="Sort and filter">
           <span data-icon="options"></span>
           <span class="badge" id="badge" hidden></span>
@@ -47,6 +41,14 @@
         <button data-view="inspiration"><span data-icon="inspiration"></span>Inspiration</button>
       </nav>
     </div>
+
+    <form class="searchbar" id="searchbar" role="search">
+      <div class="search">
+        <span data-icon="search"></span>
+        <input id="search" type="search" placeholder="Name, studio or genre" aria-label="Search" autocomplete="off" autocorrect="off" enterkeyhint="search" />
+        <button type="button" class="search-clear" aria-label="Clear search" hidden><span data-icon="close"></span></button>
+      </div>
+    </form>
 
     <dialog tabindex="-1" class="full" id="game">
       <button class="close" data-close aria-label="Close"><span data-icon="close"></span></button>
