@@ -320,23 +320,41 @@ $("#options-reset").addEventListener("click", () => {
 });
 $("#clear").addEventListener("click", () => setOptions(NO_FILTERS));
 
+// Searching. The field opens at the top of the screen, in place of the title,
+// though the button for it is at the bottom: iOS pushes the whole page up to
+// show a field that the keyboard would cover.
+
 const search = $("#search");
 function setQuery(value) {
   query = value.trim();
   $("#search-clear").hidden = !value;
+  $("#search-label").textContent = query || "Search";
   render();
   scroller.scrollTo(0, 0);
 }
-search.addEventListener("input", () => setQuery(search.value));
-// The keyboard's search key only has to put the keyboard away.
-$("#search-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  search.blur();
+$("#search-open").addEventListener("click", () => {
+  document.body.classList.add("searching");
+  scroller.scrollTo(0, 0);
+  search.focus({ preventScroll: true });
 });
-$("#search-clear").addEventListener("click", () => {
+$("#search-cancel").addEventListener("click", () => {
+  search.blur();
+  document.body.classList.remove("searching");
   search.value = "";
   setQuery("");
 });
+search.addEventListener("input", () => setQuery(search.value));
+$("#search-clear").addEventListener("click", () => {
+  search.value = "";
+  setQuery("");
+  search.focus({ preventScroll: true });
+});
+// The keyboard goes away with its search key and when I scroll the results.
+$("#searchbar").addEventListener("submit", (e) => {
+  e.preventDefault();
+  search.blur();
+});
+scroller.addEventListener("touchmove", () => search.blur(), { passive: true });
 
 for (const tab of document.querySelectorAll("[data-view]")) {
   tab.addEventListener("click", () => {
@@ -344,28 +362,6 @@ for (const tab of document.querySelectorAll("[data-view]")) {
     show(tab.dataset.view);
   });
 }
-
-// The keyboard covers the bottom of the page, and iOS also pushes the page up
-// to show the search field. So while I type, the list and the bar take up only
-// the part of the page I can see.
-const viewport = window.visualViewport;
-function fitAboveKeyboard() {
-  const height = document.documentElement.clientHeight;
-  const typing = document.activeElement === search && height - viewport.height > 120;
-  const top = typing ? viewport.offsetTop : 0;
-  const bottom = typing ? Math.max(0, height - viewport.height - top) : 0;
-  document.body.classList.toggle("typing", typing);
-  document.body.style.setProperty("--above", `${top}px`);
-  document.body.style.setProperty("--below", `${bottom}px`);
-}
-viewport.addEventListener("resize", fitAboveKeyboard);
-viewport.addEventListener("scroll", fitAboveKeyboard);
-search.addEventListener("focus", fitAboveKeyboard);
-search.addEventListener("blur", () => {
-  fitAboveKeyboard();
-  // iOS can leave the page pushed up after the keyboard is gone.
-  window.scrollTo(0, 0);
-});
 
 // The Home Screen app stays open for days, so catch up when it's back in view.
 document.addEventListener("visibilitychange", async () => {
