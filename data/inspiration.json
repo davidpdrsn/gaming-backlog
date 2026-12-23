@@ -1589,6 +1589,107 @@
             "channel": "SCRAPSCRAP"
           },
           "added": "2026-12-19"
+        },
+        {
+          "name": "Valheim",
+          "team": "Iron Gate AB",
+          "publisher": "Coffee Stain Publishing",
+          "teamNote": "Small Swedish studio Iron Gate",
+          "mc": 89,
+          "mcReviews": 26,
+          "oc": 90,
+          "ocReviews": 25,
+          "ocRecommend": 96,
+          "ocPath": "12081/valheim",
+          "released": "2026-09-09",
+          "why": "IGN gave the finished 1.0 version 10/10 and PC Gamer gave it 90, calling it one of the best survival games around. A Viking survival game for one to ten players, rated positive by 94% of 277,000 English Steam reviews.",
+          "mcSlug": "valheim",
+          "steamAppId": 892970,
+          "trailer": {
+            "id": "S1muaDEANkg",
+            "title": "Valheim - Official Version 1.0 Launch Trailer",
+            "channel": "IGN"
+          },
+          "added": "2026-12-23"
+        },
+        {
+          "name": "ReStory: Chill Electronics Repairs",
+          "team": "Mandragora",
+          "publisher": "tinyBuild",
+          "mc": 81,
+          "mcReviews": 18,
+          "oc": 86,
+          "ocReviews": 26,
+          "ocRecommend": 92,
+          "ocPath": "21113/restory-chill-electronics-repairs",
+          "released": "2026-08-06",
+          "why": "GameSpot recommends it as one of the coziest games of the year: you fix old gadgets in a repair shop while a mystery unfolds. 96% of 8,900 English Steam reviews are positive.",
+          "mcSlug": "restory-chill-electronics-repairs",
+          "steamAppId": 3812600,
+          "trailer": {
+            "id": "3WJYvLOxJag",
+            "title": "ReStory: Chill Electronics Repairs - Launch Trailer",
+            "channel": "tinyBuildGAMES"
+          },
+          "added": "2026-12-23"
+        },
+        {
+          "name": "MIO: Memories in Orbit",
+          "team": "Douze Dixiemes",
+          "publisher": "Focus Entertainment",
+          "mc": 83,
+          "mcReviews": 53,
+          "oc": 82,
+          "ocReviews": 120,
+          "ocRecommend": 82,
+          "ocPath": "19840/mio-memories-in-orbit",
+          "released": "2026-01-20",
+          "why": "A demanding metroidvania on a decaying spaceship. Polygon put it at 34 and NME at 7 on their best games of 2026 lists, and Nintendo Life gave it 8/10.",
+          "mcSlug": "mio-memories-in-orbit",
+          "steamAppId": 1672810,
+          "trailer": {
+            "id": "XLdpNBE9bhs",
+            "title": "Mio: Memories in Orbit - Launch Trailer | PS5 Games",
+            "channel": "PlayStation"
+          },
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Planet of Lana II",
+          "team": "Wishfully",
+          "publisher": "Thunderful",
+          "teamNote": "Makers of the first Planet of Lana",
+          "mc": 79,
+          "mcReviews": 26,
+          "oc": 82,
+          "ocReviews": 116,
+          "ocRecommend": 86,
+          "ocPath": "20146/planet-of-lana-ii-children-of-the-leaf",
+          "released": "2026-03-05",
+          "why": "Nintendo Life gave this hand-painted puzzle platformer 9/10, GameSpot gave it 8/10, and NME put it at 15 on its best games of 2026 list.",
+          "mcSlug": "planet-of-lana-ii",
+          "steamAppId": 2997230,
+          "trailer": {
+            "id": "e9FMlakjR60",
+            "title": "Planet of Lana II - Launch Trailer | PS5 & PS4 Games",
+            "channel": "PlayStation"
+          },
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Creature Kitchen",
+          "team": "The Rat Zone",
+          "mcReviews": 1,
+          "released": "2026-02-06",
+          "why": "One of Polygon's hidden gems of 2026: a short, creepy-cozy game about cooking for the animals around a house in the woods. 99% of 8,900 English Steam reviews are positive.",
+          "mcSlug": "creature-kitchen",
+          "steamAppId": 3097300,
+          "trailer": {
+            "id": "3U8V5RcFSqs",
+            "title": "Creature Kitchen Trailer",
+            "channel": "The Rat Zone"
+          },
+          "added": "2026-12-23"
         }
       ]
     }
