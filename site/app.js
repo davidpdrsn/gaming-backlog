@@ -123,8 +123,8 @@ function section({ key, title, games }, narrowed) {
   const canOrder = byState && key === "next" && !narrowed && games.length > 1;
   const items =
     byState && key === "playing" && games.length === 1
-      ? games.map((g) => playingCard(g, { onOpen: () => openGame(g), actions: playingActions(g) }))
-      : games.map((g) => row(g, { onOpen: () => openGame(g), action: rowAction(g), grip: canOrder && grip(g) }));
+      ? games.map((g) => playingCard(g, { onOpen: openGame, actions: playingActions(g) }))
+      : games.map((g) => row(g, { onOpen: openGame, action: rowAction(g), grip: canOrder && grip(g) }));
   const rows = el("div", { class: "rows" }, ...items);
   if (title == null) return rows;
   const id = `${view}/${options[view].group}/${key}`;
@@ -219,21 +219,55 @@ function openStates(g) {
 
 // The sheet with everything about a game
 
-let openSlug = null;
+// The games to step through: those the list showed when I opened one, in its
+// order. It stays the same when a game I change moves elsewhere in the list.
+let steps = [];
+let step = 0;
+const openSlug = () => steps[step];
 
-function openGame(g) {
-  openSlug = g.slug;
+const visibleRows = () =>
+  [...document.querySelectorAll("#list [data-slug]")].filter((row) => !row.closest("details:not([open])"));
+
+function openGame(e) {
+  const rows = visibleRows();
+  const opened = rows.indexOf(e.currentTarget.closest("[data-slug]"));
+  steps = rows.map((row) => row.dataset.slug);
+  step = opened;
   renderDetails();
-  openDialog($("#game"), () => (openSlug = null));
+  openDialog($("#game"), () => {
+    // Leave the list at the game I stepped to.
+    if (step !== opened) {
+      // A game can be in several groups, so prefer its row in the same place.
+      const rows = visibleRows();
+      const isStep = (row) => row?.dataset.slug === openSlug();
+      const row = isStep(rows[step]) ? rows[step] : rows.find(isStep);
+      row?.scrollIntoView({ block: "center" });
+    }
+    steps = [];
+    step = 0;
+  });
+}
+
+function stepTo(n) {
+  step = n;
+  renderDetails();
+  $("#game").scrollTop = 0;
 }
 
 function renderDetails() {
-  if (!openSlug) return;
-  const g = data.games.find((x) => x.slug === openSlug);
+  if (!openSlug()) return;
+  const g = data.games.find((x) => x.slug === openSlug());
   if (!g) return closeDialog();
   $("#game").setAttribute("aria-label", g.name);
   $("#game-body").replaceChildren(...details(g, controls(g)));
+  $("#game-steps").hidden = steps.length < 2;
+  $("#game-step").textContent = `${step + 1} of ${steps.length}`;
+  $("#game-previous").disabled = step === 0;
+  $("#game-next").disabled = step === steps.length - 1;
 }
+
+$("#game-previous").addEventListener("click", () => stepTo(step - 1));
+$("#game-next").addEventListener("click", () => stepTo(step + 1));
 
 function controls(g) {
   const button = (state, label = STATES[state]) =>
