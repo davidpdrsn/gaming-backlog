@@ -1690,6 +1690,25 @@
             "channel": "The Rat Zone"
           },
           "added": "2026-12-23"
+        },
+        {
+          "name": "Dicevaders",
+          "team": "Pengonauts",
+          "publisher": "Playstack",
+          "teamNote": "Makers of StarVaders",
+          "mc": 68,
+          "mcReviews": 4,
+          "ocPath": "21479/dicevaders",
+          "released": "2026-09-29",
+          "why": "Rogan (roganplaysgames) ranked it number 7 in his top 10 indie games of 2026.",
+          "mcSlug": "dicevaders",
+          "steamAppId": 3917700,
+          "trailer": {
+            "id": "eZRlAwco398",
+            "title": "Dicevaders Official Launch Trailer",
+            "channel": "Playstack"
+          },
+          "added": "2026-12-24"
         }
       ]
     }
