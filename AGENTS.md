@@ -130,6 +130,35 @@ on butbox) every 3.5 days, and that chat starts an agent that does this:
 5. End with the games you added, each with its studio, scores, platforms and
    why, or say that nothing new fit.
 
+## Rogan's recommendations
+
+Once a week a check adds the games Rogan (@roganplaysgames) recommends to the
+inspiration page. A watch on butbox messages the chat "Gaming backlog" (642),
+and that chat starts an agent that does this:
+
+1. List what he posted in the last 8 days, which overlaps the last check by a
+   day. The feed
+   https://www.youtube.com/feeds/videos.xml?channel_id=UCXaNjez7JyJ_JDFEKrC8JmQ
+   has his videos and shorts with dates and descriptions. `nix run
+   nixpkgs#yt-dlp -- --flat-playlist --playlist-end 20 --print
+   "%(webpage_url)s | %(timestamp>%F)s | %(description)j"
+   https://www.tiktok.com/@roganplaysgames` has his TikToks, whose captions
+   often name the games. He posts most shorts on both.
+2. Find the games he recommends. When the caption doesn't name them, open the
+   video on YouTube in the browser and read its chapters, captions and frames,
+   since YouTube refuses downloads. Skip sponsored videos (#AD, #sponsored,
+   "Partner"), jokes and videos that don't recommend games.
+3. Add those that are out now on PC, Mac, PS5 or Switch 2 and aren't on the
+   site, at most ten a run, the ones he praises most first. His word is enough,
+   so they need no minimum score or number of reviews. Leave games marked "Not
+   interested" as they are.
+4. Look up, check, add and land each as in steps 3 and 4 of "Suggestions", with
+   a `--why` such as "Rogan (roganplaysgames) ranked it number 7 in his top 10
+   indie games of 2026."
+5. End with the games you added, each with its studio, scores, platforms, what
+   he said and a link to the video. Name the ones you left out because they
+   aren't out yet or were over ten. Say so if there was nothing new.
+
 ## Running it
 
 `python3 scripts/games.py --help` lists every command. `show SLUG` prints a
