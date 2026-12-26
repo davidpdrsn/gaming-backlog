@@ -17,11 +17,20 @@
   <body>
     <div class="scroller" id="scroller">
       <header>
-        <h1 id="title"></h1>
+        <h1 id="title">Backlog</h1>
         <span class="count" id="count"></span>
         <button class="clear" id="clear" hidden>Clear filters</button>
       </header>
-      <main id="list"></main>
+      <main id="list">
+        <div class="skeleton"><i></i><span><i></i><i></i></span></div>
+        <div class="skeleton"><i></i><span><i></i><i></i></span></div>
+        <div class="skeleton"><i></i><span><i></i><i></i></span></div>
+        <div class="skeleton"><i></i><span><i></i><i></i></span></div>
+        <div class="skeleton"><i></i><span><i></i><i></i></span></div>
+        <div class="skeleton"><i></i><span><i></i><i></i></span></div>
+        <div class="skeleton"><i></i><span><i></i><i></i></span></div>
+        <div class="skeleton"><i></i><span><i></i><i></i></span></div>
+      </main>
     </div>
 
     <div class="bar" id="bar">
@@ -58,13 +67,6 @@
         <button id="game-previous"><span data-icon="chevron"></span>Previous</button>
         <span class="count" id="game-step"></span>
         <button id="game-next">Next<span data-icon="chevron"></span></button>
-      </div>
-    </dialog>
-
-    <dialog tabindex="-1" class="sheet" id="states" aria-labelledby="states-title">
-      <div class="sheet-body">
-        <h2 id="states-title"></h2>
-        <div class="state-list" id="states-body"></div>
       </div>
     </dialog>
 

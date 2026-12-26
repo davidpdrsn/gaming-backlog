@@ -37,17 +37,13 @@ export function formatDate(iso, { alwaysYear = false } = {}) {
 
 const ICONS = {
   playing: '<path d="M8 5.5v13l10.5-6.5z"/>',
-  next: '<path d="M12 19V6M6 11.5 12 5.5l6 6"/>',
-  paused: '<path d="M9 6v12M15 6v12"/>',
   backlog: '<path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/>',
   played: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
-  dropped: '<path d="m7 7 10 10M17 7 7 17"/>',
   add: '<path d="M12 5v14M5 12h14"/>',
-  inspiration: '<path d="M12 3.5 14 10l6.5 2-6.5 2-2 6.5-2-6.5-6.5-2L10 10z"/>',
+  inspiration: '<path d="M9 17.5h6M10 20.5h4M9 17.5c0-2.6-3-3.6-3-7.5a6 6 0 0 1 12 0c0 3.9-3 4.9-3 7.5"/>',
   search: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
   options: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
-  remove: '<path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7"/>',
   grip: '<path d="M5 9h14M5 15h14"/>',
   chevron: '<path d="m7 10 5 5 5-5"/>',
 };

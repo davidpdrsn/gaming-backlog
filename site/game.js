@@ -1,12 +1,11 @@
 // What a game looks like: its row in a list, its details, and its trailer and
 // screenshots.
 
-import { isDone, PLATFORMS, score } from "./lists.js";
+import { isDone, PLATFORMS, score, STATES } from "./lists.js";
 import { $, el, formatDate, icon, openDialog } from "./ui.js";
 
 const today = () => new Date().toLocaleDateString("sv-SE");
 const upcoming = (g) => Boolean(g.released) && g.released.slice(0, 10) > today();
-const tier = (n) => (n >= 90 ? "great" : n >= 85 ? "good" : n >= 75 ? "ok" : "low");
 
 function image(g, cls) {
   return g.images.header
@@ -14,30 +13,30 @@ function image(g, cls) {
     : el("span", { class: `${cls} no-image` });
 }
 
-function facts(g) {
+function facts(g, showState) {
   const n = score(g);
   return el(
     "span",
     { class: "facts" },
-    n != null && el("b", { class: `tier-${tier(n)}` }, String(n)),
-    g.list?.state === "dropped" && el("em", {}, "Dropped"),
-    isDone(g) && g.list.endedOn?.length > 4 && el("em", {}, formatDate(g.list.endedOn)),
-    upcoming(g) && el("em", {}, `Out ${formatDate(g.released)}`),
-    !isDone(g) && el("span", {}, g.platforms.map((p) => PLATFORMS[p]).join(" · ")),
+    n != null && el("b", {}, String(n)),
+    showState && g.list.state !== "backlog" && el("span", {}, STATES[g.list.state]),
+    g.list?.state === "dropped" && el("span", {}, "Dropped"),
+    isDone(g) && g.list.endedOn?.length > 4 && el("span", {}, formatDate(g.list.endedOn)),
+    upcoming(g) && el("span", {}, `Out ${formatDate(g.released)}`),
+    !isDone(g) && el("span", {}, g.platforms.map((p) => PLATFORMS[p]).join(", ")),
   );
 }
 
-// `action` is the button on the right, and `grip` the drag handle on the left.
-export function row(g, { onOpen, action, grip }) {
+// `action` is the button or drag handle on the right.
+export function row(g, { onOpen, action, showState }) {
   return el(
     "article",
     { class: `row${g.notInterested && !g.list ? " row-hidden" : ""}`, "data-slug": g.slug },
-    grip,
     el(
       "button",
       { class: "row-open", onclick: onOpen },
       image(g, "thumb"),
-      el("span", { class: "row-text" }, el("strong", {}, g.name), el("span", { class: "by" }, g.team ?? ""), facts(g)),
+      el("span", { class: "row-text" }, el("strong", {}, g.name), el("span", { class: "by" }, g.team ?? ""), facts(g, showState)),
     ),
     action,
   );
@@ -61,7 +60,6 @@ export function playingCard(g, { onOpen, actions }) {
 // Everything about a game. `controls` go below its name.
 export function details(g, controls) {
   const insp = g.inspiration;
-  const studio = [g.team, g.publisher !== g.team && g.publisher].filter(Boolean).join(" · ");
   return [
     el(
       "div",
@@ -74,17 +72,18 @@ export function details(g, controls) {
       "div",
       { class: "details" },
       el("h2", {}, g.name),
-      el("p", { class: "by" }, studio),
+      el("p", { class: "by" }, g.team ?? ""),
       g.teamNote && el("p", { class: "by" }, g.teamNote),
       scores(g),
       ...controls,
-      g.summary && el("p", { class: "summary" }, g.summary),
       insp?.why && el("p", { class: "aside" }, insp.why),
       insp?.caveat && el("p", { class: "aside" }, insp.caveat),
+      g.summary && el("p", { class: "summary" }, g.summary),
       shots(g),
       el(
         "dl",
         { class: "info" },
+        ...info("Publisher", g.publisher !== g.team && g.publisher),
         ...info("Platforms", g.platforms.map((p) => PLATFORMS[p]).join(", ")),
         ...info("Genres", g.genres.join(", ")),
         ...info(upcoming(g) ? "Out" : "Released", g.released && formatDate(g.released, { alwaysYear: true })),
@@ -99,17 +98,17 @@ export function details(g, controls) {
 const info = (label, value) => (value ? [el("dt", {}, label), el("dd", {}, value)] : []);
 
 function scores(g) {
-  const box = (label, value, detail) =>
+  const box = (label, value, detail, href) =>
     value != null &&
     el(
-      "div",
-      { class: "score" },
-      el("b", { class: `tier-${tier(value)}` }, String(value)),
+      href ? "a" : "div",
+      { class: "score", ...(href && { href, target: "_blank", rel: "noopener" }) },
+      el("b", {}, String(value)),
       el("span", {}, label, el("small", {}, detail.filter(Boolean).join(", "))),
     );
   const boxes = [
-    box("Metacritic", g.mc, [g.mcReviews && `${g.mcReviews} reviews`]),
-    box("OpenCritic", g.oc, [g.ocReviews && `${g.ocReviews} reviews`, g.ocRecommend && `${g.ocRecommend}% rec.`]),
+    box("Metacritic", g.mc, [g.mcReviews && `${g.mcReviews} reviews`], g.mcSlug && `https://www.metacritic.com/game/${g.mcSlug}/`),
+    box("OpenCritic", g.oc, [g.ocReviews && `${g.ocReviews} reviews`], g.ocPath && `https://opencritic.com/game/${g.ocPath}`),
   ].filter(Boolean);
   return boxes.length > 0 && el("div", { class: "scores" }, ...boxes);
 }
@@ -119,8 +118,9 @@ function links(g) {
     ["Steam", g.steamAppId && `https://store.steampowered.com/app/${g.steamAppId}/`],
     ["PS Store", g.psProduct && `https://store.playstation.com/en-dk/product/${g.psProduct}`],
     ["eShop", g.eshopUrl],
-    ["Metacritic", g.mcSlug && `https://www.metacritic.com/game/${g.mcSlug}/`],
-    ["OpenCritic", g.ocPath && `https://opencritic.com/game/${g.ocPath}`],
+    // The scores link to their own pages.
+    ["Metacritic", g.mc == null && g.mcSlug && `https://www.metacritic.com/game/${g.mcSlug}/`],
+    ["OpenCritic", g.oc == null && g.ocPath && `https://opencritic.com/game/${g.ocPath}`],
     ["Website", g.website],
   ];
   return el(

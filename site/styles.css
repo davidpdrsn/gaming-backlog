@@ -11,9 +11,6 @@
   --accent: #ffb454;
   --accent-ink: #2a1a05;
   --danger: #ff8a84;
-  --great: #4ade80;
-  --good: #a3e635;
-  --ok: #facc15;
   --gutter: 16px;
   --width: 560px;
   --top: env(safe-area-inset-top, 0px);
@@ -141,22 +138,6 @@ button {
   font-size: 14px;
 }
 
-.tier-great {
-  color: var(--great);
-}
-
-.tier-good {
-  color: var(--good);
-}
-
-.tier-ok {
-  color: var(--ok);
-}
-
-.tier-low {
-  color: var(--muted);
-}
-
 /* Header */
 
 header {
@@ -167,7 +148,7 @@ header {
 }
 
 h1 {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -177,7 +158,7 @@ h1 {
   margin-left: auto;
   padding: 8px 0;
   color: var(--accent);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -202,7 +183,7 @@ summary::-webkit-details-marker {
 }
 
 summary h2 {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -237,6 +218,10 @@ summary .icon {
   padding: 8px 0 8px var(--gutter);
 }
 
+.row-open:last-child {
+  padding-right: var(--gutter);
+}
+
 .row-open:active,
 .now-open:active {
   opacity: 0.6;
@@ -269,7 +254,7 @@ summary .icon {
 
 .row-text .by {
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -279,17 +264,13 @@ summary .icon {
   gap: 8px;
   overflow: hidden;
   color: var(--faint);
-  font-size: 13px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
 .facts b {
-  font-weight: 700;
-}
-
-.facts em {
-  color: var(--accent);
-  font-style: normal;
+  color: var(--text);
+  font-weight: 600;
 }
 
 .row-hidden .row-open {
@@ -307,25 +288,16 @@ summary .icon {
 
 .row-action .icon {
   box-sizing: content-box;
-  width: 20px;
-  height: 20px;
-  padding: 8px;
-  border-radius: 50%;
-  background: var(--raised);
+  width: 24px;
+  height: 24px;
 }
 
-.row-action:active .icon {
-  background: var(--pressed);
+.row-action:active {
+  opacity: 0.6;
 }
 
-.row-action.is-add,
-.row-action.is-next,
-.row-action.is-playing {
+.row-action.is-add {
   color: var(--accent);
-}
-
-.row-action.is-played {
-  color: var(--great);
 }
 
 .row-action.text {
@@ -341,8 +313,7 @@ summary .icon {
   flex: none;
   place-items: center;
   align-self: stretch;
-  width: 44px;
-  margin-right: calc(-1 * var(--gutter));
+  width: 60px;
   color: var(--faint);
   cursor: grab;
   touch-action: none;
@@ -359,6 +330,44 @@ summary .icon {
   padding: 64px 32px;
   color: var(--muted);
   text-align: center;
+}
+
+/* While the games load: rows the size of the real ones */
+
+.skeleton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 76px;
+  padding: 0 var(--gutter);
+}
+
+.skeleton i {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--raised);
+}
+
+.skeleton > i {
+  width: 118px;
+  height: 55px;
+  border-radius: 8px;
+}
+
+.skeleton span {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+}
+
+.skeleton span i {
+  width: 65%;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.skeleton span i + i {
+  width: 40%;
 }
 
 /* A game I'm playing */
@@ -387,7 +396,7 @@ summary .icon {
 }
 
 .now .row-text strong {
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .now-actions {
@@ -406,13 +415,8 @@ summary .icon {
   padding: 0 16px;
   border-radius: 12px;
   background: var(--pressed);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
-}
-
-.now-actions .icon {
-  width: 18px;
-  height: 18px;
 }
 
 .now-actions .primary {
@@ -573,7 +577,7 @@ button.primary {
   gap: 1px;
   padding: 6px 0 4px;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -631,7 +635,7 @@ dialog[open] {
 }
 
 .sheet h2 {
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .sheet-head {
@@ -661,35 +665,12 @@ dialog[open] {
 .quiet {
   padding: 10px 0;
   color: var(--accent);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .danger {
   color: var(--danger) !important;
-}
-
-.state-list {
-  display: grid;
-  margin-top: 10px;
-}
-
-.state-list button {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 50px;
-  color: var(--text);
-  font-size: 17px;
-}
-
-.state-list button + button {
-  border-top: 1px solid var(--line);
-}
-
-.state-list button[aria-pressed="true"] {
-  color: var(--accent);
-  font-weight: 700;
 }
 
 legend {
@@ -710,19 +691,13 @@ legend {
   padding: 0 14px;
   border-radius: 20px;
   background: var(--pressed);
-  font-size: 15px;
-}
-
-.chip small {
-  margin-left: 6px;
-  opacity: 0.65;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .chip[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
+  background: var(--text);
+  color: var(--bg);
 }
 
 .full {
@@ -772,7 +747,7 @@ legend {
   padding: 0 16px 0 12px;
   border-radius: 22px;
   background: rgba(20, 17, 15, 0.8);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -795,7 +770,7 @@ legend {
   padding: 8px var(--gutter) calc(8px + var(--bottom));
   border-top: 1px solid var(--line);
   background: #181411;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .steps button {
@@ -832,7 +807,7 @@ legend {
 }
 
 .details h2 {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -852,10 +827,11 @@ legend {
   display: flex;
   align-items: center;
   gap: 10px;
+  text-decoration: none;
 }
 
 .score b {
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 800;
   line-height: 1;
 }
@@ -873,32 +849,9 @@ legend {
   font-weight: 400;
 }
 
-.state-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.state-grid button {
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  padding: 10px 0 8px;
-  border-radius: 12px;
-  background: var(--raised);
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.state-grid button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
 .details .quiet {
   justify-self: start;
-  margin: -8px 0;
+  margin: -12px 0 -8px;
 }
 
 .ended {
@@ -926,12 +879,8 @@ legend {
   color: #ddd3c8;
 }
 
-.aside {
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--raised);
-  color: #ddd3c8;
-  font-size: 15px;
+.aside + .summary {
+  color: var(--muted);
 }
 
 .shots {
@@ -963,7 +912,7 @@ legend {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 6px 16px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .info dt {
@@ -983,7 +932,7 @@ legend {
   padding: 0 14px;
   border-radius: 12px;
   background: var(--raised);
-  font-size: 15px;
+  font-size: 16px;
   text-decoration: none;
 }
 
@@ -999,7 +948,7 @@ legend {
 .media p,
 .media a {
   padding: 0 var(--gutter);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .media a {
@@ -1051,7 +1000,7 @@ legend {
   border-radius: 14px;
   background: var(--text);
   color: var(--bg);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   opacity: 0;
   transform: translateY(16px);

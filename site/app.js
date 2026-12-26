@@ -5,8 +5,19 @@ import { details, playingCard, row } from "./game.js";
 import { arrange, facets, filterCount, isDone, matches, NO_FILTERS, PLATFORMS, STATES, VIEWS } from "./lists.js";
 import { $, api, closeDialog, el, icon, openDialog, toast } from "./ui.js";
 
-let data = await api("GET", "games");
 let view = location.hash.slice(1) in VIEWS ? location.hash.slice(1) : "backlog";
+
+// The tab bar works out where I am before the games arrive.
+for (const slot of document.querySelectorAll("[data-icon]")) slot.replaceWith(icon(slot.dataset.icon));
+function markTab() {
+  $("#title").textContent = VIEWS[view].title;
+  for (const tab of document.querySelectorAll("[data-view]")) {
+    tab.toggleAttribute("aria-current", tab.dataset.view === view);
+  }
+}
+markTab();
+
+let data = await api("GET", "games");
 let query = "";
 const scroller = $("#scroller");
 const collapsed = new Set();
@@ -73,24 +84,19 @@ function setNotInterested(g, value) {
 // The list
 
 function render() {
-  const { title } = VIEWS[view];
   const opts = options[view];
-  const total = data.games.filter((g) => VIEWS[view].includes(g) && !(view === "inspiration" && g.notInterested)).length;
   const groups = arrange(data, view, opts, query);
   const shown = new Set(groups.flatMap((g) => g.games)).size;
   const narrowed = query || filterCount(opts);
 
-  $("#title").textContent = title;
-  $("#count").textContent = narrowed ? `${shown} found` : total;
+  $("#count").textContent = narrowed ? `${shown} found` : "";
   $("#clear").hidden = !filterCount(opts);
   const badge = $("#badge");
   badge.textContent = filterCount(opts);
   badge.hidden = !filterCount(opts);
-  for (const tab of document.querySelectorAll("[data-view]")) {
-    tab.toggleAttribute("aria-current", tab.dataset.view === view);
-  }
+  markTab();
 
-  $("#list").replaceChildren(...groups.map((g) => section(g, narrowed)));
+  $("#list").replaceChildren(...groups.map((g) => section(g, narrowed, groups.length)));
   if (!groups.length) $("#list").append(el("p", { class: "empty" }, narrowed ? "No games match." : EMPTY[view]));
   if (query) $("#list").append(...elsewhere());
 }
@@ -119,15 +125,16 @@ const EMPTY = {
   inspiration: "Nothing left to consider. The next search adds more.",
 };
 
-function section({ key, title, games }, narrowed) {
+function section({ key, title, games }, narrowed, siblings) {
   const byState = view === "backlog" && options.backlog.group === "state";
   const canOrder = byState && key === "next" && !narrowed && games.length > 1;
   const items =
     view === "playing"
       ? games.map((g) => playingCard(g, { onOpen: openGame, actions: playingActions(g) }))
-      : games.map((g) => row(g, { onOpen: openGame, action: rowAction(g), grip: canOrder && grip(g) }));
+      : games.map((g) => row(g, { onOpen: openGame, action: canOrder ? grip(g) : rowAction(g), showState: view === "backlog" && !byState }));
   const rows = el("div", { class: "rows" }, ...items);
-  if (title == null) return rows;
+  // Alone, a group named like the page would only repeat its title.
+  if (title == null || (siblings === 1 && title === VIEWS[view].title)) return rows;
   const id = `${view}/${options[view].group}/${key}`;
   const group = el(
     "details",
@@ -140,13 +147,8 @@ function section({ key, title, games }, narrowed) {
 }
 
 function rowAction(g) {
-  if (g.list) {
-    return el(
-      "button",
-      { class: `row-action is-${g.list.state}`, "aria-label": `${STATES[g.list.state]}. Move ${g.name}`, onclick: () => openStates(g) },
-      icon(g.list.state),
-    );
-  }
+  // A game on my list moves from its own page.
+  if (g.list) return null;
   if (g.notInterested) {
     return el("button", { class: "row-action text", onclick: () => setNotInterested(g, false) }, "Bring back");
   }
@@ -159,9 +161,8 @@ function rowAction(g) {
 
 function playingActions(g) {
   return [
-    el("button", { class: "primary", onclick: () => setState(g, "played") }, icon("played"), "Played it"),
-    el("button", { onclick: () => setState(g, "paused") }, icon("paused"), "Pause"),
-    el("button", { onclick: () => openStates(g), "aria-label": `Move ${g.name}` }, "More"),
+    el("button", { class: "primary", onclick: () => setState(g, "played") }, "Mark as played"),
+    el("button", { onclick: () => setState(g, "paused") }, "Pause"),
   ];
 }
 
@@ -199,23 +200,6 @@ function grip(g) {
     handle.addEventListener("lostpointercapture", drop, { once: true });
   });
   return handle;
-}
-
-// The sheet that moves a game to another state
-
-function openStates(g) {
-  const pick = (action) => () => {
-    closeDialog();
-    action();
-  };
-  $("#states-title").textContent = g.name;
-  $("#states-body").replaceChildren(
-    ...Object.entries(STATES).map(([state, label]) =>
-      el("button", { "aria-pressed": String(g.list.state === state), onclick: pick(() => setState(g, state)) }, icon(state), label),
-    ),
-    el("button", { class: "danger", onclick: pick(() => remove(g)) }, icon("remove"), "Remove from my list"),
-  );
-  openDialog($("#states"));
 }
 
 // The sheet with everything about a game
@@ -271,9 +255,11 @@ $("#game-previous").addEventListener("click", () => stepTo(step - 1));
 $("#game-next").addEventListener("click", () => stepTo(step + 1));
 
 function controls(g) {
-  const button = (state, label = STATES[state]) =>
-    el("button", { "aria-pressed": String(g.list?.state === state), onclick: () => setState(g, state) }, icon(state), label);
-  const states = el("div", { class: "state-grid" }, ...Object.keys(STATES).map((s) => button(s)));
+  const states = el(
+    "div",
+    { class: "chips" },
+    ...Object.entries(STATES).map(([state, label]) => chip(label, g.list?.state === state, () => setState(g, state))),
+  );
   if (g.list) {
     return [states, isDone(g) && endedOn(g), el("button", { class: "quiet danger", onclick: () => remove(g) }, "Remove from my list")];
   }
@@ -282,10 +268,12 @@ function controls(g) {
     el(
       "button",
       { class: "quiet", onclick: () => setNotInterested(g, !g.notInterested) },
-      g.notInterested ? "Interested after all" : "Not interested",
+      g.notInterested ? "Bring back" : "Not interested",
     ),
   ];
 }
+
+const chip = (label, on, onclick) => el("button", { class: "chip", "aria-pressed": String(on), onclick }, label);
 
 function endedOn(g) {
   const date = g.list.endedOn;
@@ -310,8 +298,6 @@ function renderOptions() {
     setOptions(changes);
     renderOptions();
   };
-  const chip = (label, on, onclick, count) =>
-    el("button", { class: "chip", "aria-pressed": String(on), onclick }, label, count != null && el("small", {}, String(count)));
   const choose = (key, choices) =>
     Object.entries(choices).map(([id, { label }]) => chip(label, opts[key] === id, () => set({ [key]: id })));
   const toggles = (key, names) =>
@@ -320,7 +306,7 @@ function renderOptions() {
       .map((n) => {
         const on = opts[key].includes(n);
         const next = on ? opts[key].filter((x) => x !== n) : [...opts[key], n];
-        return chip(PLATFORMS[n] ?? n, on, () => set({ [key]: next }), counts[key][n] ?? 0);
+        return chip(PLATFORMS[n] ?? n, on, () => set({ [key]: next }));
       });
   const field = (label, chips) => chips.length > 0 && el("fieldset", {}, el("legend", {}, label), el("div", { class: "chips" }, ...chips));
 
@@ -342,8 +328,6 @@ function renderOptions() {
 }
 
 // The bar at the bottom
-
-for (const slot of document.querySelectorAll("[data-icon]")) slot.replaceWith(icon(slot.dataset.icon));
 
 $("#options-button").addEventListener("click", () => {
   renderOptions();

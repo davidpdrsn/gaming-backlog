@@ -30,6 +30,12 @@ page. The genres come from Steam's player tags, which `GENRES` in
 David wants plain lists: no ratings, notes, prices, picks for him or adding
 games on the site.
 
+The design follows "How to unslop your UI" by @gkurttech, which David chose:
+show each fact once, no dots between words, the font sizes 12, 14, 16, 20 and
+28 only, orange only for actions and the current tab, white for chosen chips,
+and no font weight that changes on selection. A game's state changes on its
+own page, so rows on his list have no button for it.
+
 Everything lives in SQLite at `~/.local/share/games/games.db`,
 next to the images in `img/` and the lookup cache in `cache/`. `GAMES_DATA`
 moves that directory. `scripts/db.py` has the schema.
