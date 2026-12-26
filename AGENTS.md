@@ -129,6 +129,7 @@ on butbox) every 3.5 days, and that chat starts an agent that does this:
    - Out now, and on PC, Mac, PS5 or Switch 2 (PS4 and Switch count).
    - Not already on the list or the inspiration page, and not marked "Not
      interested". `suggest` refuses games that are already there.
+   - Not one David turned down in the chat: shapez 2.
    Add at most five a run, the best first. Adding none is fine when nothing
    new fits.
 3. For each game, look up its OpenCritic score in the browser, then run
