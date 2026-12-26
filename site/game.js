@@ -43,7 +43,7 @@ export function row(g, { onOpen, action, grip }) {
   );
 }
 
-// The big card of the one game I'm playing.
+// The big card of a game I'm playing.
 export function playingCard(g, { onOpen, actions }) {
   return el(
     "article",

@@ -2,13 +2,14 @@
 
 A list of games David wants to play, served from butbox to his tailnet at
 https://games.tailbfde08.ts.net/. David only uses it on his phone, as a Home
-Screen app, so design and test it at phone size. It is one page with three
+Screen app, so design and test it at phone size. It is one page with four
 lists behind tabs:
 
+- Playing: the games in the state playing, each as a big card.
 - Played: the games in the states played and dropped, grouped by the year he
   finished them.
-- Backlog: the games on his list in the states playing, next, paused and
-  backlog. He orders Up next by dragging. The app opens here.
+- Backlog: the games on his list in the states next, paused and backlog. He
+  orders Up next by dragging. The app opens here.
 - Inspiration: games to consider, the most recently added first. The sections
   of `data/inspiration.json` are the batches they came in: the best indie games
   of 2026 from research done on 26 Nov 2026, the to-play list from David's old

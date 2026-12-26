@@ -1,4 +1,4 @@
-// The page: three lists behind the tabs, the search and options bar, and the
+// The page: four lists behind the tabs, the search and options bar, and the
 // sheets for a game and for its state.
 
 import { details, playingCard, row } from "./game.js";
@@ -113,6 +113,7 @@ function show(name) {
 }
 
 const EMPTY = {
+  playing: "Not playing anything right now. Mark a game Playing to see it here.",
   backlog: "Nothing here yet. Add games from Inspiration, or name one in the chat.",
   played: "Nothing here yet. Mark a game Played, or send a list of games you've played in the chat.",
   inspiration: "Nothing left to consider. The next search adds more.",
@@ -122,7 +123,7 @@ function section({ key, title, games }, narrowed) {
   const byState = view === "backlog" && options.backlog.group === "state";
   const canOrder = byState && key === "next" && !narrowed && games.length > 1;
   const items =
-    byState && key === "playing" && games.length === 1
+    view === "playing"
       ? games.map((g) => playingCard(g, { onOpen: openGame, actions: playingActions(g) }))
       : games.map((g) => row(g, { onOpen: openGame, action: rowAction(g), grip: canOrder && grip(g) }));
   const rows = el("div", { class: "rows" }, ...items);

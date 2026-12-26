@@ -1,4 +1,4 @@
-// The three lists and how to search, filter, sort and group them. Nothing
+// The four lists and how to search, filter, sort and group them. Nothing
 // here touches the page.
 
 export const STATES = {
@@ -11,6 +11,7 @@ export const STATES = {
 };
 export const PLATFORMS = { pc: "PC", mac: "Mac", ps5: "PS5", switch2: "Switch 2" };
 
+export const isPlaying = (g) => g.list?.state === "playing";
 export const isDone = (g) => g.list?.state === "played" || g.list?.state === "dropped";
 
 // The average of the Metacritic and OpenCritic scores, or null without either.
@@ -65,9 +66,16 @@ function byIndex(list) {
 }
 
 export const VIEWS = {
+  playing: {
+    title: "Playing",
+    includes: isPlaying,
+    sorts: { started: { label: "Recently started", by: byDesc((g) => g.list.stateAt) }, ...SORTS },
+    groups: GROUPS,
+    defaults: { sort: "started", group: "none" },
+  },
   backlog: {
     title: "Backlog",
-    includes: (g) => g.list && !isDone(g),
+    includes: (g) => g.list && !isPlaying(g) && !isDone(g),
     sorts: { added: { label: "Recently added", by: byDesc((g) => g.list.addedAt) }, ...SORTS },
     groups: {
       state: {
@@ -98,8 +106,8 @@ export const VIEWS = {
     },
     defaults: { sort: "ended", group: "ended" },
   },
-  // A game on my list shows under Backlog or Played instead, so adding a game
-  // moves it there, and taking it off the list brings it back here.
+  // A game on my list shows under one of the other tabs instead, so adding a
+  // game moves it there, and taking it off the list brings it back here.
   inspiration: {
     title: "Inspiration",
     includes: (g) => g.inspiration && !g.list,
