@@ -1709,6 +1709,112 @@
             "channel": "Playstack"
           },
           "added": "2026-12-24"
+        },
+        {
+          "name": "Forbidden Solitaire",
+          "team": "Grey Alien Games & Night Signal Entertainment",
+          "publisher": "Night Signal Entertainment",
+          "teamNote": "Makers of Regency Solitaire and Home Safety Hotline",
+          "mc": 85,
+          "mcReviews": 5,
+          "oc": 83,
+          "ocReviews": 8,
+          "ocRecommend": 86,
+          "ocPath": "20495/forbidden-solitaire",
+          "released": "2026-04-30",
+          "why": "The Guardian gave this horror card game in the style of a cursed 1995 CD-ROM 5/5, and it's one of Rock Paper Shotgun's bonus games of the year. 96% of 2,600 English Steam reviews are positive.",
+          "mcSlug": "forbidden-solitaire",
+          "steamAppId": 3414580,
+          "trailer": {
+            "id": "Iqb2kI7h5Ho",
+            "title": "Forbidden Solitaire | Launch Date Trailer",
+            "channel": "Night Signal Entertainment"
+          },
+          "added": "2026-12-26"
+        },
+        {
+          "name": "Moomintroll: Winter's Warmth",
+          "team": "Hyper Games",
+          "teamNote": "Makers of Snufkin: Melody of Moominvalley",
+          "mc": 83,
+          "mcReviews": 22,
+          "oc": 83,
+          "ocReviews": 49,
+          "ocRecommend": 88,
+          "ocPath": "20439/moomintroll-winters-warmth",
+          "released": "2026-04-27",
+          "why": "Critics like this cozy, wintry adventure in Moominvalley: DualShockers and TheSixthAxis gave it 8/10 and TheGamer 4/5. 97% of 890 English Steam reviews are positive.",
+          "mcSlug": "moomintroll-winters-warmth",
+          "steamAppId": 3256150,
+          "trailer": {
+            "id": "HyXZZ25lEHU",
+            "title": "Moomintroll: Winter's Warmth - Launch Trailer | PS5 Games",
+            "channel": "PlayStation"
+          },
+          "added": "2026-12-26"
+        },
+        {
+          "name": "KuloNiku: Bowl Up!",
+          "team": "Gambir Studio",
+          "publisher": "Raw Fury",
+          "mc": 83,
+          "mcReviews": 12,
+          "oc": 81,
+          "ocReviews": 27,
+          "ocRecommend": 93,
+          "ocPath": "20346/kuloniku-bowl-up-",
+          "released": "2026-04-07",
+          "why": "Nintendo Life gave this cooking game about reviving your grandma's meatball restaurant 8/10, and DualShockers gave it 9/10. 96% of 1,850 English Steam reviews are positive.",
+          "mcSlug": "kuloniku-bowl-up",
+          "steamAppId": 3357960,
+          "trailer": {
+            "id": "MiE6-XaL8Hw",
+            "title": "KuloNiku: Bowl Up! – Launch Trailer – Nintendo Switch 2",
+            "channel": "Nintendo of America"
+          },
+          "added": "2026-12-26"
+        },
+        {
+          "name": "Escape from Ever After",
+          "team": "Sleepy Castle Studio",
+          "publisher": "HypeTrain Digital",
+          "mc": 82,
+          "mcReviews": 13,
+          "oc": 80,
+          "ocReviews": 35,
+          "ocRecommend": 86,
+          "ocPath": "19945/escape-from-ever-after",
+          "released": "2026-01-23",
+          "why": "Nintendo Life gave it 8/10 and says fans of the Mario RPGs owe it to themselves to play it. A funny Paper Mario-style RPG set in storybook worlds, with 96% of 1,790 English Steam reviews positive.",
+          "mcSlug": "escape-from-ever-after",
+          "steamAppId": 1996390,
+          "trailer": {
+            "id": "ySUKDj0PybQ",
+            "title": "Escape from Ever After – Launch Trailer – Nintendo Switch",
+            "channel": "Nintendo of America"
+          },
+          "added": "2026-12-26"
+        },
+        {
+          "name": "Servant of the Lake",
+          "team": "Rusty Lake",
+          "teamNote": "Makers of the Rusty Lake and Cube Escape series",
+          "mc": 79,
+          "mcReviews": 12,
+          "oc": 84,
+          "ocReviews": 14,
+          "ocRecommend": 86,
+          "ocPath": "21177/servant-of-the-lake",
+          "released": "2026-08-13",
+          "why": "GameSpew gave it 9/10 and called it one of the best point-and-click games of recent years. A short, macabre puzzle game with 97% of 1,940 English Steam reviews positive.",
+          "mcSlug": "servant-of-the-lake",
+          "steamAppId": 3636770,
+          "trailer": {
+            "id": "fIIjXPooJ4A",
+            "title": "Servant of the Lake - Official Release Trailer",
+            "channel": "Rusty Lake"
+          },
+          "added": "2026-12-26"
         }
       ]
     }
