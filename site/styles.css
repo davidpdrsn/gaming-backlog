@@ -1,4 +1,4 @@
-/* Made for a phone. A wider screen shows the same column in its middle. */
+/* Made for a phone. The end of this file has the layout for a wide screen. */
 
 :root {
   --bg: #14110f;
@@ -33,6 +33,11 @@
 
 [hidden] {
   display: none !important;
+}
+
+#pane,
+#shots .steps {
+  display: none;
 }
 
 html {
@@ -724,6 +729,14 @@ legend {
 
 /* Details */
 
+/* Only a wide screen lays these out. */
+.head,
+.controls,
+.about,
+.side {
+  display: contents;
+}
+
 .cover {
   position: relative;
   padding-top: var(--top);
@@ -798,11 +811,11 @@ legend {
   text-align: center;
 }
 
-#game-previous .icon {
+.steps button:first-child .icon {
   transform: rotate(90deg);
 }
 
-#game-next .icon {
+.steps button:last-child .icon {
   transform: rotate(-90deg);
 }
 
@@ -1049,4 +1062,314 @@ dialog .toast {
 
 .elsewhere .icon {
   transform: rotate(-90deg);
+}
+
+/* A mouse */
+
+@media (hover: hover) {
+  .row:hover {
+    background: var(--raised);
+  }
+
+  .chip[aria-pressed="false"]:hover,
+  .links a:hover,
+  .options-button:hover {
+    background: var(--line);
+  }
+
+  .tabs button:not([aria-current]):hover {
+    color: var(--text);
+  }
+}
+
+/* A wide screen: the list on the left and the selected game on the right.
+   app.js has the same condition. */
+
+@media (min-width: 760px) and (min-height: 480px) {
+  :root {
+    --gutter: 20px;
+  }
+
+  body {
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr) / clamp(330px, 32vw, 480px) minmax(0, 1fr);
+    max-width: 1680px;
+    margin: 0 auto;
+    padding-top: var(--top);
+  }
+
+  .scroller,
+  #pane {
+    overflow: hidden auto;
+  }
+
+  .scroller,
+  #pane,
+  .sheet {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pressed) transparent;
+  }
+
+  /* The list's column: the tabs, the search and options, and the list */
+
+  .bar {
+    display: contents;
+  }
+
+  .tabs {
+    grid-area: 1 / 1;
+    justify-content: space-between;
+    margin: 0;
+    padding: 12px var(--gutter) 4px;
+  }
+
+  .tabs button {
+    flex: none;
+    padding: 8px 0;
+    font-size: 16px;
+  }
+
+  .tabs .icon,
+  .tools .search {
+    display: none;
+  }
+
+  .searchbar,
+  .typing .searchbar {
+    position: static;
+    grid-area: 2 / 1;
+    max-width: none;
+    margin: 4px calc(var(--gutter) + 58px) 12px var(--gutter);
+    padding: 0;
+    border: 0;
+    background: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .typing .searchbar::after {
+    display: none;
+  }
+
+  .search:focus-within {
+    outline: 2px solid var(--faint);
+  }
+
+  .tools {
+    grid-area: 2 / 1;
+    justify-self: end;
+    align-self: start;
+    padding: 4px var(--gutter) 0 0;
+  }
+
+  .scroller {
+    position: static;
+    grid-area: 3 / 1;
+    max-width: none;
+    margin: 0;
+    padding: 0 0 20px;
+  }
+
+  /* The current tab already names the page. */
+  header {
+    padding: 0 var(--gutter);
+  }
+
+  h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .row,
+  .skeleton {
+    margin: 0 8px;
+    padding: 0;
+    border-radius: 12px;
+  }
+
+  .row {
+    scroll-margin: 44px 0 8px;
+  }
+
+  .row-open,
+  .skeleton {
+    padding-left: 12px;
+  }
+
+  .row-open:last-child {
+    padding-right: 12px;
+  }
+
+  .row:has([aria-current]) {
+    background: var(--pressed);
+  }
+
+  .row-open:focus-visible {
+    outline-offset: -2px;
+    border-radius: 12px;
+  }
+
+  /* The selected game */
+
+  #pane {
+    display: block;
+    grid-area: 1 / 2 / -1;
+    container-type: inline-size;
+  }
+
+  .pane-body {
+    display: grid;
+    gap: 24px 20px;
+    padding: 20px 28px 40px 12px;
+  }
+
+  #pane .cover {
+    padding: 0;
+  }
+
+  #pane .cover-img {
+    border-radius: 14px;
+    background: var(--raised);
+  }
+
+  #pane .details {
+    display: contents;
+  }
+
+  #pane .head,
+  #pane .about,
+  #pane .side {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+
+  #pane .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+
+  #pane .quiet {
+    margin: 0;
+    padding: 8px 0;
+  }
+
+  #pane .shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+  }
+
+  #pane .shots button {
+    width: auto;
+  }
+
+  /* The list is narrower than a phone here. */
+  @media (max-width: 1200px) {
+    .thumb,
+    .skeleton > i {
+      width: 92px;
+    }
+
+    .row-action,
+    .grip {
+      width: 44px;
+    }
+
+    #pane .shots {
+      gap: 12px;
+    }
+  }
+
+  @container (min-width: 700px) {
+    .pane-body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    #pane .head {
+      align-self: center;
+    }
+
+    #pane .controls,
+    #pane .shots {
+      grid-column: 1 / -1;
+    }
+
+    /* The text and the facts side by side, above the screenshots */
+    #pane .side {
+      order: 1;
+    }
+
+    #pane .shots {
+      order: 2;
+    }
+  }
+
+  /* Dialogs */
+
+  /* Next to the list, which changes along with the choices. */
+  .sheet {
+    --left: calc(max(0px, 50vw - 840px) + clamp(330px, 32vw, 480px));
+    width: min(490px, 100vw - var(--left) - 16px);
+    max-height: calc(100dvh - var(--top) - 76px);
+    margin: calc(var(--top) + 60px) 0 0 var(--left);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .sheet::backdrop {
+    background: none;
+  }
+
+  .sheet-foot {
+    display: none;
+  }
+
+  .full {
+    max-width: none;
+  }
+
+  .media::backdrop {
+    background: #000;
+  }
+
+  .close {
+    top: 20px;
+    right: 20px;
+  }
+
+  .video,
+  .media p,
+  .media a {
+    width: min(100vw - 160px, (100dvh - 180px) * 16 / 9);
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .strip img {
+    height: calc(100dvh - 160px);
+    aspect-ratio: auto;
+  }
+
+  #shots .steps {
+    display: grid;
+    position: static;
+    grid-template-columns: 140px auto 140px;
+    margin: 0 auto;
+    border: 0;
+    background: none;
+  }
+
+  .toast,
+  dialog .toast {
+    bottom: 24px;
+  }
 }

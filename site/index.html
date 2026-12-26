@@ -60,6 +60,11 @@
       </div>
     </form>
 
+    <!-- The selected game on a wide screen, where the dialog below isn't used. -->
+    <section id="pane" aria-label="Selected game">
+      <div class="pane-body"><div class="cover"><span class="cover-img no-image"></span></div></div>
+    </section>
+
     <dialog tabindex="-1" class="full" id="game">
       <button class="close" data-close aria-label="Close"><span data-icon="close"></span></button>
       <div id="game-body"></div>
@@ -91,6 +96,11 @@
     <dialog tabindex="-1" class="full media" id="shots" aria-label="Screenshots">
       <button class="close" data-close aria-label="Close"><span data-icon="close"></span></button>
       <div class="strip" id="shots-strip"></div>
+      <div class="steps">
+        <button id="shots-previous"><span data-icon="chevron"></span>Previous</button>
+        <span class="count" id="shots-step"></span>
+        <button id="shots-next">Next<span data-icon="chevron"></span></button>
+      </div>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

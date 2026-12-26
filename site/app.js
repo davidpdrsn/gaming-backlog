@@ -1,9 +1,9 @@
 // The page: four lists behind the tabs, the search and options bar, and the
-// sheets for a game and for its state.
+// game I opened: a dialog on the phone, a pane next to the list on a wide screen.
 
 import { details, playingCard, row } from "./game.js";
 import { arrange, facets, filterCount, isDone, matches, NO_FILTERS, PLATFORMS, STATES, VIEWS } from "./lists.js";
-import { $, api, closeDialog, el, icon, openDialog, toast } from "./ui.js";
+import { $, api, closeDialog, closeDialogs, el, icon, openDialog, toast } from "./ui.js";
 
 let view = location.hash.slice(1) in VIEWS ? location.hash.slice(1) : "backlog";
 
@@ -20,6 +20,8 @@ markTab();
 let data = await api("GET", "games");
 let query = "";
 const scroller = $("#scroller");
+// The same condition as in styles.css. A phone on its side isn't tall enough.
+const wide = matchMedia("(min-width: 760px) and (min-height: 480px)");
 const collapsed = new Set();
 const scrolled = {};
 
@@ -39,6 +41,7 @@ function setOptions(changes) {
   Object.assign(options[view], changes);
   localStorage.setItem(PREFS, JSON.stringify(options));
   render();
+  keepSelected();
 }
 
 // Changing the list
@@ -99,6 +102,7 @@ function render() {
   $("#list").replaceChildren(...groups.map((g) => section(g, narrowed, groups.length)));
   if (!groups.length) $("#list").append(el("p", { class: "empty" }, narrowed ? "No games match." : EMPTY[view]));
   if (query) $("#list").append(...elsewhere());
+  markSelected();
 }
 
 // Searching one list also says how many games the others have.
@@ -115,6 +119,7 @@ function show(name) {
   view = name;
   history.replaceState(history.state, "", `#${view}`);
   render();
+  keepSelected();
   scroller.scrollTo(0, query ? 0 : (scrolled[view] ?? 0));
 }
 
@@ -129,7 +134,7 @@ function section({ key, title, games }, narrowed, siblings) {
   const byState = view === "backlog" && options.backlog.group === "state";
   const canOrder = byState && key === "next" && !narrowed && games.length > 1;
   const items =
-    view === "playing"
+    view === "playing" && !wide.matches
       ? games.map((g) => playingCard(g, { onOpen: openGame, actions: playingActions(g) }))
       : games.map((g) => row(g, { onOpen: openGame, action: canOrder ? grip(g) : rowAction(g), showState: view === "backlog" && !byState }));
   const rows = el("div", { class: "rows" }, ...items);
@@ -208,7 +213,7 @@ function grip(g) {
 // order. It stays the same when a game I change moves elsewhere in the list.
 let steps = [];
 let step = 0;
-const openSlug = () => steps[step];
+const openSlug = () => (wide.matches ? selected[view]?.slug : steps[step]);
 
 const visibleRows = () =>
   [...document.querySelectorAll("#list [data-slug]")].filter((row) => !row.closest("details:not([open])"));
@@ -216,6 +221,7 @@ const visibleRows = () =>
 function openGame(e) {
   const rows = visibleRows();
   const opened = rows.indexOf(e.currentTarget.closest("[data-slug]"));
+  if (wide.matches) return select(rows, opened);
   steps = rows.map((row) => row.dataset.slug);
   step = opened;
   renderDetails();
@@ -242,6 +248,11 @@ function stepTo(n) {
 function renderDetails() {
   if (!openSlug()) return;
   const g = data.games.find((x) => x.slug === openSlug());
+  if (wide.matches) {
+    if (!g) return select(visibleRows(), selected[view].index);
+    $("#pane").replaceChildren(el("div", { class: "pane-body" }, ...details(g, controls(g))));
+    return;
+  }
   if (!g) return closeDialog();
   $("#game").setAttribute("aria-label", g.name);
   $("#game-body").replaceChildren(...details(g, controls(g)));
@@ -253,6 +264,80 @@ function renderDetails() {
 
 $("#game-previous").addEventListener("click", () => stepTo(step - 1));
 $("#game-next").addEventListener("click", () => stepTo(step + 1));
+
+// The pane next to the list on a wide screen
+
+// Each view's selected game and its place among the rows. A game that leaves
+// the list when I change its state stays in the pane.
+const selected = {};
+
+function select(rows, index) {
+  const at = Math.max(0, Math.min(index, rows.length - 1));
+  selected[view] = rows[at] && { slug: rows[at].dataset.slug, index: at };
+  markSelected();
+  if (selected[view]) renderDetails();
+  else $("#pane").replaceChildren();
+  $("#pane").scrollTop = 0;
+}
+
+// A game can be in several groups, so prefer its row in the same place.
+function selectedRow(rows) {
+  const { slug, index } = selected[view] ?? {};
+  return rows[index]?.dataset.slug === slug ? rows[index] : rows.find((row) => row.dataset.slug === slug);
+}
+
+function markSelected() {
+  const row = wide.matches && selectedRow(visibleRows());
+  document.querySelector("#list [aria-current]")?.removeAttribute("aria-current");
+  if (row) $(".row-open", row).setAttribute("aria-current", "true");
+}
+
+// After the list changed to other games: the same game if it's there, or else
+// the first.
+function keepSelected() {
+  if (!wide.matches) return;
+  const rows = visibleRows();
+  select(rows, Math.max(0, rows.indexOf(selectedRow(rows))));
+}
+
+function selectNext(by) {
+  const rows = visibleRows();
+  if (!rows.length) return;
+  const at = rows.indexOf(selectedRow(rows));
+  // Once the selected game has left the list, the next one has its place.
+  const from = at >= 0 ? at : selected[view].index - (by > 0 ? 1 : 0);
+  select(rows, from + by);
+  selectedRow(rows).scrollIntoView({ block: "nearest" });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!wide.matches || e.metaKey || e.ctrlKey || e.altKey || $("dialog[open]") || e.target.type === "date") return;
+  const typing = e.target === search;
+  const by = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+  if (by) {
+    selectNext(by);
+    // Enter would open the row I clicked before.
+    if (!typing) document.activeElement.blur();
+  } else if (e.key === "/" && !typing) {
+    search.select();
+  } else if (e.key === "Escape" && typing) {
+    search.value = "";
+    setQuery("");
+    search.blur();
+  } else {
+    return;
+  }
+  e.preventDefault();
+});
+
+wide.addEventListener("change", () => {
+  if (wide.matches && steps.length) {
+    selected[view] = { slug: steps[step], index: step };
+    closeDialogs();
+  }
+  render();
+  keepSelected();
+});
 
 function controls(g) {
   const states = el(
@@ -353,11 +438,12 @@ function setQuery(value) {
   for (const button of document.querySelectorAll(".search-clear")) button.hidden = !value;
   $("#search-label").textContent = query || "Search";
   render();
+  keepSelected();
   scroller.scrollTo(0, 0);
 }
 
 function placeSearch() {
-  if (document.activeElement !== search) return;
+  if (document.activeElement !== search || wide.matches) return;
   // Without a keyboard on the screen, the field covers the button for it.
   const height = document.documentElement.clientHeight;
   const covered = height - viewport.height - viewport.offsetTop;
@@ -412,3 +498,4 @@ document.addEventListener("visibilitychange", async () => {
 });
 
 render();
+keepSelected();

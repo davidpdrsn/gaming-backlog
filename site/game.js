@@ -71,26 +71,38 @@ export function details(g, controls) {
     el(
       "div",
       { class: "details" },
-      el("h2", {}, g.name),
-      el("p", { class: "by" }, g.team ?? ""),
-      g.teamNote && el("p", { class: "by" }, g.teamNote),
-      scores(g),
-      ...controls,
-      insp?.why && el("p", { class: "aside" }, insp.why),
-      insp?.caveat && el("p", { class: "aside" }, insp.caveat),
-      g.summary && el("p", { class: "summary" }, g.summary),
+      el(
+        "div",
+        { class: "head" },
+        el("h2", {}, g.name),
+        el("p", { class: "by" }, g.team ?? ""),
+        g.teamNote && el("p", { class: "by" }, g.teamNote),
+        scores(g),
+      ),
+      el("div", { class: "controls" }, ...controls),
+      el(
+        "div",
+        { class: "about" },
+        insp?.why && el("p", { class: "aside" }, insp.why),
+        insp?.caveat && el("p", { class: "aside" }, insp.caveat),
+        g.summary && el("p", { class: "summary" }, g.summary),
+      ),
       shots(g),
       el(
-        "dl",
-        { class: "info" },
-        ...info("Publisher", g.publisher !== g.team && g.publisher),
-        ...info("Platforms", g.platforms.map((p) => PLATFORMS[p]).join(", ")),
-        ...info("Genres", g.genres.join(", ")),
-        ...info(upcoming(g) ? "Out" : "Released", g.released && formatDate(g.released, { alwaysYear: true })),
-        ...info("Game Awards", insp?.tga.join(", ")),
-        ...info("Added", g.list && formatDate(g.list.addedAt, { alwaysYear: true })),
+        "div",
+        { class: "side" },
+        el(
+          "dl",
+          { class: "info" },
+          ...info("Publisher", g.publisher !== g.team && g.publisher),
+          ...info("Platforms", g.platforms.map((p) => PLATFORMS[p]).join(", ")),
+          ...info("Genres", g.genres.join(", ")),
+          ...info(upcoming(g) ? "Out" : "Released", g.released && formatDate(g.released, { alwaysYear: true })),
+          ...info("Game Awards", insp?.tga.join(", ")),
+          ...info("Added", g.list && formatDate(g.list.addedAt, { alwaysYear: true })),
+        ),
+        links(g),
       ),
-      links(g),
     ),
   ];
 }
@@ -161,7 +173,8 @@ function shots(g) {
   );
 }
 
-// The screenshots side by side, full width, to swipe between.
+// The screenshots side by side, full width, to swipe between. A wide screen
+// also has buttons and the arrow keys for it.
 function openShots(g, i) {
   const strip = $("#shots-strip");
   strip.replaceChildren(
@@ -171,5 +184,32 @@ function openShots(g, i) {
   );
   openDialog($("#shots"), () => strip.replaceChildren());
   strip.scrollLeft = i * strip.clientWidth;
+  markShot();
 }
+
+const shotAt = () => Math.round($("#shots-strip").scrollLeft / $("#shots-strip").clientWidth);
+
+function stepShot(by) {
+  const strip = $("#shots-strip");
+  strip.scrollLeft = (shotAt() + by) * strip.clientWidth;
+}
+
+function markShot() {
+  const count = $("#shots-strip").children.length;
+  if (!count) return;
+  $("#shots-step").textContent = `${shotAt() + 1} of ${count}`;
+  $("#shots-previous").disabled = shotAt() === 0;
+  $("#shots-next").disabled = shotAt() === count - 1;
+}
+
+$("#shots-strip").addEventListener("scroll", markShot);
+$("#shots-previous").addEventListener("click", () => stepShot(-1));
+$("#shots-next").addEventListener("click", () => stepShot(1));
+// On the document, since a button that turns disabled loses the focus.
+document.addEventListener("keydown", (e) => {
+  const by = $("#shots").open && { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (!by) return;
+  e.preventDefault();
+  stepShot(by);
+});
 

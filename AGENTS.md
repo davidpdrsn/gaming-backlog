@@ -1,11 +1,11 @@
 # Games to play
 
 A list of games David wants to play, served from butbox to his tailnet at
-https://games.tailbfde08.ts.net/. David only uses it on his phone, as a Home
-Screen app, so design and test it at phone size. It is one page with four
-lists behind tabs:
+https://games.tailbfde08.ts.net/. David uses it on his phone, as a Home Screen
+app, and in a browser on his computer. Design and test it at phone size and at
+desktop widths from 760 to 1920 px. It is one page with four lists behind tabs:
 
-- Playing: the games in the state playing, each as a big card.
+- Playing: the games in the state playing, each as a big card on the phone.
 - Played: the games in the states played and dropped, grouped by the year he
   finished them.
 - Backlog: the games on his list in the states next, paused and backlog. He
@@ -29,6 +29,14 @@ page. The genres come from Steam's player tags, which `GENRES` in
 
 David wants plain lists: no ratings, notes, prices, picks for him or adding
 games on the site.
+
+From 760 px wide and 480 px tall, the list is a column on the left and the
+selected game shows in a pane next to it instead of in a dialog. The arrow keys
+step through the list and `/` goes to the search. The same condition is in
+`site/app.js`, as `wide`, and at the end of `site/styles.css`.
+
+Removing a game deletes its images, so a test copy of the data directory needs
+its own copy of `img/`, not a link to the real one.
 
 The design follows "How to unslop your UI" by @gkurttech, which David chose:
 show each fact once, no dots between words, the font sizes 12, 14, 16, 20 and

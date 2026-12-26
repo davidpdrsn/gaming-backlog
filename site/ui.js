@@ -74,6 +74,10 @@ export function closeDialog() {
   if (open.length) history.back();
 }
 
+export function closeDialogs() {
+  if (open.length) history.go(-open.length);
+}
+
 window.addEventListener("popstate", (e) => {
   while (open.length > (e.state?.depth ?? 0)) {
     const { dialog, onClose } = open.pop();
